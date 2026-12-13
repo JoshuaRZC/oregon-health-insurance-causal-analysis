@@ -53,3 +53,49 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# Operating system and IDE
+.DS_Store
+.vscode/
+.idea/
+
+# R environment
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+renv/library/
+renv/staging/
+
+# Python environment
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+
+# Data
+data/raw/
+data/processed/
+
+# Private research materials
+references/
+
+# Temporary results
+results/logs/
+results/cache/
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
