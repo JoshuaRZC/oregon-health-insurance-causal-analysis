@@ -1,0 +1,7 @@
+"outcome","variable","n","zero","p50","p90","p99","maximum","correlation_log_amount_with_individual_participation"
+"medical_debt","snap_tot_hh_presurvey12m",23450,10051,324,3189,6597.02,15190,0.929249986625586
+"medical_debt","tanf_tot_hh_presurvey12m",23450,23041,0,0,1514.02,8624,0.691597191078989
+"borrowing","snap_tot_hh_presurvey12m",23409,10038,324,3183.2,6580,15190,0.929357055670636
+"borrowing","tanf_tot_hh_presurvey12m",23409,23004,0,0,1503,8624,0.689147301910387
+"primary_care_utilization","snap_tot_hh_presurvey12m",23491,10083,322,3174,6596.2,15190,0.92975321474104
+"primary_care_utilization","tanf_tot_hh_presurvey12m",23491,23081,0,0,1509.39999999999,8624,0.689061822307172
