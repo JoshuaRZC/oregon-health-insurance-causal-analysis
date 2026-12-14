@@ -1,0 +1,20 @@
+# M2 design fixed before estimating outcome effects.
+treatment: ohp_all_ever_firstn_30sep2009
+primary_outcome: cost_any_owe_12m
+secondary_outcomes: [cost_borrow_12m, doc_any_12m]
+sample: positive-weight 12-month responders with observed outcome and complete X2
+missing_covariates: complete case for all X2 variables, shared across specifications
+survey_weight: weight_12m
+cluster: household_id
+reference_year: 2008
+covariate_sets:
+  X0: [factor(numhh_list), age_decade, female_list]
+  X1: [X0, english_list, self_list, have_phone_list, pobox_list, zip_msa_list, factor(week_list)]
+  X2: [X1, snap_ever_presurvey12m, tanf_ever_presurvey12m, log1p_snap_amount, log1p_tanf_amount]
+primary_specification: X2
+benefit_transform: log1p of nonnegative household benefit amount in dollars
+outcome_models: separate weighted logistic regressions by treatment group
+propensity_models: weighted logistic, just-identified CBPS, overidentified CBPS
+cbps: ATE; two-step for overidentified; use fitted probabilities and multiply survey weight once
+ipw: report untrimmed HT and Hajek; no clipping or trimming
+inference: household cluster robust for naive and additive OLS; conditional-on-fitted-nuisance diagnostics for other estimators
