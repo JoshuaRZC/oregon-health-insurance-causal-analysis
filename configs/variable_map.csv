@@ -1,0 +1,18 @@
+canonical,raw_file,raw_name,definition,encoding,timing,source,notes
+person_id,descriptive,person_id,Scrambled individual identifier,Numeric ID,Not applicable,ohie_userguide.pdf p2; descriptive codebook,Also present in state programs and survey
+household_id,descriptive,household_id,Scrambled household identifier,Numeric ID,Lottery list,ohie_userguide.pdf p3; descriptive codebook,Cluster identifier
+lottery,descriptive,treatment,Selected in the lottery,0 no; 1 yes,2008 lottery,ohie_userguide.pdf p2; descriptive codebook,Assignment not enrollment
+list_household_size,descriptive,numhh_list,Household members on lottery list,1-3,Pre-lottery,ohie_userguide.pdf p2; descriptive codebook,Lottery assignment strata
+birth_year,descriptive,birthyear_list,Birth year from lottery list,Year,Pre-lottery,descriptive codebook,
+female,descriptive,female_list,Female from lottery list,0 no; 1 yes,Pre-lottery,descriptive codebook,One missing observation
+english,descriptive,english_list,Requested English materials,0 no; 1 yes,Pre-lottery,descriptive codebook,
+self_signup,descriptive,self_list,Individual signed self up,0 no; 1 yes,Pre-lottery,descriptive codebook,
+medicaid_ever,stateprograms,ohp_all_ever_firstn_30sep2009,Ever Medicaid from 2008-03-10 to 2009-09-30,0 no; 1 yes,Study window,state programs codebook; QJE prepare_data.do rename,Survey first-stage definition; codebook overview count differs from detailed distribution and data
+survey_invited,survey12m,sample_12m,Sent a twelve-month survey,0 no; 1 yes,2009 survey,survey12m codebook,
+survey_returned,survey12m,returned_12m,Returned twelve-month survey,0 no; 1 yes; missing outside invited,2009 survey,survey12m codebook,Distinct from weighted analysis respondent
+survey_responder,survey12m,sample_12m_resp,Responded with nonzero weight,0 no; 1 yes,2009 survey,survey12m codebook,QJE analysis indicator
+survey_weight,survey12m,weight_12m,Final twelve-month survey weight,Nonnegative; missing for non-invited,2009 survey,survey12m codebook; ohie_userguide.pdf p6,Product of intensive follow-up and new lottery weights
+survey_wave,survey12m,wave_survey12m,Survey wave adjusted for simultaneous waves 7 and 8,1-7,Survey fielding,survey12m codebook; QJE prepare_data.do,Not assumed pre-treatment
+medical_debt,survey12m,cost_any_owe_12m,Currently owes money for medical expenses,0 no; 1 yes,At survey response,survey12m codebook; QJE replication.do,Question 22
+borrow_or_late_bills,survey12m,cost_borrow_12m,Borrowed money or skipped or paid bills late for healthcare,0 no; 1 yes,Last six months,survey12m codebook; QJE replication.do,Question 23 includes paying bills late
+primary_care_visit,survey12m,doc_any_12m,Any primary care visit,0 no; 1 yes,Last six months,survey12m codebook; QJE replication.do,Question 15 excludes hospital and emergency visits
