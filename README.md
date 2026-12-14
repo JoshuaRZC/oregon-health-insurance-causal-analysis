@@ -1,4 +1,10 @@
-# From Observational Adjustment to Instrumental Variables: Causal Analysis of Medicaid's Effects in the Oregon Health Insurance Experiment
+# Causal Analysis of Medicaid's Effects in the Oregon Health Insurance Experiment
+
+[![Tests](https://github.com/JoshuaRZC/oregon-health-insurance-causal-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/JoshuaRZC/oregon-health-insurance-causal-analysis/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Author:** Joshua Ren<br>
+**Affiliation:** University of California, Berkeley<br>
+**Course:** STAT 256 Causal Inference
 
 ## Overview
 
