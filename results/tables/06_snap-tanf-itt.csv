@@ -1,0 +1,13 @@
+"program","sample","outcome_variable","adjustment_variable","n","control_mean","itt","se","paper_control_mean","paper_itt","paper_se"
+"snap_participation","paper_full","snap_ever_matchn_30sep2009","snap_ever_prenotify07",74922,0.605615684882896,0.0168127252597957,0.00285220194578101,0.606,0.017,0.0029
+"snap_participation","paper_survey","snap_ever_firstn_survey12m","snap_ever_presurvey12m",23741,0.621896649125446,0.022883118698576,0.00544578388653521,0.622,0.023,0.0054
+"snap_participation","debt_common","snap_ever_firstn_survey12m","snap_ever_presurvey12m",23450,0.621793507112169,0.0227186528233989,0.00548190067823437,NA,NA,NA
+"snap_household_amount","paper_full","snap_tot_hh_30sep2009","snap_tot_hh_prenotify07",74922,1776.28127217885,61.2973909398676,15.0243975615195,1776,61.3,15
+"snap_household_amount","paper_survey","snap_tot_hh_firstn_survey12m","snap_tot_hh_presurvey12m",23741,2202.23944497285,122.386702334126,33.3587320894415,2202,122.4,33.4
+"snap_household_amount","debt_common","snap_tot_hh_firstn_survey12m","snap_tot_hh_presurvey12m",23450,2203.12438524378,123.214915236877,33.636340739004,NA,NA,NA
+"tanf_participation","paper_full","tanf_ever_matchn_30sep2009","tanf_ever_prenotify07",74922,0.0306955287437899,0.00112507359202902,0.00133825594257515,0.031,0.0011,0.0013
+"tanf_participation","paper_survey","tanf_ever_firstn_survey12m","tanf_ever_presurvey12m",23741,0.0231572328450477,0.00188305475575944,0.00247428677622267,0.023,0.0019,0.0025
+"tanf_participation","debt_common","tanf_ever_firstn_survey12m","tanf_ever_presurvey12m",23450,0.0231379351707637,0.00189631101871837,0.00248404895702614,NA,NA,NA
+"tanf_household_amount","paper_full","tanf_tot_hh_30sep2009","tanf_tot_hh_prenotify07",74922,124.048669488893,-1.65940755172777,5.81342084381986,124,-1.659,5.813
+"tanf_household_amount","paper_survey","tanf_tot_hh_firstn_survey12m","tanf_tot_hh_presurvey12m",23741,99.686291029833,-4.9913177757666,10.8842440491587,100,-4.991,10.884
+"tanf_household_amount","debt_common","tanf_tot_hh_firstn_survey12m","tanf_tot_hh_presurvey12m",23450,99.4139847806352,-4.7216262707117,10.9630843280706,NA,NA,NA
