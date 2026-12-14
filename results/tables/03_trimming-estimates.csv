@@ -1,0 +1,55 @@
+"estimator","mu0","mu1","ate","status","note","outcome","threshold","n"
+"naive",0.579941070177055,0.53390294826277,-0.0460381219142856,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"additive_ols",0.591328384955584,0.504737549269231,-0.0865908356863531,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"outcome_regression",0.592060019290867,0.512138566498747,-0.0799214527921205,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"logistic_ht",0.592040709127317,0.514819288700525,-0.0772214204267918,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"logistic_hajek",0.592207932088387,0.513043287073768,-0.0791646450146186,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"logistic_aipw",0.592282393758702,0.513028956694089,-0.079253437064613,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"cbps_exact_hajek",0.592140261522296,0.513017600770241,-0.079122660752055,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"cbps_aipw",0.592287940687248,0.512996645723031,-0.079291294964217,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"cbps_over_hajek",0.59184350443688,0.513550742623013,-0.0782927618138669,"ok","Sample unchanged; M2 nuisance fits reused","medical_debt",0.01,23450
+"naive",0.579919149012798,0.534109364117021,-0.0458097848957761,"ok","","medical_debt",0.05,23419
+"additive_ols",0.591375966408243,0.504789809749692,-0.0865861566585503,"ok","","medical_debt",0.05,23419
+"outcome_regression",0.59214533805715,0.512649208873849,-0.0794961291833014,"ok","","medical_debt",0.05,23419
+"logistic_ht",0.592109655808242,0.515473052276853,-0.0766366035313893,"ok","","medical_debt",0.05,23419
+"logistic_hajek",0.592253729597382,0.514118322016855,-0.0781354075805267,"ok","","medical_debt",0.05,23419
+"logistic_aipw",0.592316215381408,0.513805004103334,-0.0785112112780744,"ok","","medical_debt",0.05,23419
+"cbps_exact_hajek",0.59225640613035,0.513858608446939,-0.0783977976834105,"ok","","medical_debt",0.05,23419
+"cbps_aipw",0.592329233212919,0.513772749533917,-0.0785564836790019,"ok","","medical_debt",0.05,23419
+"cbps_over_hajek",0.59194422653037,0.514392999315098,-0.0775512272152713,"ok","","medical_debt",0.05,23419
+"naive",0.370084071917464,0.263457933892682,-0.106626138024782,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"additive_ols",0.374763086281577,0.251471486950556,-0.123291599331022,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"outcome_regression",0.375564562686117,0.259670249431615,-0.115894313254502,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"logistic_ht",0.375575377095047,0.258679893543575,-0.116895483551473,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"logistic_hajek",0.375677558993866,0.257790275728582,-0.117887283265284,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"logistic_aipw",0.375679679680989,0.257733852384654,-0.117945827296334,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"cbps_exact_hajek",0.375658268548021,0.257845958535518,-0.117812310012504,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"cbps_aipw",0.375731207986301,0.257923195790642,-0.117808012195659,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"cbps_over_hajek",0.375510597618615,0.257916424014548,-0.117594173604067,"ok","Sample unchanged; M2 nuisance fits reused","borrowing",0.01,23409
+"naive",0.370120128335842,0.263529802461433,-0.106590325874409,"ok","","borrowing",0.05,23366
+"additive_ols",0.374839894884164,0.25145585310691,-0.123384041777254,"ok","","borrowing",0.05,23366
+"outcome_regression",0.375661009248929,0.259878766175423,-0.115782243073506,"ok","","borrowing",0.05,23366
+"logistic_ht",0.375655175117938,0.258721921412329,-0.116933253705609,"ok","","borrowing",0.05,23366
+"logistic_hajek",0.375741250590647,0.258076784927065,-0.117664465663582,"ok","","borrowing",0.05,23366
+"logistic_aipw",0.375734566097772,0.257949597054694,-0.117784969043078,"ok","","borrowing",0.05,23366
+"cbps_exact_hajek",0.37576228518347,0.258037630917577,-0.117724654265894,"ok","","borrowing",0.05,23366
+"cbps_aipw",0.375786903293224,0.258095314698198,-0.117691588595026,"ok","","borrowing",0.05,23366
+"cbps_over_hajek",0.375603639569006,0.25814063133334,-0.117463008235666,"ok","","borrowing",0.05,23366
+"naive",0.546760156412466,0.74522256874429,0.198462412331824,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"additive_ols",0.5480491261119,0.7419064266887,0.1938573005768,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"outcome_regression",0.546767050667255,0.72873538726457,0.181968336597315,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"logistic_ht",0.546153600632452,0.729553831467974,0.183400230835523,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"logistic_hajek",0.546302918830273,0.726969607648938,0.180666688818666,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"logistic_aipw",0.546375845043686,0.72873109737292,0.182355252329235,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"cbps_exact_hajek",0.546266417815592,0.728874937832389,0.182608520016797,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"cbps_aipw",0.546404193394173,0.729106021565723,0.18270182817155,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"cbps_over_hajek",0.546277835444158,0.728961812066124,0.182683976621966,"ok","Sample unchanged; M2 nuisance fits reused","primary_care_utilization",0.01,23491
+"naive",0.546910587403805,0.745280940284206,0.198370352880401,"ok","","primary_care_utilization",0.05,23447
+"additive_ols",0.548173132929543,0.742037163400594,0.193864030471052,"ok","","primary_care_utilization",0.05,23447
+"outcome_regression",0.546876284254784,0.728717733353571,0.181841449098788,"ok","","primary_care_utilization",0.05,23447
+"logistic_ht",0.54629048642026,0.728790388943402,0.182499902523142,"ok","","primary_care_utilization",0.05,23447
+"logistic_hajek",0.546417072767251,0.726867675688377,0.180450602921126,"ok","","primary_care_utilization",0.05,23447
+"logistic_aipw",0.546487865389275,0.728350788702523,0.181862923313248,"ok","","primary_care_utilization",0.05,23447
+"cbps_exact_hajek",0.546387941536939,0.728567273906346,0.182179332369407,"ok","","primary_care_utilization",0.05,23447
+"cbps_aipw",0.546510552159196,0.728750618710582,0.182240066551385,"ok","","primary_care_utilization",0.05,23447
+"cbps_over_hajek",0.546391686540421,0.728762795831987,0.182371109291565,"ok","","primary_care_utilization",0.05,23447

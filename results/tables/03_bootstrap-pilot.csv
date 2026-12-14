@@ -1,0 +1,6 @@
+"replicate","seed","households_drawn","distinct_source_households","people","size3_lottery_control_households","elapsed_seconds","logistic","outcome0","outcome1","cbps_exact","cbps_over","failures","warnings"
+1,20261214,20761,13192,23378,2,10.084,TRUE,TRUE,TRUE,TRUE,TRUE,"",""
+2,20261214,20761,13110,23427,2,9.619,TRUE,TRUE,TRUE,TRUE,TRUE,"",""
+3,20261214,20761,13140,23450,5,9.489,TRUE,TRUE,TRUE,TRUE,TRUE,"",""
+4,20261214,20761,13156,23451,5,9.387,TRUE,TRUE,TRUE,TRUE,TRUE,"",""
+5,20261214,20761,13105,23517,3,9.734,TRUE,TRUE,TRUE,TRUE,TRUE,"",""
