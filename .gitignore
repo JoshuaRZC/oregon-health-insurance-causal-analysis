@@ -79,6 +79,7 @@ data/processed/
 
 # Private research materials
 references/
+documents/development/
 
 # Temporary results
 results/logs/
