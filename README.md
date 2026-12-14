@@ -16,7 +16,19 @@ The study integrates multiple causal inference frameworks to examine how differe
 
 ## Data Source
 
-The analysis uses publicly available data from the [Oregon Health Insurance Experiment](https://www.nber.org/research/data/oregon-health-insurance-experiment-data), with a primary focus on first-year survey outcomes.
+The analysis uses the [Oregon Health Insurance Experiment public-use data](https://doi.org/10.7910/DVN/SJG1ED) from Harvard Dataverse. The experiment used a lottery to offer eligible adults the opportunity to apply for Medicaid. The public-use files include lottery and demographic information, state program participation, survey responses, codebooks, and replication code for published studies.
+
+This project uses **version 1.2**, released on April 2, 2020. The first-year analysis uses three Stata files:
+
+- `oregonhie_descriptive_vars.dta`: lottery assignment and characteristics reported at sign-up.
+- `oregonhie_stateprograms_vars.dta`: administrative measures of Medicaid enrollment and other state programs.
+- `oregonhie_survey12m_vars.dta`: twelve-month survey responses, sampling information, and weights.
+
+To obtain the data:
+
+1. Open the [Harvard Dataverse dataset page](https://doi.org/10.7910/DVN/SJG1ED).
+2. Review the data-use conditions, complete the required guestbook, and download `oregon_puf.zip` or the archive containing it.
+3. Extract `oregon_puf.zip` and place the extracted files in `data/raw/`. The extracted `OHIE_Public_Use_Files/` directory contains `OHIE_Data/`, `OHIE_Documentation/`, and `OHIE_QJE_Replication_Code/`.
 
 ## Methodology
 
@@ -29,10 +41,48 @@ The analysis uses publicly available data from the [Oregon Health Insurance Expe
 - Principal Stratification
 - Partial Identification
 
+## Repository Structure
+
+The repository separates data, analysis scripts, results, and project documents.
+
+```text
+oregon-health-insurance-causal-analysis/
+├── .github/workflows/       # Automated tests
+├── configs/                 # Analysis settings and variable definitions
+├── data/
+│   ├── raw/                 # Original data files, ignored by Git
+│   └── processed/           # Processed data, ignored by Git
+├── documents/
+│   ├── presentation/        # Presentation materials
+│   └── report/              # Report materials
+├── references/              # Local reference materials, ignored by Git
+├── renv/                    # R environment configuration
+├── results/
+│   ├── figures/             # Generated figures
+│   └── tables/              # Generated summary and analysis tables
+├── scripts/                 # Data preparation and analysis scripts
+├── tests/                   # Tests for analysis code
+├── .Rprofile                # Activates the project R environment
+├── .gitignore               # Files excluded from version control
+├── LICENSE                  # Project license
+├── Makefile                 # Workflow and test commands
+├── README.md                # Project overview and reproduction guide
+└── renv.lock                # Recorded R package versions
+```
+
 ## Reproducibility
 
-The project is implemented in R, with modular analysis scripts, documented configurations, and reproducible statistical workflows. Data acquisition and execution instructions will be provided as the analysis progresses.
+The project uses R 4.4.1 and `renv` to manage package versions. From the repository root, restore the environment with:
 
-## Project Status
+```sh
+Rscript -e 'renv::restore()'
+```
 
-Work in progress.
+Run the workflow and tests from the repository root:
+
+```sh
+make
+make test
+```
+
+`renv.lock` records the R package versions. Some packages may require additional build tools if a precompiled binary is unavailable.
