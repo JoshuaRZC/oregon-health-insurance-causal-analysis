@@ -1,0 +1,209 @@
+"dataset","variable","type","label","missing","tagged_missing","nonmissing","distinct_nonmissing"
+"descriptive","person_id","numeric","Scrambled individual identifier",0,0,74922,74922
+"descriptive","household_id","numeric","Scrambled household identifier",0,0,74922,66385
+"descriptive","treatment","haven_labelled, vctrs_vctr, double","Selected in the lottery",0,0,74922,2
+"descriptive","draw_treat","haven_labelled, vctrs_vctr, double","Lottery draw for those selected in lottery: provided by state government",45088,0,29834,8
+"descriptive","draw_lottery","haven_labelled, vctrs_vctr, double","Lottery draw for those selected, 'matched' draw for those not (see User Guide)",0,0,74922,8
+"descriptive","applied_app","haven_labelled, vctrs_vctr, double","Submitted an application to OHP",45123,0,29799,2
+"descriptive","approved_app","haven_labelled, vctrs_vctr, double","Application approved",45123,0,29799,2
+"descriptive","dt_notify_lottery","Date","Lottery draw date for treatment and matched controls",0,0,74922,8
+"descriptive","dt_retro_coverage","Date","Date insurance coverage begins, applied retroactively after application approval",0,0,74922,8
+"descriptive","dt_app_decision","Date","Date of application decision",56821,0,18101,239
+"descriptive","postn_death","haven_labelled, vctrs_vctr, double","Death post notification date (2008 and 2009): Oregon Vital Statistics data",0,0,74922,2
+"descriptive","numhh_list","haven_labelled, vctrs_vctr, double","Number of people in household on lottery list",0,0,74922,3
+"descriptive","birthyear_list","numeric","Birth year: lottery list data",0,0,74922,44
+"descriptive","have_phone_list","haven_labelled, vctrs_vctr, double","Gave a phone number on lottery sign up: lottery list data",0,0,74922,2
+"descriptive","english_list","haven_labelled, vctrs_vctr, double","Individual requested english-language materials: lottery list data",0,0,74922,2
+"descriptive","female_list","haven_labelled, vctrs_vctr, double","Female: lottery list data",1,0,74921,2
+"descriptive","first_day_list","haven_labelled, vctrs_vctr, double","Signed up for lottery list on first day: lottery list data",0,0,74922,2
+"descriptive","last_day_list","haven_labelled, vctrs_vctr, double","Signed up for lottery list on last day: lottery list data",0,0,74922,2
+"descriptive","pobox_list","haven_labelled, vctrs_vctr, double","Gave a PO Box as an address: lottery list data",0,0,74922,2
+"descriptive","self_list","haven_labelled, vctrs_vctr, double","Individual signed him or herself up for the lottery list",0,0,74922,2
+"descriptive","week_list","haven_labelled, vctrs_vctr, double","Week of lottery sign up: lottery list data",0,0,74922,6
+"descriptive","zip_msa_list","haven_labelled, vctrs_vctr, double","Zip code from lottery list is a metropolitan statistical area",2,0,74920,2
+"stateprograms","person_id","numeric","Scrambled individual identifier",0,0,74922,74922
+"stateprograms","ohp_all_ever_matchn_30sep2009","haven_labelled, vctrs_vctr, double","Ever enrolled in Medicaid from matched notification date to 30sep2009",0,0,74922,2
+"stateprograms","ohp_all_ever_firstn_survey0m","haven_labelled, vctrs_vctr, double","Ever enrolled in Medicaid from first notification date (10mar2008) to 30aug2008",16517,0,58405,2
+"stateprograms","ohp_all_ever_firstn_survey6m","haven_labelled, vctrs_vctr, double","Ever enrolled in Medicaid from first notification date (10mar2008) to 28feb2009",61898,0,13024,2
+"stateprograms","ohp_all_ever_inperson","haven_labelled, vctrs_vctr, double","Ever enrolled in Medicaid from 10mar2008 until in-person interview date",54177,0,20745,2
+"stateprograms","ohp_all_ever_firstn_30sep2009","haven_labelled, vctrs_vctr, double","Ever enrolled in Medicaid from 1st not. date (10mar2008) to 30sep2009",0,0,74922,2
+"stateprograms","ohp_all_end_30sep2009","haven_labelled, vctrs_vctr, double","Enrolled in Medicaid on 30sep2009",0,0,74922,2
+"stateprograms","ohp_all_end_survey0m","haven_labelled, vctrs_vctr, double","Enrolled in Medicaid on 30aug2008",16517,0,58405,2
+"stateprograms","ohp_all_end_survey6m","haven_labelled, vctrs_vctr, double","Enrolled in Medicaid on 28feb2009",61898,0,13024,2
+"stateprograms","ohp_all_end_inperson","haven_labelled, vctrs_vctr, double","Enrolled in Medicaid on in-person interview date",54177,0,20745,2
+"stateprograms","ohp_all_at_12m","haven_labelled, vctrs_vctr, double","Enrolled in Medicaid at 12m survey return",16517,0,58405,2
+"stateprograms","ohp_all_mo_matchn_30sep2009","haven_labelled, vctrs_vctr, double","Number of months on Medicaid from matched notification date to 30sep2009",0,0,74922,20
+"stateprograms","ohp_all_mo_firstn_survey0m","haven_labelled, vctrs_vctr, double","Num. of months on Medicaid from first notification date (10mar2008) to 30aug2008",16517,0,58405,7
+"stateprograms","ohp_all_mo_firstn_survey6m","haven_labelled, vctrs_vctr, double","Num. of months on Medicaid from first notification date (10mar2008) to 28feb2009",61898,0,13024,13
+"stateprograms","ohp_all_mo_inperson","haven_labelled, vctrs_vctr, double","Number of months on Medicaid from 10mar2008 until in-person interview date",54177,0,20745,32
+"stateprograms","ohp_all_mo_firstn_30sep2009","haven_labelled, vctrs_vctr, double","Num. of months on Medicaid from 1st not. date (10mar2008) to 30sep2009",0,0,74922,20
+"stateprograms","ohp_all_mo_12m","haven_labelled, vctrs_vctr, double","Number of month on Medicaid during 6 months prior to 12m survey return",16517,0,58405,7
+"stateprograms","ohp_std_ever_matchn_30sep2009","haven_labelled, vctrs_vctr, double","Ever enrolled in OHP Standard from matched notification date to 30sep2009",0,0,74922,2
+"stateprograms","ohp_std_ever_inperson","haven_labelled, vctrs_vctr, double","Ever enrolled in OHP Standard from 10mar2008 until in-person interview date",54177,0,20745,2
+"stateprograms","ohp_std_ever_firstn_30sep2009","haven_labelled, vctrs_vctr, double","Ever enrolled in OHP Standard from 1st not. date (10mar2008) to 30sep2009",0,0,74922,2
+"stateprograms","snap_ever_prenotify07","haven_labelled, vctrs_vctr, double","Ever personally on SNAP between 01jan2007 and matched notification date",0,0,74922,2
+"stateprograms","snap_ever_presurvey12m","haven_labelled, vctrs_vctr, double","Ever personally on SNAP between 01jan2007 and 10mar2008 if in 12m sample",16517,0,58405,2
+"stateprograms","snap_ever_matchn_30sep2009","haven_labelled, vctrs_vctr, double","Ever personally on SNAP between matched notification date and 30sep2009",0,0,74922,2
+"stateprograms","snap_ever_firstn_survey12m","haven_labelled, vctrs_vctr, double","Ever personally on SNAP between 10mar2008 and 30sep2009",16517,0,58405,2
+"stateprograms","snap_tot_hh_prenotify07","numeric","Total household benefits from SNAP case between 01jan2007 and matched notificati",0,0,74922,7244
+"stateprograms","snap_tot_hh_presurvey12m","numeric","Total household benefits from SNAP btween 1jan2007 and 10mar2008 if in 12m sampl",16517,0,58405,5711
+"stateprograms","snap_tot_hh_30sep2009","numeric","Total household benefits from SNAP btween notification date and 30sep2009",0,0,74922,8410
+"stateprograms","snap_tot_hh_firstn_survey12m","numeric","Total household benefits from SNAP btween 1st not date (10mar2008) and 30sep2009",16517,0,58405,8557
+"stateprograms","tanf_ever_prenotify07","haven_labelled, vctrs_vctr, double","Ever personally on TANF between 01jan2007 and matched notification date",0,0,74922,2
+"stateprograms","tanf_ever_presurvey12m","haven_labelled, vctrs_vctr, double","Ever personally on TANF between 01jan2007 and 10mar2008 if in 12m sample",16517,0,58405,2
+"stateprograms","tanf_ever_matchn_30sep2009","haven_labelled, vctrs_vctr, double","Ever personally on TANF between notification date and 30sep2009",0,0,74922,2
+"stateprograms","tanf_ever_firstn_survey12m","haven_labelled, vctrs_vctr, double","Ever personally on TANF between 10mar2008 and 30sep2009",16517,0,58405,2
+"stateprograms","tanf_tot_hh_prenotify07","numeric","Total household benefits from TANF case between 01jan2007 and matched notificati",0,0,74922,1344
+"stateprograms","tanf_tot_hh_presurvey12m","numeric","Total household benefits from TANF btween 1jan2007 and 10mar2008 if in 12m sampl",16517,0,58405,878
+"stateprograms","tanf_tot_hh_30sep2009","numeric","Total household benefits from TANF btween notification date and 30sep2009",0,0,74922,1979
+"stateprograms","tanf_tot_hh_firstn_survey12m","numeric","Total household benefits from TANF btween 1st not date (10mar2008) and 30sep2009",16517,0,58405,1722
+"survey12m","person_id","numeric","Scrambled individual identifier",0,0,74922,74922
+"survey12m","sample_12m","haven_labelled, vctrs_vctr, double","Twelve month mail survey sample (individual was mailed a twelve month survey)",0,0,74922,2
+"survey12m","dt_mail_12m","Date","Date of first survey mailing 12m",16517,0,58405,7
+"survey12m","dt_returned_12m","Date","Survey return date -- 12m",51145,0,23777,247
+"survey12m","ret_mode_12m","character","Method of survey return -- 12m",0,0,74922,4
+"survey12m","returned_12m","haven_labelled, vctrs_vctr, double","Returned survey -- 12m",16517,0,58405,2
+"survey12m","surv_lang_12m","character","Survey language -- 12m",0,0,74922,3
+"survey12m","in_survey_12m","haven_labelled, vctrs_vctr, double","Has 12m survey data",16517,0,58405,2
+"survey12m","sample_12m_resp","haven_labelled, vctrs_vctr, double","12 Month Mail Survey Responder",0,0,74922,2
+"survey12m","sample_12m_nonresp","haven_labelled, vctrs_vctr, double","12 Month Mail Survey Non-Responder",0,0,74922,2
+"survey12m","sample_12m_nonzeroweight","haven_labelled, vctrs_vctr, double","12 Month Mail Survey Sample - Non-Zero Weights",0,0,74922,2
+"survey12m","weight_intensive_12m","numeric","12-month weights for the intensive follow-up",16517,0,58405,3
+"survey12m","weight_newlottery_12m","numeric","12-month weights for the new lottery",16517,0,58405,48
+"survey12m","weight_12m","numeric","Final 12-month weights",16517,0,58405,45
+"survey12m","wave_survey12m","haven_labelled, vctrs_vctr, double","Survey wave for 12m survey- adjusted for simultaneous mailing of waves 7 and 8",16111,0,58811,7
+"survey12m","protocol_12m","haven_labelled, vctrs_vctr, double","12m mail survey - basic or intensive protocol group",16517,0,58405,2
+"survey12m","ins_any_12m","haven_labelled, vctrs_vctr, double","Currently have any type of insurance",51536,0,23386,2
+"survey12m","ins_ohp_12m","haven_labelled, vctrs_vctr, double","Currently have OHP insurance",51536,0,23386,2
+"survey12m","ins_medicare_12m","haven_labelled, vctrs_vctr, double","Currently have Medicare",51145,0,23777,2
+"survey12m","ins_employer_12m","haven_labelled, vctrs_vctr, double","Currently have employer health plan",51145,0,23777,2
+"survey12m","ins_privpay_12m","haven_labelled, vctrs_vctr, double","Currently have private insurance",51145,0,23777,2
+"survey12m","ins_othcov_12m","haven_labelled, vctrs_vctr, double","Currently have other insurance coverage",51145,0,23777,2
+"survey12m","ins_noins_12m","haven_labelled, vctrs_vctr, double","Currently have no insurance",51145,0,23777,2
+"survey12m","ins_private_12m","haven_labelled, vctrs_vctr, double","Have private insurance",51536,0,23386,2
+"survey12m","ins_other_12m","haven_labelled, vctrs_vctr, double","Currently have other type of insurance",51536,0,23386,2
+"survey12m","ins_months_12m","haven_labelled, vctrs_vctr, double","For how many of the last 6 months did you have insurance?",51438,0,23484,7
+"survey12m","usual_place_12m","haven_labelled, vctrs_vctr, double","Have usual place of care",51535,0,23387,2
+"survey12m","usual_care_12m","haven_labelled, vctrs_vctr, double","Usual place for medical care",59190,0,15732,7
+"survey12m","usual_clinic_12m","haven_labelled, vctrs_vctr, double","Usual place of care is clinic",53345,0,21577,2
+"survey12m","usual_doc_12m","haven_labelled, vctrs_vctr, double","Have personal doctor",51385,0,23537,2
+"survey12m","need_med_12m","haven_labelled, vctrs_vctr, double","Needed medical care in the last six months",51401,0,23521,2
+"survey12m","needmet_qn_med_12m","haven_labelled, vctrs_vctr, double","Got all needed medical care, last six months, original question",56380,0,18542,3
+"survey12m","needmet_med_12m","haven_labelled, vctrs_vctr, double","Got all needed medical care in last 6 months, or no med care needed (original)",51982,0,22940,2
+"survey12m","reason_care_cost_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): cost too much",66925,0,7997,2
+"survey12m","reason_care_ins_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): no insurance",66925,0,7997,2
+"survey12m","reason_care_doc_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): doc wouldn't take insurance",66925,0,7997,2
+"survey12m","reason_care_owe_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): owed money to provider",66925,0,7997,2
+"survey12m","reason_care_apt_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): couldn't get an appointment",66925,0,7997,2
+"survey12m","reason_care_closed_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): office wasn't open",66925,0,7997,2
+"survey12m","reason_care_nodoc_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): didn't have a doctor",66925,0,7997,2
+"survey12m","reason_care_other_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): Other",66925,0,7997,2
+"survey12m","reason_care_dont_12m","haven_labelled, vctrs_vctr, double","Went without care (most recent): don't know",66925,0,7997,2
+"survey12m","need_rx_12m","haven_labelled, vctrs_vctr, double","Needed prescription medications in the last six months",51356,0,23566,2
+"survey12m","needmet_qn_rx_12m","haven_labelled, vctrs_vctr, double","Got all needed prescriptions, last six months, original question",57533,0,17389,3
+"survey12m","needmet_rx_12m","haven_labelled, vctrs_vctr, double","Got all needed prescriptions in last 6 months, or no rx needed (original)",52062,0,22860,2
+"survey12m","reason_rx_cost_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): cost too much",69034,0,5888,2
+"survey12m","reason_rx_ins_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): no insurance",69034,0,5888,2
+"survey12m","reason_rx_doc_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): didn't have doctor",69034,0,5888,2
+"survey12m","reason_rx_get_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): couldn't get prescription",69034,0,5888,2
+"survey12m","reason_rx_pharm_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): couldn't get to pharmacy",69034,0,5888,2
+"survey12m","reason_rx_other_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): Other",69034,0,5888,2
+"survey12m","reason_rx_dont_12m","haven_labelled, vctrs_vctr, double","Went without prescription medication (most recent): don't know reason",69034,0,5888,2
+"survey12m","rx_any_12m","haven_labelled, vctrs_vctr, double","Currently taking any prescription medications",56590,0,18332,2
+"survey12m","rx_num_mod_12m","numeric","Number of prescription meds currently taking, truncated at 2*99th percentile",56601,0,18321,25
+"survey12m","need_dent_12m","haven_labelled, vctrs_vctr, double","Needed dental care in the last six months",51383,0,23539,2
+"survey12m","needmet_qn_dent_12m","haven_labelled, vctrs_vctr, double","Got all needed dental care, last 6 months, original question",57018,0,17904,3
+"survey12m","needmet_dent_12m","haven_labelled, vctrs_vctr, double","Got all needed dental care in last 6 months, or no dental care needed (original)",51750,0,23172,2
+"survey12m","doc_any_12m","haven_labelled, vctrs_vctr, double","Any primary care visits",51394,0,23528,2
+"survey12m","doc_num_mod_12m","numeric","Num prim. care visits, truncated at 2*99th%ile",51445,0,23477,29
+"survey12m","er_any_12m","haven_labelled, vctrs_vctr, double","Any ER visits",51372,0,23550,2
+"survey12m","er_num_mod_12m","numeric","Num of ER visits, truncated at 2*99th%ile",51405,0,23517,11
+"survey12m","reason_er_need_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): needed emergency care",72324,0,2598,2
+"survey12m","reason_er_insure_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): didn't have insurance",72324,0,2598,2
+"survey12m","reason_er_closed_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): clinics closed",72324,0,2598,2
+"survey12m","reason_er_apt_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): couldn't get doctor's appointment",72324,0,2598,2
+"survey12m","reason_er_doc_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): didn't have personal doctor",72324,0,2598,2
+"survey12m","reason_er_copay_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): couldn't afford copay to see a doctor",72324,0,2598,2
+"survey12m","reason_er_go_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): didn't know where else to go",72324,0,2598,2
+"survey12m","reason_er_other_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): other reason",72324,0,2598,2
+"survey12m","reason_er_rx_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): needed prescription drug",72324,0,2598,2
+"survey12m","reason_er_dont_12m","haven_labelled, vctrs_vctr, double","Went to ER (reason): don't know",72324,0,2598,2
+"survey12m","er_noner_12m","haven_labelled, vctrs_vctr, double","Used ER for non-ER care",51356,0,23566,2
+"survey12m","hosp_any_12m","haven_labelled, vctrs_vctr, double","Any hospital visits",51313,0,23609,2
+"survey12m","hosp_num_mod_12m","numeric","Number hospital visits, truncated at 2*99th%ile",51347,0,23575,5
+"survey12m","med_qual_12m","haven_labelled, vctrs_vctr, double","Quality of medical care recieved in past 6 months",51548,0,23374,6
+"survey12m","med_qual_bin_12m","haven_labelled, vctrs_vctr, double","Quality of medical care recieved in past 6 months (bins)",58586,0,16336,2
+"survey12m","cost_any_oop_12m","haven_labelled, vctrs_vctr, double","Any out of pocket costs for medical care in the past 6 months",51460,0,23462,2
+"survey12m","cost_doc_oop_12m","numeric","Out of pocket costs for doctors visits, clinics or health centers, past 6 months",53448,0,21474,427
+"survey12m","cost_er_oop_12m","numeric","Out of pocket costs for emergency room or overnight hospital care, past 6 months",54010,0,20912,270
+"survey12m","cost_rx_oop_12m","numeric","Out of pocket costs for prescription medicine, past 6 months",53472,0,21450,427
+"survey12m","cost_oth_oop_12m","numeric","Out of pocket costs for other medical care, past 6 months",54516,0,20406,318
+"survey12m","cost_tot_oop_12m","numeric","Total out of pocket costs for medical care, last 6 months",52156,0,22766,1310
+"survey12m","cost_any_owe_12m","haven_labelled, vctrs_vctr, double","Currently owe money for medical expenses",51435,0,23487,2
+"survey12m","cost_tot_owe_12m","numeric","Total amount currently owed for medical expenses",55702,0,19220,941
+"survey12m","cost_borrow_12m","haven_labelled, vctrs_vctr, double","Borrowed money/skipped bills to pay health care bills in last 6 months?",51476,0,23446,2
+"survey12m","cost_refused_12m","haven_labelled, vctrs_vctr, double","Have you been refused care because you owed money for a past treatment?",52317,0,22605,2
+"survey12m","happiness_12m","haven_labelled, vctrs_vctr, double","Current overall happiness",51472,0,23450,3
+"survey12m","health_gen_12m","haven_labelled, vctrs_vctr, double","Overall health",51525,0,23397,5
+"survey12m","health_gen_bin_12m","haven_labelled, vctrs_vctr, double","Overall health (bins)",51525,0,23397,2
+"survey12m","health_chg_12m","haven_labelled, vctrs_vctr, double","How has your health changed: past 6 months",51479,0,23443,3
+"survey12m","health_chg_bin_12m","haven_labelled, vctrs_vctr, double","How has your health changed: past 6 months (bins)",51479,0,23443,2
+"survey12m","baddays_phys_12m","numeric","Number of days (out of past 30) when physical health not good",53507,0,21415,31
+"survey12m","baddays_ment_12m","numeric","Number of days (out of past 30) when mental health not good",53290,0,21632,31
+"survey12m","baddays_tot_12m","numeric","Number of days (out of past 30) when poor health impaired regular activities",53007,0,21915,31
+"survey12m","health_work_12m","haven_labelled, vctrs_vctr, double","Physical, mental or emotional problem currently limits ability to work",51562,0,23360,2
+"survey12m","physical_act_12m","haven_labelled, vctrs_vctr, double","Physical activity, compared to those same age",51614,0,23308,3
+"survey12m","dep_interest_12m","haven_labelled, vctrs_vctr, double","How often have you been disinterested in doing things (past 2 weeks)",51562,0,23360,4
+"survey12m","dep_sad_12m","haven_labelled, vctrs_vctr, double","How often have you felt down, depressed, hopeless (past 2 weeks)",51516,0,23406,4
+"survey12m","dia_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Diabetes/Sugar diabetes",55532,0,19390,2
+"survey12m","ast_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Asthma",55486,0,19436,2
+"survey12m","hbp_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: High blood pressure",54610,0,20312,2
+"survey12m","emp_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: COPD",56045,0,18877,2
+"survey12m","ami_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Heart Disease/Angina/hear",56158,0,18764,2
+"survey12m","chf_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Congestive Heart Failure",56512,0,18410,2
+"survey12m","dep_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Depression or Anxiety",54067,0,20855,2
+"survey12m","chl_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: High Cholesterol",55171,0,19751,2
+"survey12m","kid_dx_12m","haven_labelled, vctrs_vctr, double","Ever been told by a health professional that you have: Kidney Problems",56165,0,18757,2
+"survey12m","dia_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Diabetes/Sugar diabetes",55407,0,19515,2
+"survey12m","ast_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Asthma",55492,0,19430,2
+"survey12m","hbp_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: High blood pressure",54782,0,20140,2
+"survey12m","emp_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: COPD",55882,0,19040,2
+"survey12m","ami_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Angina/heart attack",55908,0,19014,2
+"survey12m","chf_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Congestive Heart Failure",56118,0,18804,2
+"survey12m","dep_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Depression or Anxiety",54614,0,20308,2
+"survey12m","chl_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: High Cholesterol",55335,0,19587,2
+"survey12m","kid_rx_12m","haven_labelled, vctrs_vctr, double","Last six months, have you taken medication for: Kidney Problems",55995,0,18927,2
+"survey12m","chl_chk_12m","haven_labelled, vctrs_vctr, double","Ever had cholesterol checked",51496,0,23426,3
+"survey12m","dia_chk_12m","haven_labelled, vctrs_vctr, double","Ever had diabetes checked",51512,0,23410,3
+"survey12m","mam_chk_12m","haven_labelled, vctrs_vctr, double","Ever had a mammogram",60964,0,13958,3
+"survey12m","pap_chk_12m","haven_labelled, vctrs_vctr, double","Ever had a pap smear",60985,0,13937,3
+"survey12m","smk_ever_12m","haven_labelled, vctrs_vctr, double","Have you smoked at least 100 cigarettes in your entire life?",51630,0,23292,2
+"survey12m","smk_curr_12m","haven_labelled, vctrs_vctr, double","Do you currently smoke cigarettes?",51781,0,23141,3
+"survey12m","smk_avg_mod_12m","numeric","Average number of cigarettes smoked per day, truncated at 2*99th%ile",54631,0,20291,41
+"survey12m","smk_quit_12m","haven_labelled, vctrs_vctr, double","Advised by a health professional to quit smoking",65004,0,9918,2
+"survey12m","female_12m","haven_labelled, vctrs_vctr, double","Female: 12m survey",51226,0,23696,2
+"survey12m","birthyear_12m","numeric","Birth year: 12m survey",51708,0,23214,46
+"survey12m","employ_12m","haven_labelled, vctrs_vctr, double","Currently employed",51837,0,23085,2
+"survey12m","employ_det_12m","haven_labelled, vctrs_vctr, double","Currently employed or self-employed",51837,0,23085,4
+"survey12m","employ_hrs_12m","haven_labelled, vctrs_vctr, double","Average hrs worked/week",51450,0,23472,4
+"survey12m","hhinc_cat_12m","haven_labelled, vctrs_vctr, double","Household income category",52429,0,22493,22
+"survey12m","hhinc_pctfpl_12m","numeric","Household income as percent of federal poverty line",53531,0,21391,240
+"survey12m","race_hisp_12m","haven_labelled, vctrs_vctr, double","Self-identify as Spanish, Hispanic or Latino?",51393,0,23529,2
+"survey12m","race_white_12m","haven_labelled, vctrs_vctr, double","Self-identify as: white",51145,0,23777,2
+"survey12m","race_black_12m","haven_labelled, vctrs_vctr, double","Self-identify as: black",51146,0,23776,2
+"survey12m","race_amerindian_12m","haven_labelled, vctrs_vctr, double","Self-identify as: American Indian or Alaska Native",51145,0,23777,2
+"survey12m","race_asian_12m","haven_labelled, vctrs_vctr, double","Self-identify as: asian",51145,0,23777,2
+"survey12m","race_pacific_12m","haven_labelled, vctrs_vctr, double","Self-identify as: native hawaiian or pacific islander (12m survey)",51145,0,23777,2
+"survey12m","race_other_qn_12m","haven_labelled, vctrs_vctr, double","Self-identify as: other race",51145,0,23777,2
+"survey12m","edu_12m","haven_labelled, vctrs_vctr, double","Highest level of education completed",51908,0,23014,4
+"survey12m","live_partner_12m","haven_labelled, vctrs_vctr, double","Live with partner",51147,0,23775,2
+"survey12m","live_alone_12m","haven_labelled, vctrs_vctr, double","Live alone",51147,0,23775,2
+"survey12m","live_parents_12m","haven_labelled, vctrs_vctr, double","Live with parents",51145,0,23777,2
+"survey12m","live_relatives_12m","haven_labelled, vctrs_vctr, double","Live with other relatives (non-spouse/partner, non-parents) including children",51145,0,23777,2
+"survey12m","live_friends_12m","haven_labelled, vctrs_vctr, double","Live with friends or roommates",51145,0,23777,2
+"survey12m","live_other_12m","haven_labelled, vctrs_vctr, double","Other living arrangement",51146,0,23776,2
+"survey12m","hhsize_12m","numeric","Household Size (adults and children)",52404,0,22518,29
+"survey12m","num19_12m","numeric","Number of family members under 19 living in house",52201,0,22721,40
+"survey12m","needmet_med_cor_12m","haven_labelled, vctrs_vctr, double","Got all needed medical care in last 6 months, or no med care needed (corrected)",51982,0,22940,2
+"survey12m","needmet_rx_cor_12m","haven_labelled, vctrs_vctr, double","Got all needed prescriptions in last 6 months, or no rx needed (corrected)",52062,0,22860,2
+"survey12m","needmet_dent_cor_12m","haven_labelled, vctrs_vctr, double","Got all needed dental care in last 6 months, or no dental care needed (corrected",51750,0,23172,2
