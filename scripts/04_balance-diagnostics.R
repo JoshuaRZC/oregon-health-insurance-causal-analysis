@@ -121,17 +121,21 @@ summary_table <- do.call(rbind, summaries)
 score_table <- do.call(rbind, scores)
 weight_table <- do.call(rbind, weights)
 support_table <- do.call(rbind, support)
-write.csv(balance_table, "results/tables/03_covariate-balance.csv", row.names = FALSE)
-write.csv(summary_table, "results/tables/03_balance-summary.csv", row.names = FALSE)
-write.csv(score_table, "results/tables/03_propensity-quantiles.csv", row.names = FALSE)
-write.csv(support_table, "results/tables/03_common-support.csv", row.names = FALSE)
-write.csv(do.call(rbind, tails), "results/tables/03_propensity-tails.csv", row.names = FALSE)
-write.csv(weight_table, "results/tables/03_weight-stability.csv", row.names = FALSE)
-write.csv(do.call(rbind, trim_flow), "results/tables/03_trimming-sample.csv", row.names = FALSE)
-write.csv(do.call(rbind, trim_estimates), "results/tables/03_trimming-estimates.csv", row.names = FALSE)
+write.csv(balance_table, "results/tables/04_covariate-balance.csv", row.names = FALSE)
+write.csv(summary_table, "results/tables/04_balance-summary.csv", row.names = FALSE)
+write.csv(score_table, "results/tables/04_propensity-quantiles.csv", row.names = FALSE)
+write.csv(support_table, "results/tables/04_common-support.csv", row.names = FALSE)
+write.csv(do.call(rbind, tails), "results/tables/04_propensity-tails.csv", row.names = FALSE)
+write.csv(weight_table, "results/tables/04_weight-stability.csv", row.names = FALSE)
+write.csv(do.call(rbind, trim_flow), "results/tables/04_trimming-sample.csv", row.names = FALSE)
+write.csv(do.call(rbind, trim_estimates), "results/tables/04_trimming-estimates.csv", row.names = FALSE)
 saveRDS(trim_ids, "data/processed/03_trimmed-samples.rds")
 
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
+save_figure <- function(name, plot, width, height) {
+  ggplot2::ggsave(paste0("results/figures/", name, ".pdf"), plot, width = width, height = height, bg = "white")
+  ggplot2::ggsave(paste0("results/figures/", name, ".png"), plot, device = ragg::agg_png, width = width, height = height, dpi = 300, bg = "white")
+}
 plot_balance <- subset(balance_table, outcome == "medical_debt" & specification == "X2")
 plot_balance$method <- factor(plot_balance$method, levels = c("unadjusted", models),
                               labels = c("Survey weighted", "Logistic IPW", "CBPS exact", "CBPS over"))
@@ -154,7 +158,7 @@ love <- ggplot2::ggplot(plot_balance, ggplot2::aes(x = abs(smd_treated_control),
                 title = "Covariate balance: medical debt sample, X2",
                 subtitle = "Unadjusted survey-weighted pooled SD; * indicates X2 out-of-basis feature") +
   ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
-ggplot2::ggsave("results/figures/03_balance-love.pdf", love, width = 10, height = 8.5)
+save_figure("04_balance-love", love, 10, 8.5)
 plot_scores <- do.call(rbind, plot_data)
 plot_scores$model <- factor(plot_scores$model, levels = models, labels = c("Logistic", "CBPS exact", "CBPS over"))
 overlap <- ggplot2::ggplot(plot_scores, ggplot2::aes(x = score, color = group, weight = survey_weight)) +
@@ -162,10 +166,137 @@ overlap <- ggplot2::ggplot(plot_scores, ggplot2::aes(x = score, color = group, w
   ggplot2::labs(x = "Propensity score", y = "Survey-weighted density", color = NULL,
                 title = "Propensity score distributions: medical debt sample, X2") +
   ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
-ggplot2::ggsave("results/figures/03_propensity-overlap.pdf", overlap, width = 8, height = 7)
+save_figure("04_propensity-overlap", overlap, 8, 7)
 weight_plot <- ggplot2::ggplot(plot_scores, ggplot2::aes(x = composite_weight, color = group)) +
   ggplot2::geom_density(linewidth = .7) + ggplot2::scale_x_log10() + ggplot2::facet_wrap(~model, ncol = 1) +
   ggplot2::labs(x = "Survey × inverse propensity weight (log scale)", y = "Density on log scale", color = NULL,
                 title = "Composite weights: medical debt sample, X2") +
   ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
-ggplot2::ggsave("results/figures/03_composite-weights.pdf", weight_plot, width = 8, height = 7)
+save_figure("04_composite-weights", weight_plot, 8, 7)
+
+# Compare the pre-lottery socioeconomic covariate blocks.
+p <- predictions$medical_debt_X2
+index <- match(p$person_id, raw$person_id)
+if (anyNA(index) || anyDuplicated(p$person_id) || anyDuplicated(raw$person_id)) stop("Invalid person_id merge")
+d <- cbind(p, raw[index, setdiff(names(raw), names(p)), drop = FALSE])
+d$age_decade <- (config$reference_year - d$birthyear_list) / 10
+d$log1p_snap_amount <- log1p(d$snap_tot_hh_presurvey12m)
+d$log1p_tanf_amount <- log1p(d$tanf_tot_hh_presurvey12m)
+x0 <- unlist(config$covariate_sets$X0)
+x1 <- c(x0, unlist(config$covariate_sets$X1)[-1])
+specs <- list(participation_only = c(x1, "snap_ever_presurvey12m", "tanf_ever_presurvey12m"),
+              amount_only = c(x1, "log1p_snap_amount", "log1p_tanf_amount"))
+results <- list()
+for (name in names(specs)) {
+  cat("Socioeconomic comparison:", name, "\n")
+  terms <- paste(specs[[name]], collapse = " + ")
+  fit <- fit_diagnostic_models(d, terms)
+  res <- restricted_estimates(d, fit, terms)
+  res$specification <- name
+  res$n <- nrow(d)
+  results[[name]] <- res
+}
+write.csv(do.call(rbind, results), "results/tables/04_socioeconomic-comparison.csv", row.names = FALSE)
+
+# Summarize methods and assess the common trimmed sample.
+preds <- predictions
+base <- read.csv("results/tables/04_balance-summary.csv")
+weights <- read.csv("results/tables/04_weight-stability.csv")
+estimates <- read.csv("results/tables/03_observational-estimates.csv")
+models <- c("logistic", "cbps_exact", "cbps_over")
+model_labels <- c(logistic = "Logistic", cbps_exact = "CBPS exact", cbps_over = "CBPS over")
+method_est <- c(logistic = "logistic_hajek", cbps_exact = "cbps_exact_hajek", cbps_over = "cbps_over_hajek")
+comparison <- list()
+for (outcome in c("medical_debt", "borrowing", "primary_care_utilization")) {
+  for (spec in c("X0", "X1", "X2")) for (model in models) {
+    row <- data.frame(outcome = outcome, specification = spec, model = model)
+    for (comp in c("treated_control", "treated_target", "control_target")) for (feature in c("all", "X2_basis", "out_of_basis")) {
+      b <- base[base$outcome == outcome & base$specification == spec & base$method == model &
+                  base$comparison == comp & base$feature_type == feature, ]
+      for (metric in c("max_abs_smd", "mean_abs_smd", "n_above_0_1", "n_above_0_05"))
+        row[[paste(comp, feature, metric, sep = "_")]] <- b[[metric]]
+    }
+    for (g in 0:1) {
+      w <- weights[weights$outcome == outcome & weights$specification == spec & weights$model == model &
+                     weights$group == g & weights$weight_type == "composite", ]
+      for (metric in c("n", "ess", "p99", "max", "cv", "top1_share")) row[[paste0("group", g, "_", metric)]] <- w[[metric]]
+    }
+    r <- estimates[estimates$outcome == outcome & estimates$specification == spec & estimates$estimator == method_est[[model]], ]
+    row$mu0 <- r$mu0; row$mu1 <- r$mu1; row$ate_hajek <- r$ate
+    comparison[[length(comparison) + 1]] <- row
+  }
+}
+comparison <- do.call(rbind, comparison)
+write.csv(comparison, "results/tables/04_method-comparison.csv", row.names = FALSE)
+
+# The original X2 logistic PS defines one retained population for all methods.
+trim_ids <- readRDS("data/processed/03_trimmed-samples.rds")
+x0 <- unlist(config$covariate_sets$X0); x1 <- c(x0, unlist(config$covariate_sets$X1)[-1]); x2 <- c(x1, unlist(config$covariate_sets$X2)[-1])
+terms <- paste(x2, collapse = " + ")
+extras <- c("age_squared", "age_female", "size2_snap", "snap_tanf", "snap_tot_hh_presurvey12m", "tanf_tot_hh_presurvey12m")
+trim_comparison <- list()
+for (outcome in c("medical_debt", "borrowing", "primary_care_utilization")) {
+  p <- preds[[paste0(outcome, "_X2")]]
+  ix <- match(p$person_id, raw$person_id)
+  if (anyNA(ix) || anyDuplicated(p$person_id) || anyDuplicated(raw$person_id)) stop("Invalid person_id merge")
+  d <- cbind(p, raw[ix, setdiff(names(raw), names(p)), drop = FALSE])
+  d <- d[match(trim_ids[[paste0(outcome, "_0.05")]]$retained, d$person_id), ]
+  d$age_decade <- (config$reference_year - d$birthyear_list) / 10
+  d$log1p_snap_amount <- log1p(d$snap_tot_hh_presurvey12m); d$log1p_tanf_amount <- log1p(d$tanf_tot_hh_presurvey12m)
+  d$age_squared <- d$age_decade^2; d$age_female <- d$age_decade * d$female_list
+  d$size2_snap <- as.integer(d$numhh_list == 2) * d$snap_ever_presurvey12m
+  d$snap_tanf <- d$snap_ever_presurvey12m * d$tanf_ever_presurvey12m
+  x <- model.matrix(as.formula(paste("~", terms)), d)[, -1, drop = FALSE]
+  x <- cbind(x, as.matrix(d[extras])); q <- d$survey_weight
+  fit <- fit_diagnostic_models(d, terms)
+  for (model in models) {
+    if (!fit$status[[model]]) {
+      trim_comparison[[length(trim_comparison) + 1]] <- data.frame(outcome = outcome, model = model, status = "failed", trimmed_n = nrow(d), trimmed_max_smd = NA, trimmed_mean_smd = NA, trimmed_n_above_0_1 = NA, trimmed_n_above_0_05 = NA, trimmed_ess_control = NA, trimmed_ess_treated = NA, full_max_smd = NA, full_mean_smd = NA, full_ess_control = NA, full_ess_treated = NA)
+      next
+    }
+    e <- switch(model, logistic = fitted(fit$logistic), cbps_exact = fit$exact$fitted.values, cbps_over = fit$over$fitted.values)
+    w <- q * ifelse(d$D == 1, 1/e, 1/(1-e))
+    b <- balance_diagnostics(x, d$D, q, w)
+    # Use the full-sample denominator for direct before/after comparison.
+    original <- read.csv("results/tables/04_covariate-balance.csv")
+    original <- original[original$outcome == outcome & original$specification == "X2" & original$method == model, ]
+    scale <- b$sd_base / original$sd_base[match(b$variable, original$variable)]
+    vals <- abs(b$smd_treated_control * scale); vals <- vals[is.finite(vals)]
+    row <- data.frame(outcome = outcome, model = model, status = "ok", trimmed_n = nrow(d),
+      trimmed_max_smd = max(vals), trimmed_mean_smd = mean(vals), trimmed_n_above_0_1 = sum(vals > .1),
+      trimmed_n_above_0_05 = sum(vals > .05), trimmed_ess_control = weight_statistics(w[d$D == 0])$ess,
+      trimmed_ess_treated = weight_statistics(w[d$D == 1])$ess)
+    original_row <- comparison[comparison$outcome == outcome & comparison$specification == "X2" & comparison$model == model, ]
+    row$full_max_smd <- original_row$treated_control_all_max_abs_smd
+    row$full_mean_smd <- original_row$treated_control_all_mean_abs_smd
+    row$full_ess_control <- original_row$group0_ess; row$full_ess_treated <- original_row$group1_ess
+    trim_comparison[[length(trim_comparison) + 1]] <- row
+  }
+}
+write.csv(do.call(rbind, trim_comparison), "results/tables/04_trimmed-balance-ess.csv", row.names = FALSE)
+
+plot_est <- subset(estimates, outcome == "medical_debt" & estimator %in% c("outcome_regression", "logistic_hajek", "cbps_exact_hajek", "cbps_over_hajek", "logistic_aipw", "cbps_aipw"))
+plot_est$estimator <- factor(plot_est$estimator, levels = c("outcome_regression", "logistic_hajek", "cbps_exact_hajek", "cbps_over_hajek", "logistic_aipw", "cbps_aipw"),
+  labels = c("Outcome regression", "Logistic Hájek", "CBPS exact Hájek", "CBPS over Hájek", "Logistic AIPW", "CBPS AIPW"))
+p1 <- ggplot2::ggplot(plot_est, ggplot2::aes(x = specification, y = 100 * ate, color = estimator, group = estimator)) +
+  ggplot2::geom_line(linewidth = .6) + ggplot2::geom_point(size = 2) +
+  ggplot2::labs(title = "Medical debt estimates by covariate specification", subtitle = "Same people and survey weights; point estimates only", x = "Covariate specification", y = "Estimated risk difference (percentage points)", color = NULL) +
+  ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
+save_figure("04_specification-estimates", p1, 9, 6)
+pd <- do.call(rbind, lapply(c("X1", "X2"), function(spec) do.call(rbind, lapply(models, function(model) {
+  d <- preds[[paste0("medical_debt_", spec)]]
+  data.frame(specification = spec, model = model_labels[[model]], group = factor(d$D, labels = c("Not enrolled", "Enrolled")), score = d[[paste0(model, "_ps")]], q = d$survey_weight)
+}))))
+p2 <- ggplot2::ggplot(pd, ggplot2::aes(score, color = group, weight = q)) + ggplot2::geom_density(linewidth = .65) +
+  ggplot2::facet_grid(model ~ specification) + ggplot2::coord_cartesian(xlim = c(0, 1)) +
+  ggplot2::labs(title = "Propensity score overlap: X1 and X2", subtitle = "Medical debt sample; survey-weighted densities", x = "Propensity score", y = "Density", color = NULL) +
+  ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
+save_figure("04_x1-x2-overlap", p2, 9, 8)
+td <- subset(comparison, outcome == "medical_debt")
+td$model <- factor(td$model, levels = models, labels = unname(model_labels))
+td$minimum_ess <- pmin(td$group0_ess, td$group1_ess)
+p3 <- ggplot2::ggplot(td, ggplot2::aes(x = minimum_ess, y = treated_control_all_max_abs_smd, color = model, shape = specification)) +
+  ggplot2::geom_point(size = 3) + ggplot2::geom_hline(yintercept = .1, linetype = "dashed", color = "grey60") +
+  ggplot2::labs(title = "Balance and effective sample size", subtitle = "Medical debt sample; ESS is the smaller of treated and control groups", x = "Minimum group composite-weight ESS", y = "Maximum absolute SMD", color = NULL, shape = NULL) +
+  ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
+save_figure("04_balance-ess-tradeoff", p3, 8, 6)

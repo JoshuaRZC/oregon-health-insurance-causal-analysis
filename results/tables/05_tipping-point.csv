@@ -1,0 +1,3 @@
+"model","epsilon0","epsilon1","log_max_distance","search"
+"logistic",0.865926899238341,0.865136690584988,0.144867760737029,"4001-point log epsilon1 grid"
+"cbps_exact",0.865856694876251,0.865136690584988,0.144867760737029,"4001-point log epsilon1 grid"

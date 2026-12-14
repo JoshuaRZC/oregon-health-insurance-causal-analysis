@@ -36,5 +36,5 @@ for (i in seq_len(5)) {
   estimates[[i]] <- est
   cat("Bootstrap pilot", i, "elapsed", round(seconds, 1), "seconds\n")
 }
-write.csv(do.call(rbind, results), "results/tables/03_bootstrap-pilot.csv", row.names = FALSE)
-write.csv(do.call(rbind, estimates), "results/tables/03_bootstrap-pilot-estimates.csv", row.names = FALSE)
+write.csv(do.call(rbind, results), "results/tables/04_bootstrap-pilot.csv", row.names = FALSE)
+write.csv(do.call(rbind, estimates), "results/tables/04_bootstrap-pilot-estimates.csv", row.names = FALSE)

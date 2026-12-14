@@ -1,6 +1,6 @@
-.PHONY: all prepare benchmark observational diagnostics pilot test
+.PHONY: all prepare benchmark observational diagnostics sensitivity pilot sensitivity-pilot test
 
-all: diagnostics
+all: sensitivity
 
 prepare:
 	Rscript scripts/01_data-preparation.R
@@ -12,11 +12,16 @@ observational: benchmark
 	Rscript scripts/03_observational-analysis.R
 
 diagnostics: observational
-	Rscript scripts/03_balance-diagnostics.R
-	Rscript scripts/03_socioeconomic-comparison.R
+	Rscript scripts/04_balance-diagnostics.R
+
+sensitivity: diagnostics
+	Rscript scripts/05_sensitivity-analysis.R
+
+sensitivity-pilot: observational
+	Rscript scripts/05_sensitivity-pilot.R
 
 pilot: observational
-	Rscript scripts/03_bootstrap-pilot.R
+	Rscript scripts/04_bootstrap-pilot.R
 
 test:
 	@set -e; for test in tests/test-*.R; do \
