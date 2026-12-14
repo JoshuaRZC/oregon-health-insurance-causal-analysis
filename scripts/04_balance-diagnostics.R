@@ -1,3 +1,4 @@
+source("scripts/plotting-functions.R")
 source("scripts/observational-functions.R")
 source("scripts/diagnostic-functions.R")
 config <- yaml::read_yaml("configs/analysis.yml")
@@ -129,13 +130,9 @@ write.csv(do.call(rbind, tails), "results/tables/04_propensity-tails.csv", row.n
 write.csv(weight_table, "results/tables/04_weight-stability.csv", row.names = FALSE)
 write.csv(do.call(rbind, trim_flow), "results/tables/04_trimming-sample.csv", row.names = FALSE)
 write.csv(do.call(rbind, trim_estimates), "results/tables/04_trimming-estimates.csv", row.names = FALSE)
-saveRDS(trim_ids, "data/processed/03_trimmed-samples.rds")
+saveRDS(trim_ids, "data/processed/04_trimmed-samples.rds")
 
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
-save_figure <- function(name, plot, width, height) {
-  ggplot2::ggsave(paste0("results/figures/", name, ".pdf"), plot, width = width, height = height, bg = "white")
-  ggplot2::ggsave(paste0("results/figures/", name, ".png"), plot, device = ragg::agg_png, width = width, height = height, dpi = 300, bg = "white")
-}
 plot_balance <- subset(balance_table, outcome == "medical_debt" & specification == "X2")
 plot_balance$method <- factor(plot_balance$method, levels = c("unadjusted", models),
                               labels = c("Survey weighted", "Logistic IPW", "CBPS exact", "CBPS over"))
@@ -230,7 +227,7 @@ comparison <- do.call(rbind, comparison)
 write.csv(comparison, "results/tables/04_method-comparison.csv", row.names = FALSE)
 
 # The original X2 logistic PS defines one retained population for all methods.
-trim_ids <- readRDS("data/processed/03_trimmed-samples.rds")
+trim_ids <- readRDS("data/processed/04_trimmed-samples.rds")
 x0 <- unlist(config$covariate_sets$X0); x1 <- c(x0, unlist(config$covariate_sets$X1)[-1]); x2 <- c(x1, unlist(config$covariate_sets$X2)[-1])
 terms <- paste(x2, collapse = " + ")
 extras <- c("age_squared", "age_female", "size2_snap", "snap_tanf", "snap_tot_hh_presurvey12m", "tanf_tot_hh_presurvey12m")
