@@ -15,4 +15,4 @@ survey_weight,survey12m,weight_12m,Final twelve-month survey weight,Nonnegative;
 survey_wave,survey12m,wave_survey12m,Survey wave adjusted for simultaneous waves 7 and 8,1-7,Survey fielding,survey12m codebook; QJE prepare_data.do,Not assumed pre-treatment
 medical_debt,survey12m,cost_any_owe_12m,Currently owes money for medical expenses,0 no; 1 yes,At survey response,survey12m codebook; QJE replication.do,Question 22
 borrow_or_late_bills,survey12m,cost_borrow_12m,Borrowed money or skipped or paid bills late for healthcare,0 no; 1 yes,Last six months,survey12m codebook; QJE replication.do,Question 23 includes paying bills late
-primary_care_visit,survey12m,doc_any_12m,Any primary care visit,0 no; 1 yes,Last six months,survey12m codebook; QJE replication.do,Question 15 excludes hospital and emergency visits
+primary_care_utilization,survey12m,doc_any_12m,Primary care utilization (any primary care visit),0 no; 1 yes,Last six months,survey12m codebook; QJE replication.do,Question 15 excludes hospital and emergency visits
