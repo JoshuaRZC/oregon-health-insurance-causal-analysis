@@ -37,3 +37,17 @@ test_that('profile standardizes moments before dividing', {
   expected <- sum(sapply(1:2, function(s) sum(d$q[d$S == s])/sum(d$q) * weighted.mean(d$D[d$S == s & d$Z == 0]*x[d$S == s & d$Z == 0],d$q[d$S == s & d$Z == 0])))
   expect_equal(unname(m['d0']), expected)
 })
+
+
+test_that('invalid observed joint probability inputs are rejected', {
+  x <- joint_fixture()
+  expect_error(principal_summary(x[-1, ]), 'Invalid joint probabilities')
+  y <- x; y[1, c('z','d','y')] <- y[2, c('z','d','y')]
+  expect_error(principal_summary(y), 'Invalid joint probabilities')
+  y <- x; y$probability[1] <- NA_real_
+  expect_error(principal_summary(y), 'Invalid joint probabilities')
+  y <- x; y$probability[1] <- -0.1
+  expect_error(principal_summary(y), 'Invalid joint probabilities')
+  y <- x; y$probability[1] <- 0.2
+  expect_error(principal_summary(y), 'Invalid joint probabilities')
+})

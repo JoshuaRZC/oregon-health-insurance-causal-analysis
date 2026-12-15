@@ -1,5 +1,14 @@
 # Inputs are the same Z-specific joint probabilities used in M5.
 principal_summary <- function(joint, threshold = 0.01) {
+  fields <- c('z', 'd', 'y', 'probability')
+  if (!all(fields %in% names(joint)) || nrow(joint) != 8 ||
+      any(!vapply(joint[fields], is.numeric, logical(1))) ||
+      any(!is.finite(as.matrix(joint[fields]))) ||
+      any(!joint$z %in% 0:1 | !joint$d %in% 0:1 | !joint$y %in% 0:1) ||
+      anyDuplicated(joint[c('z', 'd', 'y')]) ||
+      any(joint$probability < 0 | joint$probability > 1) ||
+      any(abs(tapply(joint$probability, joint$z, sum) - 1) > 1e-10))
+    stop('Invalid joint probabilities')
   cell <- function(z, d, y) joint$probability[joint$z == z & joint$d == d & joint$y == y]
   a <- cell(0, 1, 0) + cell(0, 1, 1)
   n <- cell(1, 0, 0) + cell(1, 0, 1)
@@ -34,7 +43,7 @@ principal_summary <- function(joint, threshold = 0.01) {
 }
 
 # Standardize D*X and (1-D)*X before taking any ratio.
-profile_feature <- function(dat, x, threshold = 0.01) {
+profile_feature <- function(dat, x) {
   total <- sum(dat$q); d0 <- d1 <- u0 <- u1 <- 0
   for (s in sort(unique(dat$S))) {
     group <- dat$S == s; p <- sum(dat$q[group]) / total
