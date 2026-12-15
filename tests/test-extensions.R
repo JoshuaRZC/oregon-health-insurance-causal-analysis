@@ -1,0 +1,32 @@
+library(testthat)
+source('scripts/extension-functions.R')
+
+test_that('complier standardization preserves the mixture identity and overall mean', {
+ d <- data.frame(S=rep(1:2,each=4), Z=rep(c(0,0,1,1),2), D=c(0,1,1,1,0,1,0,1), q=rep(1,8))
+ g <- c(-.2,-.1,.1,.2,.3,.4,.5,.6)
+ a <- complier_contrasts(d,g,.25)
+ expect_equal(a$population, weighted.mean(g,d$q))
+ expect_equal(a$difference,a$contrast_itt_over_first_stage,tolerance=1e-12)
+ expect_equal(a$primary,.6,tolerance=1e-12)
+ expect_error(complier_contrasts(d,g,0),'near-zero')
+ expect_error(complier_contrasts(d,g,1e-10),'near-zero')
+ expect_error(complier_contrasts(d,c(g[-1],NA_real_),.25),'Invalid')
+})
+
+test_that('gap ranges and ER tipping values are coherent', {
+ x <- gap_ranges(-.08,-.18,-.4,.3)
+ expect_equal(x$observed_gap,.1)
+ expect_equal(c(x$bias_lower,x$bias_upper),c(-.38,.32))
+ expect_equal(c(x$estimand_lower,x$estimand_upper),c(-.22,.48))
+ expect_equal(x$bias_lower + x$estimand_upper,x$observed_gap)
+ expect_equal(x$bias_upper + x$estimand_lower,x$observed_gap)
+ expect_error(gap_ranges(0,0,1,-1),'Invalid')
+ itt <- -.06; first <- .3; obs <- -.08
+ expect_equal(er_sensitivity(itt,first,0)$effect,itt/first)
+ expect_equal(er_sensitivity(itt,first,itt)$effect,0)
+ expect_equal(er_sensitivity(itt,first,itt-first*obs)$effect,obs,tolerance=1e-12)
+ expect_equal(er_sensitivity(itt,first,1)$status,'outside_binary_risk_difference')
+ expect_error(er_sensitivity(itt,0,0),'near-zero')
+ expect_error(er_sensitivity(itt,1e-10,0),'near-zero')
+ expect_error(er_sensitivity(itt,first,NA_real_),'Invalid')
+})
