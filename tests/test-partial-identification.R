@@ -60,3 +60,25 @@ test_that('standardized joint bounds equal weighted conditional bounds', {
  expect_true(is.finite(z$decomposition_lower) && is.finite(z$decomposition_upper))
  expect_equal(z$lower,z$decomposition_lower,tolerance=1e-12)
 })
+
+test_that('invalid kappa, empty samples and overflowing total weights are rejected', {
+ p <- principal_summary(fixture())
+ for (k in list(-1, NA_real_, Inf, numeric(0), c(0,1)))
+   expect_error(heterogeneity_bounds(p,k), 'Invalid kappa')
+ expect_error(manski_bounds(numeric(), numeric(), numeric()), 'Invalid Manski')
+ expect_error(manski_bounds(c(0,1), c(0,1), c(1e308,1e308)), 'Invalid Manski')
+})
+
+test_that('continuous tipping honors support and infeasible restrictions', {
+ p <- principal_summary(fixture())
+ expect_equal(continuous_tipping(p, 0), .3125, tolerance=1e-9)
+ expect_equal(continuous_tipping(p, p$checks$wald), 0)
+ expect_true(is.na(continuous_tipping(p, .9)))
+ y <- fixture(); y$probability <- c(.67,.13,.18,.02,.40,.10,.21,.29)
+ p <- principal_summary(y)
+ k <- continuous_tipping(p, .6)
+ expect_gt(k, 0)
+ expect_equal(heterogeneity_bounds(p,k)$status, 'feasible')
+ expect_false(heterogeneity_bounds(p,k-1e-6)$status == 'feasible' &&
+              heterogeneity_bounds(p,k-1e-6)$lower <= .6 && heterogeneity_bounds(p,k-1e-6)$upper >= .6)
+})

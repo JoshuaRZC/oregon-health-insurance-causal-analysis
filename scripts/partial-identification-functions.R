@@ -1,8 +1,9 @@
 source('scripts/principal-strata-functions.R')
 
 manski_bounds <- function(d, y, q) {
-  if (length(d) != length(y) || length(y) != length(q) || (anyNA(d) || anyNA(y) || anyNA(q)) ||
-      any(!d %in% 0:1) || any(!y %in% 0:1) || any(!is.finite(q) | q <= 0)) stop('Invalid Manski data')
+  if (!length(d) || length(d) != length(y) || length(y) != length(q) || (anyNA(d) || anyNA(y) || anyNA(q)) ||
+      any(!d %in% 0:1) || any(!y %in% 0:1) || any(!is.finite(q) | q <= 0) ||
+      !is.finite(sum(q)) || sum(q) <= 0) stop('Invalid Manski data')
   p <- function(dd, yy) sum(q[d == dd & y == yy]) / sum(q)
   r00 <- p(0,0); r01 <- p(0,1); r10 <- p(1,0); r11 <- p(1,1)
   pd <- r10 + r11; pn <- r00 + r01
@@ -35,6 +36,7 @@ iv_bounds <- function(joint) {
 }
 
 heterogeneity_bounds <- function(principal, kappa) {
+  if (length(kappa) != 1 || !is.numeric(kappa) || !is.finite(kappa) || kappa < 0) stop('Invalid kappa')
   mass <- setNames(principal$proportions$proportion, principal$proportions$type)
   mu <- setNames(principal$means$mean, principal$means$quantity)
   if (any(mass < -1e-10) || any(principal$inequalities$slack < -1e-10) ||
@@ -51,4 +53,20 @@ heterogeneity_bounds <- function(principal, kappa) {
     return(data.frame(kappa = kappa, lower = NA_real_, upper = NA_real_, status = 'incompatible_heterogeneity'))
   data.frame(kappa = kappa, lower = unname(mass['complier']*tau + mass['always']*a[1] + mass['never']*n[1]),
     upper = unname(mass['complier']*tau + mass['always']*a[2] + mass['never']*n[2]), status = 'feasible')
+}
+
+# Feasibility and inclusion are nested as kappa increases. Binary effects lie in [-1, 1].
+continuous_tipping <- function(principal, value) {
+  contains <- function(k) {
+    b <- heterogeneity_bounds(principal, k)
+    b$status == 'feasible' && b$lower <= value && b$upper >= value
+  }
+  if (!contains(2)) return(NA_real_)
+  if (contains(0)) return(0)
+  lo <- 0; hi <- 2
+  for (i in seq_len(60)) {
+    mid <- (lo + hi) / 2
+    if (contains(mid)) hi <- mid else lo <- mid
+  }
+  hi
 }

@@ -90,7 +90,8 @@ first_grid <- function(value) {
 }
 thresh <- data.frame(comparison = c('zero','observational_aipw'), value = c(0,obs),
   first_grid_kappa = c(first_grid(0),first_grid(obs)), grid_step = .01,
-  interpretation = 'first_grid_value_not_continuous_threshold')
+  continuous_kappa = c(continuous_tipping(principal, 0), continuous_tipping(principal, obs)),
+  interpretation = 'compatibility_threshold_not_estimated_heterogeneity')
 heterogeneity$scenario <- heterogeneity$kappa %in% c(0,.05,.1,.15,.2,.25,.5,1)
 heterogeneity$inference <- 'identification_bounds_not_ci'
 write.csv(heterogeneity, 'results/tables/08_heterogeneity-sensitivity.csv', row.names = FALSE)
@@ -126,14 +127,18 @@ fig <- ggplot2::ggplot(valid, ggplot2::aes(x=kappa)) +
  ggplot2::geom_ribbon(ggplot2::aes(ymin=lower*100,ymax=upper*100), fill='#69a9cc', alpha=.35) +
  ggplot2::geom_line(ggplot2::aes(y=lower*100),color='#0072B2') + ggplot2::geom_line(ggplot2::aes(y=upper*100),color='#0072B2') +
  ggplot2::geom_hline(yintercept=0,color='grey45') +
+ ggplot2::geom_hline(yintercept=obs*100, color='#9B4E9B', linetype='longdash') +
+ ggplot2::annotate('text', x=.98, y=obs*100, label='X2 Logistic AIPW (observational ATE)',
+                   hjust=1, vjust=-.6, size=3, color='#853B85') +
  ggplot2::geom_hline(yintercept=c(base$lower,base$upper)*100,linetype='dashed',color='grey50') +
- ggplot2::geom_vline(data=thresh[!is.na(thresh$first_grid_kappa), ], ggplot2::aes(xintercept=first_grid_kappa),
+ ggplot2::geom_vline(data=thresh[!is.na(thresh$continuous_kappa), ], ggplot2::aes(xintercept=continuous_kappa),
                      linetype='dotted', color='grey45') +
- ggplot2::annotate('text', x=thresh$first_grid_kappa, y=c(23,16),
-                   label=c('Zero enters','AIPW enters'), angle=90, hjust=1, size=3, color='grey30') +
+ ggplot2::annotate('text', x=thresh$continuous_kappa, y=c(23,16),
+                   label=sprintf(c('Zero: %.4f', 'AIPW: %.4f'), thresh$continuous_kappa),
+                   angle=90, hjust=1, size=3, color='grey30') +
  ggplot2::labs(title='Sensitivity to treatment-effect heterogeneity', subtitle='Medical debt; dashed lines: IV bounds without extra restrictions',
                x=expression(kappa), y='ATE identification bounds (percentage points)',
-               caption='Dotted lines: first 0.01-grid thresholds. Shading is not a confidence interval.') + ggplot2::theme_minimal(base_size=10)
+               caption='Dotted lines: continuous compatibility thresholds. Shading is not a confidence interval.') + ggplot2::theme_minimal(base_size=10)
 save_figure('08_heterogeneity-sensitivity',fig,8,5)
 print(manski[,c('outcome','target','lower','upper','width')],row.names=FALSE)
 print(iv_results[,c('outcome','target','lower','upper','width','conditional_status','inside_manski')],row.names=FALSE)
