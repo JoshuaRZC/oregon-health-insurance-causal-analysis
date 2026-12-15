@@ -24,6 +24,9 @@ contrast$population_or_reference <- or
 contrast$composition <- contrast$population-contrast$primary
 contrast$remaining <- contrast$primary-iv$wald
 contrast$population_minus_late <- contrast$population-iv$wald
+contrast$alternative_composition <- contrast$population-contrast$alternative
+contrast$composition_share <- if (abs(contrast$population_minus_late) > 1e-12) contrast$composition/contrast$population_minus_late else NA_real_
+contrast$alternative_composition_share <- if (abs(contrast$population_minus_late) > 1e-12) contrast$alternative_composition/contrast$population_minus_late else NA_real_
 contrast$gap_identity_error <- contrast$composition+contrast$remaining-contrast$population_minus_late
 contrast$inference <- 'pending_paired_household_bootstrap'
 write.csv(contrast,'results/tables/09_complier-standardized-or.csv',row.names=FALSE)
