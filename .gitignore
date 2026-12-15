@@ -95,6 +95,10 @@ results/cache/
 *.toc
 *.out
 *.log
+*.xdv
+
+# Planning files
+/documents/report/*.md
 
 # Secrets
 .env
