@@ -91,6 +91,6 @@ make
 make test
 ```
 
-`make` runs data preparation, published benchmark replication, observational estimation, balance diagnostics, sensitivity analysis, and the lottery-based IV analysis in order. The development-only `make pilot` and `make sensitivity-pilot` targets run the existing small bootstrap checks.
+`make` runs data preparation, published benchmark replication, observational estimation, balance diagnostics, sensitivity analysis, the lottery-based IV analysis, and principal stratification in order. The development-only `make pilot` and `make sensitivity-pilot` targets run the existing small bootstrap checks.
 
 `renv.lock` records the R package versions. Some packages may require additional build tools if a precompiled binary is unavailable.

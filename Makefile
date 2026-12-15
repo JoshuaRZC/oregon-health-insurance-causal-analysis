@@ -1,6 +1,6 @@
-.PHONY: all prepare benchmark observational diagnostics sensitivity iv pilot sensitivity-pilot test
+.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata pilot sensitivity-pilot test
 
-all: iv
+all: principal-strata
 
 prepare:
 	Rscript scripts/01_data-preparation.R
@@ -19,6 +19,9 @@ sensitivity: diagnostics
 
 iv: sensitivity
 	Rscript scripts/06_instrumental-variables.R
+
+principal-strata: iv
+	Rscript scripts/07_principal-stratification.R
 
 sensitivity-pilot: observational
 	Rscript scripts/05_sensitivity-pilot.R
