@@ -93,4 +93,12 @@ make test
 
 `make` runs data preparation, published benchmark replication, observational estimation, balance diagnostics, sensitivity analysis, the lottery-based IV analysis, principal stratification, partial identification, and research extensions in order. The development-only `make pilot` and `make sensitivity-pilot` targets run the existing small bootstrap checks.
 
+The household bootstrap is a separate, long-running task. After `make` has produced the prerequisite data and point estimates, run:
+
+```sh
+make inference B=999 WORKERS=2 SEED=20261214
+```
+
+The default checkpoint directory is `results/cache/m9-bootstrap/` and is ignored by Git. Monitor `results/cache/m9-bootstrap/progress.log` while it runs; successful completion requires the requested number of checkpoint files and the completion message. After an interruption, use `make inference B=999 WORKERS=2 SEED=20261214 RESUME=true`; increasing `B` continues the existing deterministic replicate streams. Keep the same seed, inputs, code, R environment, and thread settings when resuming. Once computation is complete, `make inference-summary B=999 SEED=20261214` writes tables and figures inside the checkpoint directory without refitting models. Review failure rates and valid replicate counts before interpreting intervals. A computable replicate may still carry an empirical IV-compatibility or out-of-range diagnostic; inspect the status table as well as the counts.
+
 `renv.lock` records the R package versions. Some packages may require additional build tools if a precompiled binary is unavailable.

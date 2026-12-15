@@ -1,4 +1,4 @@
-.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification extensions pilot sensitivity-pilot test
+.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification extensions inference inference-summary pilot sensitivity-pilot test
 
 all: extensions
 
@@ -39,3 +39,16 @@ test:
 	@set -e; for test in tests/test-*.R; do \
 		Rscript "$$test"; \
 	done
+
+# M9 is explicit; ordinary make does not run the bootstrap.
+B ?= 999
+WORKERS ?= 2
+SEED ?= 20261214
+BOOTSTRAP_OUT ?= results/cache/m9-bootstrap
+RESUME ?= false
+
+inference:
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 Rscript scripts/10_statistical-inference.R --mode=run --replicates=$(B) --workers=$(WORKERS) --seed=$(SEED) --output="$(BOOTSTRAP_OUT)" --resume=$(RESUME)
+
+inference-summary:
+	OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 MKL_NUM_THREADS=1 Rscript scripts/10_statistical-inference.R --mode=summary --replicates=$(B) --workers=$(WORKERS) --seed=$(SEED) --output="$(BOOTSTRAP_OUT)"
