@@ -1,7 +1,35 @@
-% Uncomment headings as the section text is drafted.
-% \section{Study Design, Data, and Causal Estimands}\label{sec:study-design}
-% \subsection{The Oregon Health Insurance Experiment}
-% \subsection{Data and Analytical Samples}
-% \subsection{Treatments, Outcomes, and Baseline Covariates}
-% \subsection{Potential Outcomes and Causal Estimands}
-% \subsection{Statistical Inference and Reproducibility}
+\section{Study Design, Data, and Causal Estimands}\label{sec:study-design}
+
+\subsection{The Oregon Health Insurance Experiment}
+In 2008, Oregon reopened a waiting list for its previously closed Medicaid program for low-income adults and drew names from the list to offer an opportunity to apply for coverage. Selection extended the application opportunity to household members but did not guarantee enrollment. Conversely, unselected individuals could obtain other Medicaid coverage. Lottery selection therefore provides a randomized encouragement rather than randomized enrollment. Because each listed household member could be drawn, selection probabilities depended on the number of household members on the list; assignment and outcomes may also be dependent within households \citep{finkelstein2012,ohieguide2014}. The lottery comparison addresses a different source of variation in coverage from a comparison of enrollees and nonenrollees.
+
+\subsection{Data and Analytical Samples}
+We use the public-use lottery-list, state-program, and twelve-month survey files, joined by individual identifier \citep{finkelstein2018data,ohieguide2014}. After the study's eligibility and record exclusions, the public-use list contains 74,922 individuals. Of these, 58,405 were sent the twelve-month survey, 23,777 returned it, and 23,741 were respondents with positive survey weights (\cref{tab:sample}). The original list before these study exclusions contained 89,824 distinct individuals.
+
+For each outcome, we retain positive-weight respondents with an observed response and complete covariates under the most extensive specification. This yields common samples across observational estimators and specifications within an outcome; item nonresponse leads to different samples across outcomes. For medical debt, 23,451 respondents have an observed outcome and 23,450 remain after the covariate restriction. The original first-year replication uses the former outcome-observed sample, explaining its slightly different sample size.
+
+The official weight is the product of adjustments for intensive follow-up of a 30\% subsample of initial nonrespondents and for a new insurance lottery during survey fielding \citep{ohieguide2014}. We use these weights in the selected analytical samples, defining outcome-specific weighted targets rather than assuming representativeness of all lottery registrants or Medicaid-eligible residents. They do not by themselves remove residual survey nonresponse, item nonresponse, or selection bias; a common sample and weighting convention alone do not establish causal identification.
+
+\input{tables/01_sample}
+
+\subsection{Treatments, Outcomes, and Baseline Covariates}
+Let $Z$ indicate lottery selection and $D$ indicate any administrative Medicaid enrollment from March 10, 2008, the earliest notification date, through September 30, 2009. This ever-enrolled measure does not describe duration or timing of coverage and can include enrollment after a respondent's outcome measurement. The primary binary outcome indicates whether the respondent currently owes money for medical expenses. The secondary outcomes indicate borrowing or late payment of other bills to pay health care bills, and at least one primary care visit, each during the preceding six months; the latter excludes hospital, emergency department, and dental visits \citep{finkelstein2018data}.
+
+We consider three nested sets of baseline variables. $X_0$ contains household list size, age in decades (2008 minus birth year), and sex. $X_1$ adds lottery-registration week, preferred English materials, self-registration, telephone, post-office box, and metropolitan ZIP-code indicators. $X_2$ further includes personal SNAP and TANF participation and total household benefits for each program from January 1, 2007 through March 10, 2008, the earliest notification date. Benefits enter as $\log(1+\text{amount})$; household size and registration week are categorical. These records capture aspects of prior economic circumstances but need not capture all confounding. Their window includes the earliest notification date, a boundary relevant to interpretation \citep{ohieguide2014}.
+
+\subsection{Potential Outcomes and Causal Estimands}
+Write $D(z)$ for enrollment under assignment $z$ and $Y(z,d)$ for the outcome under assignment $z$ and receipt $d$; the assignment outcome is $Y^Z(z)=Y\{z,D(z)\}$. Under consistency, the observed values satisfy $D=D(Z)$ and $Y=Y\{Z,D(Z)\}$. The treatment-only outcome $Y(d)$ requires a well-defined intervention; in an IV analysis, the exclusion restriction additionally asserts $Y(z,d)=Y(d)$. Let $S$ be household list size, $X$ baseline covariates, $G$ the principal stratum defined by $(D(0),D(1))$, and $q_i$ the official weight.
+
+For each outcome, let $Q$ denote the conceptual distribution induced by survey weighting in its selected complete-case responder population; its empirical counterpart is $\widehat{\mathbb E}_q(V)=\sum_i q_iV_i/\sum_i q_i$. The target ATE is $\tau=\mathbb E_Q\{Y(1)-Y(0)\}$. The observed outcome-regression functional is $\psi_{\mathrm{OR}}=\mathbb E_Q\{m_1(X)-m_0(X)\}$, where $m_d(X)=\mathbb E_Q(Y\mid D=d,X)$. Equality of $\psi_{\mathrm{OR}}$ and $\tau$ requires the observational assumptions discussed in Section~3; it is not implied by notation \citep{ding2024}.
+
+For an observed variable $V$, define the size-standardized arm expectation and associated contrasts by
+\begin{equation}\label{eq:standardized-arms}
+ M_z(V)=\sum_s Q(S=s)\,\mathbb E_Q(V\mid Z=z,S=s),\quad
+ \Delta_Y=M_1(Y)-M_0(Y),\quad \Delta_D=M_1(D)-M_0(D).
+\end{equation}
+These are observed-data functionals. Under the appropriate assignment and selection assumptions, these contrasts correspond to the outcome intention-to-treat and first-stage effects. The complier LATE is $\tau_c=\mathbb E_Q\{Y(1)-Y(0)\mid D(1)>D(0)\}$; the ratio $\Delta_Y/\Delta_D$ identifies it only under additional IV assumptions, including relevance, exclusion and monotonicity \citep{imbens1994}. Selection into the analytical samples requires separate justification for the assignment assumptions.
+
+\subsection{Statistical Inference and Reproducibility}
+We use 999 household bootstrap draws from the union of the three outcome-specific household samples, resampling within observed household-size-by-lottery cells while preserving cell counts. Original survey weights are retained; repeated selections of a household are treated as distinct bootstrap clusters. Nuisance models are refitted in each draw, and common draws support paired comparisons. We report bootstrap standard errors and percentile confidence intervals where eligible; household-clustered analytical delta-method standard errors provide an independent IV comparison. For suitable partial-identification endpoints, Bonferroni normal outer regions represent uncertainty about identification bounds. Multiplicity adjustment applies only to the prespecified test families.
+
+This bootstrap conditions on observed design-cell counts; it is neither the official survey replicate-weight variance estimator nor exact randomization inference. The medical-debt size-three control cell contains only three households, a limitation resampling cannot remove. Failed computations and empirically incompatible moment estimates are recorded separately, and ineligible formal intervals are withheld. The following section examines enrollment associations and the assumptions needed to interpret adjusted comparisons causally.
