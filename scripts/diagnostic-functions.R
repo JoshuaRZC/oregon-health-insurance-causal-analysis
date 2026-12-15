@@ -57,7 +57,7 @@ fit_diagnostic_models <- function(d, terms) {
 }
 
 # Restricted-sample estimators: no uncertainty is inferred from fixed selection.
-restricted_estimates <- function(d, fit, terms) {
+restricted_estimates <- function(d, fit, terms, return_predictions = FALSE) {
   q <- d$survey_weight; D <- d$D; y <- d$y
   output <- list()
   add <- function(name, value = NULL, note = "") {
@@ -78,23 +78,30 @@ restricted_estimates <- function(d, fit, terms) {
   ok_outcome <- fit$status["outcome0"] && fit$status["outcome1"]
   m0 <- m1 <- NULL
   if (ok_outcome) {
-    m0 <- predict(fit$outcome0, newdata = d, type = "response")
-    m1 <- predict(fit$outcome1, newdata = d, type = "response")
-    add("outcome_regression", potential_means(y, D, q, "or", m0 = m0, m1 = m1))
-  } else add("outcome_regression", note = "Outcome model failed")
+    predictions <- tryCatch(list(m0 = predict(fit$outcome0, newdata = d, type = "response"),
+                                 m1 = predict(fit$outcome1, newdata = d, type = "response")), error = function(e) NULL)
+    ok_outcome <- !is.null(predictions) && all(is.finite(predictions$m0)) && all(is.finite(predictions$m1))
+    if (ok_outcome) { m0 <- predictions$m0; m1 <- predictions$m1 }
+  }
+  if (ok_outcome) add("outcome_regression", potential_means(y, D, q, "or", m0 = m0, m1 = m1))
+  else add("outcome_regression", note = "Outcome model or prediction failed")
+  scores <- list()
   for (name in c("logistic", "cbps_exact", "cbps_over")) {
     methods <- switch(name, logistic = c("logistic_ht", "logistic_hajek", "logistic_aipw"),
                       cbps_exact = c("cbps_exact_hajek", "cbps_aipw"), cbps_over = "cbps_over_hajek")
     model <- switch(name, logistic = fit$logistic, cbps_exact = fit$exact, cbps_over = fit$over)
     e <- if (is.null(model)) NULL else if (name == "logistic") fitted(model) else model$fitted.values
-    valid <- fit$status[name] && !is.null(e) && all(is.finite(e) & e > 0 & e < 1)
+    valid <- fit$status[name] && !is.null(e) && length(e) == nrow(d) && all(is.finite(e) & e > 0 & e < 1)
+    if (valid) scores[[name]] <- e
     for (method in methods) {
       kind <- if (method == "logistic_ht") "ht" else if (grepl("aipw", method)) "aipw" else "hajek"
       if (!valid || (kind == "aipw" && !ok_outcome)) add(method, note = "Nuisance model failed") else
         add(method, potential_means(y, D, q, kind, e = e, m0 = m0, m1 = m1))
     }
   }
-  do.call(rbind, output)
+  out <- do.call(rbind, output)
+  if (return_predictions) attr(out, "nuisance_predictions") <- list(m0 = m0, m1 = m1, scores = scores)
+  out
 }
 
 household_draw <- function(data) {
