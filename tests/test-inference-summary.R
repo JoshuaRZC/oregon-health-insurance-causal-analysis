@@ -39,3 +39,15 @@ test_that('formal inference eligibility retains raw diagnostics and suppresses i
  expect_false(z$inference_eligible[1]); expect_false(z$inference_eligible[2])
  expect_true(is.na(z$se[1])); expect_equal(z$diagnostic_se[1],.1)
 })
+
+test_that('computational diagnostics are descriptive even in a complete run', {
+ x <- data.frame(estimator='diagnostic',metric='conditional_feasible',point=1,
+   original_sensitivity_feasible=TRUE,invalid=0,n_dr_out_of_range=0,
+   attempted=999,valid=999,inference='bootstrap',se=.5,
+   percentile_low=0,percentile_high=1,normal_low=0,normal_high=1)
+ y <- apply_inference_eligibility(x,999,999)
+ expect_false(y$inference_eligible)
+ expect_equal(y$eligibility_reason,'descriptive_diagnostic')
+ expect_true(is.na(y$percentile_low))
+ expect_equal(y$diagnostic_percentile_low,0)
+})

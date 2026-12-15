@@ -91,14 +91,28 @@ make
 make test
 ```
 
-`make` runs data preparation, published benchmark replication, observational estimation, balance diagnostics, sensitivity analysis, the lottery-based IV analysis, principal stratification, partial identification, and research extensions in order. The development-only `make pilot` and `make sensitivity-pilot` targets run the existing small bootstrap checks.
+`make` runs data preparation, published benchmark replication, observational estimation, balance diagnostics, sensitivity analysis, the lottery-based IV analysis, principal stratification, partial identification, and research extensions in order.
 
-The household bootstrap is a separate, long-running task. After `make` has produced the prerequisite data and point estimates, run:
+The household bootstrap is a separate, long-running task. After running `make`, start a new run in an empty checkpoint directory:
 
 ```sh
-make inference B=999 WORKERS=4 SEED=20261214
+make inference B=999 WORKERS=4 SEED=20261214 BOOTSTRAP_OUT=results/cache/m9-new
 ```
 
-The default checkpoint directory is `results/cache/m9-bootstrap/` and is ignored by Git. Monitor `results/cache/m9-bootstrap/progress.log` while it runs; successful completion requires the requested number of checkpoint files and the completion message. After an interruption, use `make inference B=999 WORKERS=6 SEED=20261214 RESUME=true`; increasing `B` continues the existing deterministic replicate streams. Workers may be changed on resume; increasing `B` is also supported. Do not change the manifest-tracked scripts, inputs, analysis tables, package versions, or thread settings while a run is active or before resuming. The Makefile limits BLAS, OpenMP, and vecLib threads to one per worker. Run only one inference or summary process against a checkpoint directory at a time; there is no automatic concurrency lock. Once computation is complete, `make inference-summary B=999 SEED=20261214` writes tables and figures inside the checkpoint directory without refitting models. Summaries retain raw diagnostics but withhold formal intervals and tests for incomplete or ineligible results. At least 100 valid draws is a minimum eligibility rule, not a guarantee of Monte Carlo precision. Review failure rates and valid replicate counts before interpreting intervals. A computable replicate may still carry an empirical IV-compatibility or out-of-range diagnostic; inspect the status table as well as the counts.
+To resume an interrupted run, use the same directory and seed with `RESUME=true`. You may change the number of workers:
+
+```sh
+make inference B=999 WORKERS=6 SEED=20261214 BOOTSTRAP_OUT=results/cache/m9-new RESUME=true
+```
+
+To regenerate tables and figures from the completed run without refitting models:
+
+```sh
+make inference-summary B=999 SEED=20261214
+```
+
+- Checkpoints and computation provenance are stored together in the Git-ignored `results/cache/m9-bootstrap/` directory. The summary command verifies them against the original manifest.
+- Keep the code, inputs, packages, and thread settings unchanged during a run and when resuming. Use only one process per checkpoint directory.
+- Review valid replicate counts and diagnostic statuses before interpreting intervals.
 
 `renv.lock` records the R package versions. Some packages may require additional build tools if a precompiled binary is unavailable.

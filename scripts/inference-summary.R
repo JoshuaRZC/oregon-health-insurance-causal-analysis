@@ -24,6 +24,7 @@ apply_inference_eligibility <- function(tab, completed, requested) {
   reason[tab$valid < 100] <- 'insufficient_replicates'
   reason[tab$attempted > 0 & tab$valid / tab$attempted < .95] <- 'failure_rate_over_5pct'
   if (completed < requested) reason[] <- 'incomplete_run'
+  reason[tab$estimator=='diagnostic'] <- 'descriptive_diagnostic'
   tab$inference_eligible <- reason == 'eligible'
   tab$eligibility_reason <- reason
   for (name in c('se','percentile_low','percentile_high','normal_low','normal_high')) {
@@ -31,6 +32,7 @@ apply_inference_eligibility <- function(tab, completed, requested) {
     tab[[name]][!tab$inference_eligible] <- NA_real_
   }
   tab$inference[!tab$inference_eligible] <- 'bootstrap_diagnostic_only'
+  tab$inference[tab$estimator=='diagnostic'] <- 'descriptive_diagnostic'
   tab
 }
 
@@ -239,6 +241,17 @@ summarize_inference <- function(path,B) {
   plot <- tab[tab$outcome=='medical_debt' & tab$estimator=='complier_or' & tab$metric %in% c('population','primary','alternative','composition_primary','composition_alternative','remaining'),]
   fig <- ggplot2::ggplot(plot,ggplot2::aes(y=metric,x=point*100,xmin=percentile_low*100,xmax=percentile_high*100)) + ggplot2::geom_vline(xintercept=0,color='grey60') + ggplot2::geom_errorbar(width=.15,na.rm=TRUE) + ggplot2::geom_point() + ggplot2::scale_y_discrete(labels=function(x) gsub('_',' ',x)) + ggplot2::labs(title='Complier-standardized contrasts and paired differences',x='Risk difference (percentage points)',y=NULL,caption='Model-implied contrasts; bootstrap percentile intervals.') + ggplot2::theme_minimal(base_size=10)
   save_figure('10_complier-inference',fig,8,5,directory=plotdir)
+  plot <- tab[tab$estimator=='paired' & tab$metric=='aipw_minus_iv' & tab$target=='full',]
+  plot$outcome <- factor(plot$outcome,levels=c('primary_care_utilization','borrowing','medical_debt'),
+    labels=c('Primary care utilization','Borrowing / late bills','Medical debt'))
+  fig <- ggplot2::ggplot(plot,ggplot2::aes(y=outcome,x=point*100,xmin=percentile_low*100,xmax=percentile_high*100)) +
+    ggplot2::geom_vline(xintercept=0,color='grey60') + ggplot2::geom_errorbar(width=.15,na.rm=TRUE) +
+    ggplot2::geom_point(size=2) + ggplot2::labs(title='Observational ATE minus IV LATE',
+      subtitle='X2 Logistic AIPW and standardized IV use paired household draws',
+      x='Difference (percentage points)',y=NULL,caption='95% paired bootstrap percentile intervals. ATE and LATE are different estimands.') +
+    ggplot2::theme_minimal(base_size=10)
+  save_figure('10_ate-late-gap-inference',fig,8,4.5,directory=plotdir)
+
   plot <- tab[tab$outcome=='medical_debt' & tab$estimator=='profile' & tab$metric %in% c('snap_participation_complier_minus_target','snap_participation_complier_minus_never','tanf_participation_complier_minus_target','tanf_participation_complier_minus_never'),]
   fig <- ggplot2::ggplot(plot,ggplot2::aes(y=metric,x=point*100,xmin=percentile_low*100,xmax=percentile_high*100)) + ggplot2::geom_vline(xintercept=0,color='grey60') + ggplot2::geom_errorbar(width=.15,na.rm=TRUE) + ggplot2::geom_point() + ggplot2::scale_y_discrete(labels=function(x) gsub('_',' ',x)) + ggplot2::labs(title='Paired baseline profile differences',x='Difference (percentage points)',y=NULL,caption='Bootstrap percentile intervals; IV mixture assumptions apply.') + ggplot2::theme_minimal(base_size=10)
   save_figure('10_profile-inference',fig,8,5,directory=plotdir)

@@ -31,6 +31,14 @@ atomic_rds <- function(x,path) {
 }
 if (file.exists(manifest_path)) {
   previous <- readRDS(manifest_path)
+  if (mode=='summary' && dir.exists(file.path(out,'provenance/computation'))) {
+    original_files <- names(previous$fingerprints)
+    original_paths <- vapply(original_files,function(f) {
+      archived <- file.path(out,'provenance/computation',f)
+      if (file.exists(archived)) archived else f
+    },'')
+    manifest$fingerprints <- setNames(vapply(original_paths,function(f) digest::digest(file=f,algo='sha256',serialize=FALSE),''),original_files)
+  }
   if (!identical(previous,manifest)) stop('Checkpoint manifest mismatch: input, code, environment or seed changed')
   if (mode=='run' && !resume) stop('Existing run: use --resume=true or choose an empty output directory')
 } else {
@@ -51,6 +59,11 @@ completed <- vapply(seq_len(B),valid_checkpoint,logical(1)); todo <- which(!comp
 if (mode=='summary') {
   source('scripts/inference-summary.R')
   tab <- summarize_inference(out,B)
+  report_files <- c('scripts/10_statistical-inference.R','scripts/inference-summary.R','scripts/plotting-functions.R')
+  report_manifest <- list(computation_manifest_sha256=digest::digest(file=manifest_path,algo='sha256',serialize=FALSE),
+    reporting_files=setNames(vapply(report_files,function(f) digest::digest(file=f,algo='sha256',serialize=FALSE),''),report_files),
+    requested=B, completed=sum(completed), generated=as.character(Sys.time()))
+  atomic_rds(report_manifest,file.path(out,'reporting-manifest.rds'))
   cat('Summarized',sum(completed),'completed replicates; output:',out,'\n')
   if (any(!tab$inference_eligible)) cat('Some rows are not eligible for formal inference; inspect eligibility reasons and diagnostics.\n')
   quit(save='no',status=0)

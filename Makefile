@@ -1,4 +1,4 @@
-.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification extensions inference inference-summary pilot sensitivity-pilot test
+.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification extensions inference inference-summary test
 
 all: extensions
 
@@ -29,18 +29,12 @@ partial-identification: principal-strata
 extensions: partial-identification
 	Rscript scripts/09_research-extensions.R
 
-sensitivity-pilot: observational
-	Rscript scripts/05_sensitivity-pilot.R
-
-pilot: observational
-	Rscript scripts/04_bootstrap-pilot.R
-
 test:
 	@set -e; for test in tests/test-*.R; do \
 		Rscript "$$test"; \
 	done
 
-# M9 is explicit; ordinary make does not run the bootstrap.
+# Ordinary make does not run the bootstrap.
 B ?= 999
 WORKERS ?= 2
 SEED ?= 20261214
