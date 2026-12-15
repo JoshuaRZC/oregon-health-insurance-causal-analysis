@@ -1,0 +1,7 @@
+"observed_gap","bias_lower","bias_upper","estimand_lower","estimand_upper","scenario","kappa","status","note"
+0.099480084555505,-0.358706429768561,0.345561885455816,-0.246081800900311,0.458186514324066,"IV unrestricted",NA,"feasible","components share one unknown ATE; ranges cannot vary independently"
+0.099480084555505,0.099480084555505,0.099480084555505,0,0,"heterogeneity restricted",0,"feasible","components share one unknown ATE; ranges cannot vary independently"
+0.099480084555505,0.029053253033067,0.169906916077943,-0.070426831522438,0.070426831522438,"heterogeneity restricted",0.1,"feasible","components share one unknown ATE; ranges cannot vary independently"
+0.099480084555505,-0.0413735784893703,0.240333747600381,-0.140853663044876,0.140853663044875,"heterogeneity restricted",0.2,"feasible","components share one unknown ATE; ranges cannot vary independently"
+0.099480084555505,-0.252654073056684,0.345561885455817,-0.246081800900312,0.352134157612189,"heterogeneity restricted",0.5,"feasible","components share one unknown ATE; ranges cannot vary independently"
+0.099480084555505,-0.358706429768561,0.345561885455817,-0.246081800900312,0.458186514324066,"heterogeneity restricted",1,"feasible","components share one unknown ATE; ranges cannot vary independently"

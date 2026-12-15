@@ -1,0 +1,4 @@
+"comparison","target_effect","gamma","note"
+"zero_effect",0,-0.0528571654745977,"scenario of numerical equality; not estimated ER violation"
+"observational_aipw",-0.079253437064613,-0.0294194130072209,"scenario of numerical equality; not estimated ER violation"
+"complier_standardized_or",-0.0891525704829357,-0.0264919256036017,"scenario of numerical equality; not estimated ER violation"

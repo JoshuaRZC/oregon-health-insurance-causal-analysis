@@ -1,0 +1,24 @@
+"section","measure","estimate","upper"
+"Association","Naive difference",-0.0460381219142856,NA
+"Observational","X1 logistic AIPW",-0.0532790964201574,NA
+"Observational","X2 logistic AIPW",-0.079253437064613,NA
+"Balance","Unadjusted max abs SMD",0.577284207262461,NA
+"Balance","X2 logistic max abs SMD",0.0388161426145257,NA
+"Weights","X2 logistic control ESS",13047.5917863986,NA
+"Weights","X2 logistic treated ESS",4184.41915308826,NA
+"E-value","X2 AIPW point E-value",1.57679162534178,NA
+"IV","Standardized IV LATE",-0.178733521620118,NA
+"Principal strata","Complier proportion",0.295731684775622,NA
+"Principal strata","Complier prior SNAP participation",0.697562704924714,NA
+"Principal strata","Target prior SNAP participation",0.548653099354694,NA
+"Manski ATE bounds","Lower",-0.54797335327156,0.45202664672844
+"IV ATE bounds","Lower",-0.424815322520429,0.279452992703948
+"Heterogeneity bounds","kappa 0.20 lower",-0.319587184664994,-0.0378798585752427
+"M7 thresholds","kappa zero threshold",0.253786117813882,NA
+"M7 thresholds","kappa AIPW threshold",0.141253102553408,NA
+"Composition","Population OR",-0.0799214527921201,NA
+"Composition","Complier-standardized OR",-0.0891525704829357,NA
+"ER sensitivity","gamma zero threshold",-0.0528571654745977,NA
+"ER sensitivity","gamma AIPW threshold",-0.0294194130072209,NA
+"M4 sensitivity","DR null tipping epsilon0",0.866565309995443,NA
+"M4 sensitivity","DR null tipping epsilon1",0.866637157910082,NA
