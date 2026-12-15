@@ -13,11 +13,24 @@ outer_region <- function(lower, upper, lower_se, upper_se) {
   data.frame(lower=lower-qnorm(.975)*lower_se, upper=upper+qnorm(.975)*upper_se)
 }
 
-flag_unavailable_sensitivity <- function(tab) {
-  invalid <- tab$estimator %in% c('plugin_logistic','plugin_cbps_exact','dr_logistic','dr_cbps_exact') & !is.finite(tab$point)
-  tab$status[invalid] <- paste0('original_sensitivity_infeasible;',tab$status[invalid])
-  tab$inference[invalid] <- 'bootstrap_diagnostic_only_original_infeasible'
-  for (name in c('percentile_low','percentile_high','normal_low','normal_high')) tab[[name]][invalid] <- NA_real_
+# Diagnostic bootstrap summaries remain available even when formal inference is withheld.
+apply_inference_eligibility <- function(tab, completed, requested) {
+  sensitivity <- tab$estimator %in% c('plugin_logistic','plugin_cbps_exact','dr_logistic','dr_cbps_exact')
+  reason <- rep('eligible', nrow(tab))
+  reason[!is.finite(tab$point)] <- 'original_point_unavailable'
+  reason[tab$estimator=='complier_or' & tab$metric %in% c('composition_share_primary','composition_share_alternative')] <- 'ratio_nonregular_exploratory'
+  reason[sensitivity & !tab$original_sensitivity_feasible] <- 'original_sensitivity_infeasible'
+  reason[sensitivity & (tab$invalid > 0 | tab$n_dr_out_of_range > 0)] <- 'sensitivity_exploratory_conditional_or_out_of_range'
+  reason[tab$valid < 100] <- 'insufficient_replicates'
+  reason[tab$attempted > 0 & tab$valid / tab$attempted < .95] <- 'failure_rate_over_5pct'
+  if (completed < requested) reason[] <- 'incomplete_run'
+  tab$inference_eligible <- reason == 'eligible'
+  tab$eligibility_reason <- reason
+  for (name in c('se','percentile_low','percentile_high','normal_low','normal_high')) {
+    tab[[paste0('diagnostic_',name)]] <- tab[[name]]
+    tab[[name]][!tab$inference_eligible] <- NA_real_
+  }
+  tab$inference[!tab$inference_eligible] <- 'bootstrap_diagnostic_only'
   tab
 }
 
@@ -103,6 +116,8 @@ summarize_inference <- function(path,B) {
       bias=if(length(v))mean(v)-point else NA_real_,se=se,percentile_low=ci[1],percentile_high=ci[2],
       normal_low=point-qnorm(.975)*se,normal_high=point+qnorm(.975)*se,
       attempted=length(records),valid=length(v),invalid=length(records)-length(v),
+      n_counterfactual_infeasible=sum(x$status=='counterfactual_infeasible'),
+      n_dr_out_of_range=sum(x$status=='dr_mean_out_of_range'),
       status=if(length(v)<100) 'insufficient_replicates' else if(length(v)/length(records)<.95) 'failure_rate_over_5pct' else 'ok',
       inference='stratified_household_bootstrap_percentile', stringsAsFactors=FALSE)
   })
@@ -113,10 +128,20 @@ summarize_inference <- function(path,B) {
     extra <- missing[key]; extra$point <- missing$point
     for(nm in c('bootstrap_mean','bias','se','percentile_low','percentile_high','normal_low','normal_high')) extra[[nm]] <- NA_real_
     extra$attempted <- length(records); extra$valid <- 0L; extra$invalid <- length(records)
+    extra$n_counterfactual_infeasible <- 0L; extra$n_dr_out_of_range <- 0L
     extra$status <- 'no_valid_replicates'; extra$inference <- 'stratified_household_bootstrap_percentile'
     tab <- rbind(tab,extra[names(tab)])
   }
-  tab <- flag_unavailable_sensitivity(tab)
+  tab$original_sensitivity_feasible <- TRUE
+  original <- read.csv('results/tables/05_sensitivity-estimator-comparison.csv')
+  for (i in seq_len(nrow(original))) {
+    est <- paste0(if (original$estimator[i]=='plug_in') 'plugin' else 'dr','_',original$model[i])
+    metric <- paste(original$epsilon0[i],original$epsilon1[i],sep='_')
+    idx <- tab$estimator==est & tab$metric==metric & tab$outcome=='medical_debt'
+    tab$original_sensitivity_feasible[idx] <- isTRUE(original$feasible[i]) &&
+      (original$estimator[i]!='dr' || isTRUE(original$means_in_range[i]))
+  }
+  tab <- apply_inference_eligibility(tab,length(records),B)
   tab$requested <- B; tab$completed <- length(records)
   tab$quantile_rank_mcse <- sqrt(tab$valid * .025 * .975)
   tab$mc_note <- 'Binomial standard deviation of 2.5% quantile rank; not endpoint-scale uncertainty'
@@ -182,11 +207,15 @@ summarize_inference <- function(path,B) {
     ab <- merge(a,b,by='replicate'); ab <- ab[is.finite(ab$value.x)&is.finite(ab$value.y),]
     covariances[[length(covariances)+1]] <- data.frame(outcome=o,target='full',estimator='aipw_vs_iv',n_paired=nrow(ab),covariance=if(nrow(ab)>1)cov(ab$value.x,ab$value.y) else NA_real_)
   }
-  covariance <- do.call(rbind,covariances); write.csv(covariance,file.path(path,'tables','10_paired-covariance.csv'),row.names=FALSE)
+  covariance <- do.call(rbind,covariances)
+  covariance$inference_eligible <- length(records)==B & covariance$n_paired>=100 & covariance$n_paired/length(records)>=.95
+  covariance$note <- 'Raw paired covariance; assess missing draws and Monte Carlo precision'
+  write.csv(covariance,file.path(path,'tables','10_paired-covariance.csv'),row.names=FALSE)
   lo <- tab[tab$estimator %in% c('manski_bounds','iv_bounds') & tab$metric=='lower',]
   up <- tab[tab$estimator %in% c('manski_bounds','iv_bounds') & tab$metric=='upper',]
   outer <- merge(lo,up,by=c('outcome','target','spec','estimator'),suffixes=c('_lower','_upper'))
   region <- outer_region(outer$point_lower,outer$point_upper,outer$se_lower,outer$se_upper)
+  outer$inference_eligible <- outer$inference_eligible_lower & outer$inference_eligible_upper
   outer$outer_low <- region$lower; outer$outer_high <- region$upper
   outer$outer_method <- 'Bonferroni normal asymptotic; no parameter-space truncation'
   write.csv(outer,file.path(path,'tables','10_partial-identification-outer.csv'),row.names=FALSE)
@@ -198,7 +227,7 @@ summarize_inference <- function(path,B) {
   save_figure('10_observational-inference',fig,8,5,directory=plotdir)
   plot <- tab[tab$estimator=='standardized_iv' & tab$metric=='wald' & tab$target=='full',]
   iv_plot <- rbind(data.frame(outcome=plot$outcome,method='Bootstrap percentile',point=plot$point,low=plot$percentile_low,high=plot$percentile_high),
-                   data.frame(outcome=plot$outcome,method='Cluster delta normal',point=plot$point,low=plot$point-qnorm(.975)*plot$analytic_se,high=plot$point+qnorm(.975)*plot$analytic_se))
+                   data.frame(outcome=plot$outcome,method='Cluster delta normal',point=plot$point,low=ifelse(plot$inference_eligible,plot$point-qnorm(.975)*plot$analytic_se,NA_real_),high=ifelse(plot$inference_eligible,plot$point+qnorm(.975)*plot$analytic_se,NA_real_)))
   fig <- ggplot2::ggplot(iv_plot,ggplot2::aes(y=outcome,x=point*100,xmin=low*100,xmax=high*100,color=method)) + ggplot2::geom_vline(xintercept=0,color='grey60') + ggplot2::geom_errorbar(width=.15,na.rm=TRUE,position=ggplot2::position_dodge(width=.4)) + ggplot2::geom_point(position=ggplot2::position_dodge(width=.4)) + ggplot2::scale_y_discrete(labels=function(x) gsub('_',' ',x)) + ggplot2::labs(title='Standardized IV: bootstrap and analytical intervals',x='Risk difference (percentage points)',y=NULL,color=NULL) + ggplot2::theme_minimal(base_size=10) + ggplot2::theme(legend.position='bottom')
   save_figure('10_iv-inference',fig,8,5,directory=plotdir)
   plot <- tab[tab$outcome=='medical_debt' & tab$estimator=='principal' & tab$target=='full' & tab$metric %in% c('always_treated','complier_treated','complier_untreated','never_untreated'),]

@@ -30,8 +30,21 @@ inference_frame <- function() {
 }
 
 # Each row is a separately valid or failed statistic, sharing the replicate ID.
-inference_replicate <- function(frame, stream, replicate_id) {
-  start <- proc.time()[['elapsed']]; d <- stratified_household_draw(frame$data,stream)
+inference_replicate <- function(frame, stream, replicate_id, identity = FALSE) {
+  old_kind <- RNGkind(); had_seed <- exists('.Random.seed', envir=.GlobalEnv, inherits=FALSE)
+  if (had_seed) old_seed <- get('.Random.seed', envir=.GlobalEnv)
+  on.exit({
+    do.call(RNGkind,as.list(old_kind))
+    if (had_seed) assign('.Random.seed',old_seed,envir=.GlobalEnv)
+    else if (exists('.Random.seed',envir=.GlobalEnv,inherits=FALSE)) rm('.Random.seed',envir=.GlobalEnv)
+  },add=TRUE)
+  RNGkind("L'Ecuyer-CMRG")
+  start <- proc.time()[['elapsed']]
+  if (identity) {
+    d <- frame$data
+    d$bootstrap_household_id <- match(d$household_id,unique(d$household_id))
+  } else d <- stratified_household_draw(frame$data,stream)
+  assign('.Random.seed',parallel::nextRNGSubStream(stream),envir=.GlobalEnv)
   results <- list(); warnings <- character(); nfits <- 0L
   rss <- if (requireNamespace('ps',quietly=TRUE)) as.numeric(ps::ps_memory_info()[['rss']]) else NA_real_
   add <- function(outcome,target,spec,estimator,metric,value=NA_real_,status='ok',reason='') {

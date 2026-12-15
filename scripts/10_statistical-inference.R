@@ -52,7 +52,7 @@ if (mode=='summary') {
   source('scripts/inference-summary.R')
   tab <- summarize_inference(out,B)
   cat('Summarized',sum(completed),'completed replicates; output:',out,'\n')
-  if (any(tab$status!='ok')) cat('Some inference rows have fewer than 100 valid draws or more than 5% failures; inspect diagnostics.\n')
+  if (any(!tab$inference_eligible)) cat('Some rows are not eligible for formal inference; inspect eligibility reasons and diagnostics.\n')
   quit(save='no',status=0)
 }
 frame <- inference_frame()
@@ -65,23 +65,29 @@ worker <- function(i) {
  r <- tryCatch(inference_replicate(frame,streams[[i]],as.integer(i)),error=function(e) list(replicate=as.integer(i),fatal=conditionMessage(e),elapsed=proc.time()[['elapsed']]-started))
  r$seed <- streams[[i]]; r
 }
+check_core <- function(completed, final=FALSE) {
+  n <- sum(completed)
+  if (!n) return(invisible(NULL))
+  rates <- core_failure_rates(lapply(paths[completed],readRDS)); bad <- rates[rates$failure_rate>.05,]
+  log_line(if(final) 'final core check:' else 'core check:',n,'completed; maximum failure rate',max(rates$failure_rate))
+  if (n>=100 && nrow(bad)) {
+    for (j in seq_len(nrow(bad))) log_line('ALERT:',bad$outcome[j],bad$estimator[j],'failure rate',bad$failure_rate[j])
+    stop('Core failure rate exceeds 5%; inspect diagnostics before continuing')
+  }
+}
+if (sum(completed)>=100) check_core(completed)
 while (length(todo)) {
- batch <- head(todo,workers)
+ before <- sum(completed); batch <- head(todo,workers)
  results <- if (workers==1) lapply(batch,worker) else parallel::mclapply(batch,worker,mc.cores=workers,mc.set.seed=FALSE)
  for (j in seq_along(batch)) {
   i <- batch[j]; r <- results[[j]]
   if (inherits(r,'try-error') || !is.list(r)) stop('Worker process failed before checkpoint; retry with --resume=true')
-  atomic_rds(r,paths[i]); log_line('replicate',i,'/',B,'elapsed',round(r$elapsed,2),'fatal',if (is.null(r$fatal)) 'none' else r$fatal)
+  atomic_rds(r,paths[i]); completed[i] <- TRUE
+  log_line('replicate',i,'/',B,'elapsed',round(r$elapsed,2),'fatal',if (is.null(r$fatal)) 'none' else r$fatal)
  }
  if (any(vapply(results,function(x) !is.null(x$fatal),logical(1)))) stop('Fatal replicate implementation error; inspect checkpoints before resuming')
- if (i>=100 && i%%20==0) {
-   previous <- lapply(paths[seq_len(i)],readRDS)
-   rates <- core_failure_rates(previous); bad <- rates[rates$failure_rate>.05,]
-   if (nrow(bad)) {
-     for (j in seq_len(nrow(bad))) log_line('ALERT:',bad$outcome[j],bad$estimator[j],'failure rate',bad$failure_rate[j])
-     stop('Core failure rate exceeds 5%; inspect diagnostics before continuing')
-   }
- }
+ if (monitor_threshold_crossed(before,sum(completed))) check_core(completed)
  todo <- todo[-seq_along(batch)]
 }
+check_core(completed,final=TRUE)
 log_line('bootstrap run complete; run --mode=summary separately')

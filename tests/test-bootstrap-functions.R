@@ -101,3 +101,13 @@ test_that('core failure alerts count missing and invalid outcomes separately', {
   expect_equal(rates$failure_rate[1],.5)
   expect_true(all(rates$failure_rate[-1]==0))
 })
+
+
+test_that('monitoring catches crossed thresholds for arbitrary batch sizes and resumes', {
+  expect_true(monitor_threshold_crossed(99,102))
+  expect_true(monitor_threshold_crossed(118,125))
+  expect_true(monitor_threshold_crossed(98,145))
+  expect_false(monitor_threshold_crossed(100,119))
+  expect_false(monitor_threshold_crossed(0,99))
+  expect_error(monitor_threshold_crossed(5,4),'Invalid')
+})

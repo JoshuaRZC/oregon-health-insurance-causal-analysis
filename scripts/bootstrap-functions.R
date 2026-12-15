@@ -77,3 +77,9 @@ core_failure_rates <- function(records) {
   },0.0)
   keys
 }
+
+monitor_threshold_crossed <- function(before, after, start=100L, interval=20L) {
+  if (before < 0 || after < before || start < 1 || interval < 1) stop('Invalid monitoring counts')
+  count <- function(n) if (n < start) 0L else 1L + (n-start) %/% interval
+  count(after) > count(before)
+}
