@@ -1,6 +1,6 @@
-.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification pilot sensitivity-pilot test
+.PHONY: all prepare benchmark observational diagnostics sensitivity iv principal-strata partial-identification extensions pilot sensitivity-pilot test
 
-all: partial-identification
+all: extensions
 
 prepare:
 	Rscript scripts/01_data-preparation.R
@@ -25,6 +25,9 @@ principal-strata: iv
 
 partial-identification: principal-strata
 	Rscript scripts/08_partial-identification.R
+
+extensions: partial-identification
+	Rscript scripts/09_research-extensions.R
 
 sensitivity-pilot: observational
 	Rscript scripts/05_sensitivity-pilot.R
