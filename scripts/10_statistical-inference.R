@@ -1,4 +1,6 @@
 source('scripts/inference-computation.R')
+
+# Parse the requested run, resume, or summary configuration.
 args <- commandArgs(trailingOnly=TRUE)
 allowed <- c('mode','replicates','workers','seed','output','resume')
 if (any(!grepl('^--[a-z-]+=',args)) || any(!sub('^--([^=]+)=.*$','\\1',args) %in% allowed)) stop('Unknown or malformed argument')
@@ -17,6 +19,8 @@ if (!mode %in% c('run','summary') || is.na(B) || B<1 || is.na(workers) || worker
 if (!dir.exists(out) && mode=='summary') stop('No existing checkpoint directory')
 dir.create(out,recursive=TRUE,showWarnings=FALSE)
 dir.create(file.path(out,'checkpoints'),showWarnings=FALSE)
+
+# Fingerprint the computation inputs and environment before reading checkpoints.
 files <- c('configs/analysis.yml','renv.lock','data/processed/01_candidate-first-year.rds',
  'data/processed/03_observational-diagnostics.rds',list.files('scripts',pattern='[.]R$',full.names=TRUE),
  list.files('results/tables',pattern='^(03|05|06|07|08|09)_.*[.]csv$',full.names=TRUE))
@@ -29,6 +33,8 @@ atomic_rds <- function(x,path) {
   tmp <- tempfile(pattern='.checkpoint-',tmpdir=dirname(path)); on.exit(unlink(tmp),add=TRUE)
   saveRDS(x,tmp); if (!file.rename(tmp,path)) stop('Atomic checkpoint rename failed')
 }
+
+# Verify original computation files separately from later reporting code.
 if (file.exists(manifest_path)) {
   previous <- readRDS(manifest_path)
   if (mode=='summary' && dir.exists(file.path(out,'provenance/computation'))) {
@@ -46,6 +52,8 @@ if (file.exists(manifest_path)) {
   if (length(list.files(file.path(out,'checkpoints'),all.files=FALSE))) stop('Existing checkpoints without manifest; choose a clean directory')
   atomic_rds(manifest,manifest_path)
 }
+
+# Check each saved replicate against its deterministic stream before resuming.
 streams <- bootstrap_streams(seed,B)
 paths <- file.path(out,'checkpoints',sprintf('replicate-%06d.rds',seq_len(B)))
 valid_checkpoint <- function(i) {
@@ -56,6 +64,8 @@ valid_checkpoint <- function(i) {
  TRUE
 }
 completed <- vapply(seq_len(B),valid_checkpoint,logical(1)); todo <- which(!completed)
+
+# Summarize existing checkpoints without rerunning the bootstrap.
 if (mode=='summary') {
   source('scripts/inference-summary.R')
   tab <- summarize_inference(out,B)
@@ -68,6 +78,8 @@ if (mode=='summary') {
   if (any(!tab$inference_eligible)) cat('Some rows are not eligible for formal inference; inspect eligibility reasons and diagnostics.\n')
   quit(save='no',status=0)
 }
+
+# Load the common household frame once for all replicate workers.
 frame <- inference_frame()
 cat('Requested:',B,'Already completed:',sum(completed),'Remaining:',length(todo),'Workers:',workers,'\n')
 log_path <- file.path(out,'progress.log')
@@ -78,6 +90,8 @@ worker <- function(i) {
  r <- tryCatch(inference_replicate(frame,streams[[i]],as.integer(i)),error=function(e) list(replicate=as.integer(i),fatal=conditionMessage(e),elapsed=proc.time()[['elapsed']]-started))
  r$seed <- streams[[i]]; r
 }
+
+# Pause for sustained core failures; completed draws are never replaced.
 check_core <- function(completed, final=FALSE) {
   n <- sum(completed)
   if (!n) return(invisible(NULL))
@@ -89,6 +103,8 @@ check_core <- function(completed, final=FALSE) {
   }
 }
 if (sum(completed)>=100) check_core(completed)
+
+# Save each completed replicate before starting the next batch.
 while (length(todo)) {
  before <- sum(completed); batch <- head(todo,workers)
  results <- if (workers==1) lapply(batch,worker) else parallel::mclapply(batch,worker,mc.cores=workers,mc.set.seed=FALSE)

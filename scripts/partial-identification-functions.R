@@ -1,5 +1,6 @@
 source('scripts/principal-strata-functions.R')
 
+# Bound the population ATE using observed binary outcomes and treatment.
 manski_bounds <- function(d, y, q) {
   if (!length(d) || length(d) != length(y) || length(y) != length(q) || (anyNA(d) || anyNA(y) || anyNA(q)) ||
       any(!d %in% 0:1) || any(!y %in% 0:1) || any(!is.finite(q) | q <= 0) ||
@@ -13,6 +14,7 @@ manski_bounds <- function(d, y, q) {
     lower = r11 - r01 - pd, upper = r11 + pn - r01)
 }
 
+# Calculate marginal IV bounds and flag empirical incompatibility without clipping.
 iv_bounds <- function(joint) {
   x <- principal_summary(joint)
   cell <- function(z,d,y) joint$probability[joint$z == z & joint$d == d & joint$y == y]
@@ -35,6 +37,7 @@ iv_bounds <- function(joint) {
     status = if (feasible) 'feasible' else 'empirical_incompatibility')
 }
 
+# Intersect the heterogeneity restriction with binary-outcome support.
 heterogeneity_bounds <- function(principal, kappa) {
   if (length(kappa) != 1 || !is.numeric(kappa) || !is.finite(kappa) || kappa < 0) stop('Invalid kappa')
   mass <- setNames(principal$proportions$proportion, principal$proportions$type)

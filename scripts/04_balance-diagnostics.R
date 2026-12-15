@@ -1,6 +1,8 @@
 source("scripts/plotting-functions.R")
 source("scripts/observational-functions.R")
 source("scripts/diagnostic-functions.R")
+
+# Load the frozen samples and construct common diagnostic features for all specifications.
 config <- yaml::read_yaml("configs/analysis.yml")
 raw <- as.data.frame(readRDS("data/processed/01_candidate-first-year.rds"))
 predictions <- readRDS("data/processed/03_observational-diagnostics.rds")
@@ -12,6 +14,8 @@ terms <- paste(x2, collapse = " + ")
 raw$age_decade <- (config$reference_year - raw$birthyear_list) / 10
 raw$log1p_snap_amount <- log1p(raw$snap_tot_hh_presurvey12m)
 raw$log1p_tanf_amount <- log1p(raw$tanf_tot_hh_presurvey12m)
+
+# These nonlinear terms and raw benefit amounts are not all in the fitted model basis.
 raw$age_squared <- raw$age_decade^2
 raw$age_female <- raw$age_decade * raw$female_list
 raw$size2_snap <- as.integer(raw$numhh_list == 2) * raw$snap_ever_presurvey12m
@@ -23,6 +27,8 @@ outcomes <- c("medical_debt", "borrowing", "primary_care_utilization")
 models <- c("logistic", "cbps_exact", "cbps_over")
 balance <- summaries <- weights <- scores <- support <- tails <- trim_flow <- trim_estimates <- list()
 trim_ids <- list(); plot_data <- list()
+
+# Join saved predictions to the candidate data using person_id.
 for (outcome in outcomes) {
   for (spec in c("X0", "X1", "X2")) {
     key <- paste(outcome, spec, sep = "_")
@@ -36,6 +42,8 @@ for (outcome in outcomes) {
     x <- model.matrix(basis_formula, d)[, -1, drop = FALSE]
     x <- cbind(x, as.matrix(d[extra]))
     q <- d$survey_weight
+
+    # Compare each group with the other group and with the survey-weighted target.
     for (method in c("unadjusted", models)) {
       w <- if (method == "unadjusted") q else d[[paste0(method, "_weight")]]
       b <- balance_diagnostics(x, d$D, q, w)
@@ -54,6 +62,8 @@ for (outcome in outcomes) {
         }
       }
     }
+
+    # Examine common support and distinguish survey, propensity, and composite weights.
     for (model in models) {
       e <- d[[paste0(model, "_ps")]]
       limits <- sapply(0:1, function(g) range(e[d$D == g]))
@@ -85,6 +95,8 @@ for (outcome in outcomes) {
                                         composite_weight = d[[paste0(model, "_weight")]])
       }
     }
+
+    # Define one logistic-based restricted sample for all estimators at each threshold.
     if (spec == "X2") {
       for (threshold in c(.01, .05)) {
         e <- d$logistic_ps
@@ -117,6 +129,8 @@ for (outcome in outcomes) {
     }
   }
 }
+
+# Save diagnostic tables and the identifiers of retained and excluded participants.
 balance_table <- do.call(rbind, balance)
 summary_table <- do.call(rbind, summaries)
 score_table <- do.call(rbind, scores)
@@ -133,6 +147,8 @@ write.csv(do.call(rbind, trim_estimates), "results/tables/04_trimming-estimates.
 saveRDS(trim_ids, "data/processed/04_trimmed-samples.rds")
 
 dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
+
+# Plot the main medical-debt balance, overlap, and weight diagnostics.
 plot_balance <- subset(balance_table, outcome == "medical_debt" & specification == "X2")
 plot_balance$method <- factor(plot_balance$method, levels = c("unadjusted", models),
                               labels = c("Survey weighted", "Logistic IPW", "CBPS exact", "CBPS over"))
@@ -254,6 +270,7 @@ for (outcome in c("medical_debt", "borrowing", "primary_care_utilization")) {
     e <- switch(model, logistic = fitted(fit$logistic), cbps_exact = fit$exact$fitted.values, cbps_over = fit$over$fitted.values)
     w <- q * ifelse(d$D == 1, 1/e, 1/(1-e))
     b <- balance_diagnostics(x, d$D, q, w)
+
     # Use the full-sample denominator for direct before/after comparison.
     original <- read.csv("results/tables/04_covariate-balance.csv")
     original <- original[original$outcome == outcome & original$specification == "X2" & original$method == model, ]

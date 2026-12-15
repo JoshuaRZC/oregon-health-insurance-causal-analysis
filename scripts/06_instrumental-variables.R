@@ -1,5 +1,7 @@
 source("scripts/iv-functions.R")
 source("scripts/plotting-functions.R")
+
+# Reconstruct the outcome-specific M2 samples and their original survey weights.
 raw <- as.data.frame(readRDS("data/processed/01_candidate-first-year.rds"))
 predictions <- readRDS("data/processed/03_observational-diagnostics.rds")
 config <- yaml::read_yaml("configs/analysis.yml")
@@ -8,6 +10,8 @@ outcomes <- c(medical_debt = "cost_any_owe_12m", borrowing = "cost_borrow_12m",
 benchmark <- read.csv("results/tables/03_common-sample-benchmark.csv")
 results <- strata <- distributions <- joint <- stratum_joint <- moments <- stratum_moments <- checks <- list()
 samples <- list()
+
+# Standardize lottery arms to household-size distributions for both target populations.
 for (outcome in names(outcomes)) {
   p <- predictions[[paste0(outcome, "_X2")]]
   ix <- match(p$person_id, raw$person_id)
@@ -30,6 +34,8 @@ for (outcome in names(outcomes)) {
     by_stratum$scope <- "stratum"
     check <- rbind(check[names(by_stratum)], by_stratum)
     check$outcome <- outcome; check$target <- target; checks[[length(checks) + 1]] <- check
+
+    # Compare the standardized Wald estimate with household-clustered regressions.
     fs <- fixest::feols(D ~ Z + factor(S), data = dat, weights = ~q, cluster = ~household_id, notes = FALSE)
     b <- fixest::feols(Y ~ factor(S) * factor(wave_survey12m) | D ~ Z, data = dat,
                         weights = ~q, cluster = ~household_id, notes = FALSE)
@@ -68,6 +74,8 @@ for (outcome in names(outcomes)) {
     }
   }
 }
+
+# Save standardized estimates, joint probabilities, and stratum diagnostics.
 write.csv(do.call(rbind, results), "results/tables/06_standardized-iv.csv", row.names = FALSE)
 write.csv(do.call(rbind, strata), "results/tables/06_household-strata.csv", row.names = FALSE)
 write.csv(do.call(rbind, distributions), "results/tables/06_lottery-enrollment.csv", row.names = FALSE)
@@ -110,6 +118,7 @@ for (i in seq_len(nrow(programs))) for (sample_name in c("paper_full", "paper_su
 program_results <- do.call(rbind, program_results)
 write.csv(program_results, "results/tables/06_snap-tanf-itt.csv", row.names = FALSE)
 
+# Compare IV estimates and illustrate enrollment rates by household size.
 iv_results <- do.call(rbind, results)
 plot_iv <- subset(iv_results, target == "full")
 plot_iv <- rbind(data.frame(outcome = plot_iv$outcome, method = "Standardized Wald", estimate = plot_iv$wald, se = plot_iv$wald_se),

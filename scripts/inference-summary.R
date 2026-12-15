@@ -1,3 +1,4 @@
+# Use the confidence limit nearest the null when reporting an E-value.
 confidence_limit_evalue <- function(lower, upper) {
   if (!is.finite(lower) || !is.finite(upper) || lower <= 0 || lower > upper) return(NA_real_)
   if (lower <= 1 && upper >= 1) return(1)
@@ -5,10 +6,12 @@ confidence_limit_evalue <- function(lower, upper) {
   r + sqrt(r*(r-1))
 }
 
+# Test each inequality against its zero boundary using a one-sided normal approximation.
 inequality_pvalue <- function(estimate, se) {
   ifelse(is.finite(estimate) & is.finite(se) & se > 0, pnorm(estimate/se), NA_real_)
 }
 
+# Construct a Bonferroni outer region for the two identification-bound endpoints.
 outer_region <- function(lower, upper, lower_se, upper_se) {
   data.frame(lower=lower-qnorm(.975)*lower_se, upper=upper+qnorm(.975)*upper_se)
 }
@@ -97,6 +100,7 @@ inference_points <- function() {
   do.call(rbind,rows)
 }
 
+# Summarize saved draws without refitting nuisance models.
 summarize_inference <- function(path,B) {
   checkpoints <- list.files(file.path(path,'checkpoints'),pattern='^replicate-[0-9]+[.]rds$',full.names=TRUE)
   if (!length(checkpoints)) stop('No completed checkpoints')
@@ -108,6 +112,8 @@ summarize_inference <- function(path,B) {
   dat <- do.call(rbind,lapply(records[!fatal],`[[`,'statistics'))
   key <- c('outcome','target','spec','estimator','metric')
   points <- inference_points(); if (anyDuplicated(points[key])) stop('Duplicate point estimate key')
+
+  # Preserve attempted and valid counts separately for each statistic.
   groups <- split(seq_len(nrow(dat)),interaction(dat[key],drop=TRUE,lex.order=TRUE))
   summaries <- lapply(groups,function(ix) {
     x <- dat[ix,]; finite <- is.finite(x$value) & !x$status %in% c('failed','invalid_denominator','negative_mass','zero_mass','invalid_risk','counterfactual_infeasible','near_zero_gap'); v <- x$value[finite]
@@ -134,6 +140,8 @@ summarize_inference <- function(path,B) {
     extra$status <- 'no_valid_replicates'; extra$inference <- 'stratified_household_bootstrap_percentile'
     tab <- rbind(tab,extra[names(tab)])
   }
+
+  # Check original sensitivity feasibility before permitting formal inference.
   tab$original_sensitivity_feasible <- TRUE
   original <- read.csv('results/tables/05_sensitivity-estimator-comparison.csv')
   for (i in seq_len(nrow(original))) {
@@ -157,6 +165,8 @@ summarize_inference <- function(path,B) {
 
   dir.create(file.path(path,'tables'),showWarnings=FALSE)
   dir.create(file.path(path,'figures'),showWarnings=FALSE)
+
+  # Add analytical comparisons and adjust the prespecified test families.
   p_eligible <- (tab$estimator=='logistic_aipw' & tab$spec=='X2' & tab$metric=='ate' & tab$target=='full') |
     (tab$estimator=='standardized_iv' & tab$metric=='wald' & tab$target=='full')
   tab$p_raw <- ifelse(p_eligible & is.finite(tab$se) & tab$se>0 & is.finite(tab$point),2*pnorm(-abs(tab$point/tab$se)),NA_real_)
@@ -191,6 +201,8 @@ summarize_inference <- function(path,B) {
   write.csv(data.frame(replicate=vapply(records,`[[`,0L,'replicate'),elapsed=vapply(records,`[[`,0.0,'elapsed'),
     fatal=vapply(records,function(x) if(is.null(x$fatal)) '' else x$fatal,''),
     rss_max_observed=vapply(records,function(x) if(is.null(x$rss_max_observed)) NA_real_ else x$rss_max_observed,0.0)),file.path(path,'tables','10_replicate-diagnostics.csv'),row.names=FALSE)
+
+  # Form RR E-values and covariance estimates from paired bootstrap results.
   rr <- tab[tab$metric=='rr',]
   rr$point_e_value <- vapply(rr$point,function(x) if(is.finite(x) && x>0) {r<-max(x,1/x);r+sqrt(r*(r-1))} else NA_real_,0.0)
   rr$confidence_limit_e_value <- mapply(confidence_limit_evalue,rr$percentile_low,rr$percentile_high)
@@ -213,6 +225,8 @@ summarize_inference <- function(path,B) {
   covariance$inference_eligible <- length(records)==B & covariance$n_paired>=100 & covariance$n_paired/length(records)>=.95
   covariance$note <- 'Raw paired covariance; assess missing draws and Monte Carlo precision'
   write.csv(covariance,file.path(path,'tables','10_paired-covariance.csv'),row.names=FALSE)
+
+  # Keep identification intervals and their outer confidence regions distinct.
   lo <- tab[tab$estimator %in% c('manski_bounds','iv_bounds') & tab$metric=='lower',]
   up <- tab[tab$estimator %in% c('manski_bounds','iv_bounds') & tab$metric=='upper',]
   outer <- merge(lo,up,by=c('outcome','target','spec','estimator'),suffixes=c('_lower','_upper'))
@@ -222,6 +236,8 @@ summarize_inference <- function(path,B) {
   outer$outer_method <- 'Bonferroni normal asymptotic; no parameter-space truncation'
   write.csv(outer,file.path(path,'tables','10_partial-identification-outer.csv'),row.names=FALSE)
   write.csv(tab,file.path(path,'tables','10_integrated-inference.csv'),row.names=FALSE)
+
+  # Draw report figures from the same eligibility-filtered results.
   source('scripts/plotting-functions.R')
   plotdir <- file.path(path,'figures')
   plot <- tab[tab$outcome=='medical_debt' & tab$target=='full' & tab$spec=='X2' & tab$metric=='ate' & tab$estimator %in% c('naive','additive_ols','outcome_regression','logistic_hajek','cbps_exact_hajek','cbps_over_hajek','logistic_aipw','cbps_aipw'),]

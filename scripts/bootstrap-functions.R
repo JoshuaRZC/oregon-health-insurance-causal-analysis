@@ -62,6 +62,7 @@ stratified_household_draw <- function(data, stream) {
   out
 }
 
+# Measure missing or failed core estimates across the completed replicates.
 core_failure_rates <- function(records) {
   outcomes <- c('medical_debt','borrowing','primary_care_utilization')
   keys <- expand.grid(outcome=outcomes,estimator=c('logistic_aipw','cbps_aipw','standardized_iv'),stringsAsFactors=FALSE)
@@ -78,6 +79,7 @@ core_failure_rates <- function(records) {
   keys
 }
 
+# Trigger monitoring when a batch crosses a completed-count threshold.
 monitor_threshold_crossed <- function(before, after, start=100L, interval=20L) {
   if (before < 0 || after < before || start < 1 || interval < 1) stop('Invalid monitoring counts')
   count <- function(n) if (n < start) 0L else 1L + (n-start) %/% interval

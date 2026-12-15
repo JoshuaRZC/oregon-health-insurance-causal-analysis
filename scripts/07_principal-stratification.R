@@ -1,10 +1,14 @@
 source('scripts/principal-strata-functions.R')
 source('scripts/plotting-functions.R')
+
+# Use the M5 joint probabilities to identify compliance shares and outcome means.
 joint <- read.csv('results/tables/06_standardized-joint.csv')
 stratum_joint <- read.csv('results/tables/06_stratum-joint.csv')
 iv <- read.csv('results/tables/06_standardized-iv.csv')
 strata <- read.csv('results/tables/06_household-strata.csv')
 proportions <- means <- inequalities <- checks <- list()
+
+# Retain both standardized and stratum-specific inequality and mixture checks.
 for (outcome in unique(joint$outcome)) for (target in c('full', 'size_1_2')) {
   pooled <- joint[joint$outcome == outcome & joint$target == target, ]
   groups <- list(standardized = pooled)
@@ -37,6 +41,7 @@ write.csv(means, 'results/tables/07_principal-outcome-means.csv', row.names = FA
 write.csv(inequalities, 'results/tables/07_iv-inequalities.csv', row.names = FALSE)
 write.csv(checks, 'results/tables/07_mixture-checks.csv', row.names = FALSE)
 
+# Reconstruct the medical-debt sample for pre-lottery baseline profiles.
 raw <- as.data.frame(readRDS('data/processed/01_candidate-first-year.rds'))
 p <- readRDS('data/processed/03_observational-diagnostics.rds')$medical_debt_X2
 ix <- match(p$person_id, raw$person_id)
@@ -50,6 +55,8 @@ features <- list(age = config$reference_year - dat$birthyear_list, female = dat$
  tanf_participation = dat$tanf_ever_presurvey12m, tanf_amount = dat$tanf_tot_hh_presurvey12m)
 binary <- c('female','size_1','size_2','size_3','snap_participation','tanf_participation')
 profiles <- list()
+
+# Compare target and principal-stratum profiles using both complier expressions.
 for (target in c('full','size_1_2')) {
   keep <- if (target == 'full') rep(TRUE, nrow(dat)) else dat$S %in% 1:2
   d <- dat[keep, ]; mass <- proportions[proportions$outcome == 'medical_debt' & proportions$target == target & proportions$scope == 'standardized', ]
@@ -72,6 +79,7 @@ for (target in c('full','size_1_2')) {
 profiles <- do.call(rbind, profiles)
 write.csv(profiles, 'results/tables/07_baseline-profiles.csv', row.names = FALSE)
 
+# Plot medical-debt compliance shares, outcome means, and selected profiles.
 plot <- subset(proportions, outcome == 'medical_debt' & target == 'full')
 plot$scope <- factor(plot$scope, levels = c('standardized','size_1','size_2','size_3'), labels = c('Target','Size 1','Size 2','Size 3'))
 fig <- ggplot2::ggplot(plot, ggplot2::aes(x = scope, y = proportion * 100, fill = type)) + ggplot2::geom_col() +

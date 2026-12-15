@@ -14,6 +14,8 @@ principal_summary <- function(joint, threshold = 0.01) {
   n <- cell(1, 0, 0) + cell(1, 0, 1)
   c <- 1 - a - n
   mass <- c(always = a, complier = c, never = n)
+
+  # Recover identified mixture numerators; retain invalid finite-sample means.
   numerator <- c(always_treated = cell(0, 1, 1),
                  complier_treated = cell(1, 1, 1) - cell(0, 1, 1),
                  complier_untreated = cell(0, 0, 1) - cell(1, 0, 1),
@@ -28,6 +30,8 @@ principal_summary <- function(joint, threshold = 0.01) {
     status = ifelse(mass < -1e-12 | mass > 1 + 1e-12, 'invalid', ifelse(abs(mass) < 1e-12, 'zero_mass', ifelse(mass < threshold, 'small_mass', 'ok'))), row.names = NULL)
   means <- data.frame(quantity = names(numerator), numerator = unname(numerator), denominator = unname(denominator),
                       mean = unname(value), status = unname(status))
+
+  # Negative inequality slack signals empirical incompatibility with the IV model.
   slack <- c(DY = numerator['complier_treated'], D1minusY = c - numerator['complier_treated'],
              Dminus1Y = numerator['complier_untreated'], DplusYminusDY = c - numerator['complier_untreated'])
   inequalities <- data.frame(quantity = c('DY', 'D(1-Y)', '(D-1)Y', 'D+Y-DY'),

@@ -1,5 +1,7 @@
 source("scripts/plotting-functions.R")
 source("scripts/sensitivity-functions.R")
+
+# Calculate point-estimate E-values from the X2 potential outcome means.
 results <- read.csv("results/tables/03_observational-estimates.csv")
 predictions <- readRDS("data/processed/03_observational-diagnostics.rds")
 ev <- subset(results, specification == "X2" & estimator %in% c("logistic_aipw", "cbps_aipw"))
@@ -10,10 +12,13 @@ evalues <- do.call(rbind, lapply(seq_len(nrow(ev)), function(i) {
 }))
 write.csv(evalues, "results/tables/05_e-values.csv", row.names = FALSE)
 
+# Use the saved nuisance predictions to evaluate a fixed epsilon grid.
 p <- predictions$medical_debt_X2
 q <- p$survey_weight; m0 <- p$m0; m1 <- p$m1
 levels <- exp(seq(log(.5), log(2), length.out = 41))
 scenarios <- data.frame(epsilon0 = c(1, .8, 1.25, 1.25, .8), epsilon1 = c(1, 1.25, .8, 1.25, .8))
+
+# Find feasible plug-in null-effect curves and their nearest points to (1, 1).
 all_grid <- selected <- curves <- nearest <- list()
 for (model in c("logistic", "cbps_exact")) {
   e <- p[[paste0(model, "_ps")]]
@@ -83,6 +88,8 @@ write.csv(dr_scenarios, "results/tables/05_dr-sensitivity-scenarios.csv", row.na
 write.csv(dr_curve, "results/tables/05_dr-null-effect-curve.csv", row.names = FALSE)
 write.csv(dr_tips, "results/tables/05_dr-tipping-point.csv", row.names = FALSE)
 write.csv(do.call(rbind, null_checks), "results/tables/05_dr-aipw-check.csv", row.names = FALSE)
+
+# Put plug-in and doubly robust scenarios and tipping points in comparable tables.
 plugin_comparison <- selected
 plugin_comparison$means_in_range <- ifelse(plugin_comparison$feasible, TRUE, NA)
 plugin_comparison$estimator <- "plug_in"

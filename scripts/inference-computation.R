@@ -6,6 +6,7 @@ source('scripts/iv-functions.R')
 source('scripts/partial-identification-functions.R')
 source('scripts/extension-functions.R')
 
+# Form a common household frame while preserving outcome-specific samples.
 inference_frame <- function() {
   raw <- as.data.frame(readRDS('data/processed/01_candidate-first-year.rds'))
   pred <- readRDS('data/processed/03_observational-diagnostics.rds')
@@ -40,10 +41,14 @@ inference_replicate <- function(frame, stream, replicate_id, identity = FALSE) {
   },add=TRUE)
   RNGkind("L'Ecuyer-CMRG")
   start <- proc.time()[['elapsed']]
+
+  # The identity draw checks the pipeline against the original point estimates.
   if (identity) {
     d <- frame$data
     d$bootstrap_household_id <- match(d$household_id,unique(d$household_id))
   } else d <- stratified_household_draw(frame$data,stream)
+
+  # Use a separate deterministic substream for any model fitting randomness.
   assign('.Random.seed',parallel::nextRNGSubStream(stream),envir=.GlobalEnv)
   results <- list(); warnings <- character(); nfits <- 0L
   rss <- if (requireNamespace('ps',quietly=TRUE)) as.numeric(ps::ps_memory_info()[['rss']]) else NA_real_
@@ -53,10 +58,14 @@ inference_replicate <- function(frame, stream, replicate_id, identity = FALSE) {
       estimator=estimator,metric=metric,value=value,status=status,reason=reason,stringsAsFactors=FALSE)
   }
   capture <- function(expr) tryCatch(withCallingHandlers(expr,warning=function(w) {warnings <<- c(warnings,conditionMessage(w)); invokeRestart('muffleWarning')}),error=function(e) e)
+
+  # Reuse the same household draw across outcomes and estimators.
   for (o in names(frame$outcomes)) {
     v <- d[d[[paste0('sample_',o)]],]; v$y <- as.numeric(v[[frame$outcomes[[o]]]]); v$Y <- v$y
     v$D <- as.numeric(v$D); v$q <- v$survey_weight; v$household_id <- v$bootstrap_household_id
     iv_full <- NULL; aipw <- NA_real_; m0x <- m1x <- NULL
+
+    # Recompute standardized IV moments, principal strata, and bounds per target.
     for (target in c('full','size_1_2')) {
       z <- if (target=='full') v else v[v$S %in% 1:2,]
       iv <- capture(standardized_iv(z))
@@ -91,6 +100,8 @@ inference_replicate <- function(frame, stream, replicate_id, identity = FALSE) {
       cond <- vapply(unique(iv$cells$stratum),function(s) iv_bounds(iv$cells[iv$cells$stratum==s,])$feasible,logical(1))
       add(o,target,'design','diagnostic','conditional_feasible',as.numeric(all(cond)))
     }
+
+    # Refit each nuisance model once per outcome and specification.
     for (spec in names(frame$terms)) {
       terms <- paste(frame$terms[[spec]],collapse=' + ')
       fit <- capture(fit_diagnostic_models(v,terms)); nfits <- nfits+1L

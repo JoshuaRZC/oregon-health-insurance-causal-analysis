@@ -1,6 +1,8 @@
 source('scripts/extension-functions.R')
 source('scripts/iv-functions.R')
 source('scripts/plotting-functions.R')
+
+# Reconstruct the medical-debt sample and retrieve the fitted M2 and M5 results.
 raw <- as.data.frame(readRDS('data/processed/01_candidate-first-year.rds'))
 pred <- readRDS('data/processed/03_observational-diagnostics.rds')$medical_debt_X2
 ids <- match(pred$person_id, raw$person_id)
@@ -15,6 +17,8 @@ or <- subset(ests, outcome=='medical_debt' & specification=='X2' & estimator=='o
 pops <- subset(read.csv('results/tables/07_compliance-proportions.csv'), outcome=='medical_debt' & target=='full' & scope=='standardized')
 mass <- setNames(pops$proportion,pops$type)
 if (abs(mass['complier']-iv$first_stage) > 1e-10) stop('M5/M6 first stage mismatch')
+
+# Standardize the fitted outcome contrast to compliers using two expressions.
 g <- pred$m1-pred$m0
 contrast <- complier_contrasts(d,g,mass['complier'])
 if (abs(contrast$population-or) > 1e-10 || abs(contrast$difference-contrast$contrast_itt_over_first_stage) > 1e-10) stop('OR standardization mismatch')
@@ -31,6 +35,7 @@ contrast$gap_identity_error <- contrast$composition+contrast$remaining-contrast$
 contrast$inference <- 'pending_paired_household_bootstrap'
 write.csv(contrast,'results/tables/09_complier-standardized-or.csv',row.names=FALSE)
 
+# Decompose the observational–IV gap over the same unknown population ATE.
 bounds <- subset(read.csv('results/tables/08_iv-bounds.csv'),outcome=='medical_debt' & target=='full')
 h <- read.csv('results/tables/08_heterogeneity-sensitivity.csv')
 gap <- gap_ranges(obs,iv$wald,bounds$lower,bounds$upper); gap$scenario <- 'IV unrestricted'; gap$kappa <- NA_real_; gap$status <- bounds$status
@@ -44,6 +49,7 @@ for (k in c(0,.1,.2,.5,1)) {
 gap$note <- 'components share one unknown ATE; ranges cannot vary independently'
 write.csv(gap,'results/tables/09_ate-late-gap.csv',row.names=FALSE)
 
+# Evaluate exclusion-restriction scenarios and numerical equality thresholds.
 gamma <- seq(-.08,.08,by=.001)
 er <- er_sensitivity(iv$reduced_form,iv$first_stage,gamma)
 er$scenario <- round(er$gamma,3) %in% c(-.08,-.06,-.04,-.02,0,.02,.04,.06,.08)
@@ -68,6 +74,7 @@ alternative <- rbind(data.frame(treatment='any_medicaid', n=iv$n, enrollment=wei
 alternative$window <- '2008-03-10 to 2009-09-30; may extend beyond survey outcome timing'
 write.csv(alternative,'results/tables/09_alternative-treatment.csv',row.names=FALSE)
 
+# Collect the main estimates and diagnostics for an integrated comparison.
 comparison <- read.csv('results/tables/04_method-comparison.csv')
 comparison <- subset(comparison,outcome=='medical_debt' & specification=='X2' & model=='logistic')
 base_balance <- read.csv('results/tables/04_balance-summary.csv')
@@ -95,6 +102,7 @@ integrated <- rbind(integrated, data.frame(section='M4 sensitivity',
   estimate=c(tip4$epsilon0,tip4$epsilon1), upper=NA_real_))
 write.csv(integrated,'results/tables/09_integrated-results.csv',row.names=FALSE)
 
+# Plot the model-implied contrasts, exclusion scenarios, and identification results.
 plot <- data.frame(method=factor(c('Population OR','Complier-standardized OR','Standardized IV LATE'),
  levels=c('Standardized IV LATE','Complier-standardized OR','Population OR')),
  estimate=c(contrast$population,contrast$primary,iv$wald))

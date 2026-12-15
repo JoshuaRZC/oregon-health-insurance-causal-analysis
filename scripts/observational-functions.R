@@ -5,6 +5,7 @@ cluster_se <- function(influence, household) {
   sqrt(h / (h - 1) * sum(cluster_sums^2)) / length(influence)
 }
 
+# Estimate the two potential outcome means under each weighting convention.
 potential_means <- function(y, d, q, method, e = NULL, m0 = NULL, m1 = NULL) {
   q <- q / mean(q)
   if (method == "naive") {
@@ -44,6 +45,7 @@ fit_exact_cbps <- function(x, d, q, initial, tolerance = 1e-8, max_iterations = 
     derivative <- q * (d * (1 - e) / e + (1 - d) * e / (1 - e))
     information <- crossprod(x, x * derivative) / sum(q)
     step <- solve(information, moment)
+
     # Backtrack when a full Newton step increases the balance residual.
     step_size <- 1
     repeat {

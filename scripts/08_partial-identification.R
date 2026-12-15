@@ -1,5 +1,7 @@
 source('scripts/partial-identification-functions.R')
 source('scripts/plotting-functions.R')
+
+# Combine the frozen samples with M5 and M6 results for population ATE bounds.
 raw <- as.data.frame(readRDS('data/processed/01_candidate-first-year.rds'))
 predictions <- readRDS('data/processed/03_observational-diagnostics.rds')
 joint <- read.csv('results/tables/06_standardized-joint.csv')
@@ -13,6 +15,8 @@ config <- yaml::read_yaml('configs/analysis.yml')
 outcomes <- c(medical_debt = 'cost_any_owe_12m', borrowing = 'cost_borrow_12m',
               primary_care_utilization = 'doc_any_12m')
 manski <- iv_results <- conditional <- consistency <- comparisons <- list()
+
+# Compute Manski and IV bounds for the full and size-1/2 targets.
 for (outcome in names(outcomes)) {
   p <- predictions[[paste0(outcome, '_X2')]]
   ix <- match(p$person_id, raw$person_id)
@@ -42,6 +46,8 @@ for (outcome in names(outcomes)) {
       blocks[[length(blocks)+1]] <- cnd
       conditional[[length(conditional)+1]] <- cnd
     }
+
+    # Keep conditional infeasibility distinct from the marginal bound formulas.
     cc <- do.call(rbind, blocks)
     m$outcome <- outcome; m$target <- target; m$n <- sum(keep); m$width <- m$upper-m$lower; m$inference <- 'identification_bounds_not_ci'
     b$outcome <- outcome; b$target <- target; b$width <- b$upper-b$lower; b$inference <- 'identification_bounds_not_ci'
@@ -81,6 +87,7 @@ write.csv(conditional, 'results/tables/08_conditional-feasibility.csv', row.name
 write.csv(consistency, 'results/tables/08_bounds-checks.csv', row.names = FALSE)
 write.csv(comparisons, 'results/tables/08_estimand-comparison.csv', row.names = FALSE)
 
+# Examine heterogeneity restrictions and continuous compatibility thresholds.
 principal <- principal_summary(joint[joint$outcome == 'medical_debt' & joint$target == 'full', ])
 heterogeneity <- do.call(rbind, lapply(seq(0,1,by=.01), function(k) heterogeneity_bounds(principal,k)))
 obs <- comparisons$observational_aipw[comparisons$outcome == 'medical_debt']
@@ -108,6 +115,7 @@ hchecks <- data.frame(nested = all(diff(valid$lower) <= 1e-10) && all(diff(valid
 write.csv(hchecks, 'results/tables/08_heterogeneity-checks.csv', row.names = FALSE)
 write.csv(thresh, 'results/tables/08_heterogeneity-thresholds.csv', row.names = FALSE)
 
+# Plot identification intervals separately from confidence intervals.
 labels <- c(medical_debt='Medical debt', borrowing='Borrowing or late bills', primary_care_utilization='Primary care utilization')
 intervals <- rbind(data.frame(outcome=manski$outcome[manski$target=='full'], method='Manski ATE bounds',
                              lower=manski$lower[manski$target=='full'],upper=manski$upper[manski$target=='full']),

@@ -18,6 +18,7 @@ balance_diagnostics <- function(x, d, q, weights) {
              smd_control_target = (adjusted[1, ] - target) / sd_base)
 }
 
+# Summarize weight concentration and effective sample size within each group.
 weight_statistics <- function(w) {
   n <- length(w)
   data.frame(n = n, min = min(w), p50 = unname(quantile(w, .5)), p90 = unname(quantile(w, .9)),
@@ -26,6 +27,7 @@ weight_statistics <- function(w) {
              ess = sum(w)^2 / sum(w^2))
 }
 
+# Use survey weights to describe propensity-score distributions.
 weighted_quantile <- function(x, w, probs) {
   order <- order(x); x <- x[order]; w <- w[order]
   x[pmin(findInterval(probs * sum(w), cumsum(w), left.open = TRUE) + 1L, length(x))]
@@ -104,6 +106,7 @@ restricted_estimates <- function(d, fit, terms, return_predictions = FALSE) {
   out
 }
 
+# Assign a new cluster ID each time a household is sampled.
 household_draw <- function(data) {
   members <- split(seq_len(nrow(data)), data$household_id)
   draws <- sample.int(length(members), length(members), replace = TRUE)

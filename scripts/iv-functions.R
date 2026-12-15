@@ -35,6 +35,8 @@ standardized_iv <- function(data) {
     stratum[[length(stratum)+1]] <- row
   }
   stratum <- do.call(rbind, stratum); cells <- do.call(rbind, cells); moments <- do.call(rbind, moments)
+
+  # Average each arm over the target household-size distribution.
   joint <- aggregate(I(probability * target_weight) ~ z + d + y, cells, sum)
   names(joint)[4] <- "probability"
   standardized <- aggregate(I(value * target_weight) ~ z + variable, moments, sum)
@@ -42,7 +44,9 @@ standardized_iv <- function(data) {
   get <- function(z, variable) standardized$value[standardized$z == z & standardized$variable == variable]
   first_stage <- get(1,"D") - get(0,"D"); reduced_form <- get(1,"Y") - get(0,"Y")
   wald <- if (abs(first_stage) > .Machine$double.eps) reduced_form / first_stage else NA_real_
+
   # The estimated q-weighted stratum shares are included in both influence functions.
+  # Cluster the reduced-form and first-stage influence functions by household.
   influence <- matrix(NA_real_, nrow = n, ncol = 2, dimnames = list(NULL, c("Y", "D")))
   for (variable in c("Y", "D")) {
     delta <- if (variable == "Y") reduced_form else first_stage
@@ -68,6 +72,7 @@ standardized_iv <- function(data) {
        stratum_moments = moments)
 }
 
+# Compare standardized joint probabilities with their corresponding moments.
 check_joint_identities <- function(iv) {
   cells <- iv$joint
   do.call(rbind, lapply(0:1, function(z) {
@@ -83,6 +88,7 @@ check_joint_identities <- function(iv) {
 }
 
 
+# Repeat the joint-probability checks within each household-size stratum.
 check_stratum_joint <- function(iv) {
   do.call(rbind, lapply(unique(iv$cells$stratum), function(s) do.call(rbind, lapply(0:1, function(z) {
     a <- iv$cells[iv$cells$stratum == s & iv$cells$z == z, ]
