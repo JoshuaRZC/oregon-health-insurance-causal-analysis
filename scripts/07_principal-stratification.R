@@ -100,6 +100,8 @@ fig <- ggplot2::ggplot(plot, ggplot2::aes(x = mean * 100, y = type)) +
  ggplot2::facet_wrap(~feature, scales = 'free_x', nrow = 1) +
  ggplot2::scale_color_manual(values = c('Target population' = '#777777', 'Always-takers' = '#B79D96',
                                         'Compliers' = '#0072B2', 'Never-takers' = '#8BA6A5')) +
+ ggplot2::scale_shape_manual(values = c('Target population' = 18, 'Always-takers' = 15,
+                                        'Compliers' = 17, 'Never-takers' = 16)) +
  ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(.08, .25))) +
  ggplot2::labs(title = 'Pre-lottery program participation', subtitle = 'Medical-debt sample; target and principal-stratum estimates',
                x = 'Estimated participation (%)', y = NULL, caption = 'Panels use different x-axis scales. Point estimates only.') +

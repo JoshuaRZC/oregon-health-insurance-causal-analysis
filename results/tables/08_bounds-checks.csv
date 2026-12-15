@@ -1,0 +1,7 @@
+"outcome","target","manski_width_error","iv_width_error","lower_decomposition_error","upper_decomposition_error","conditional_lower_error","conditional_upper_error","manski_ordered_in_range","iv_ordered_in_range","inside_manski","conditional_model_feasible"
+"medical_debt","full",-1.11022302462516e-16,-2.22044604925031e-16,5.55111512312578e-17,-1.11022302462516e-16,-5.55111512312578e-17,8.88178419700125e-16,TRUE,TRUE,TRUE,TRUE
+"medical_debt","size_1_2",0,0,0,-5.55111512312578e-17,-2.22044604925031e-16,-1.11022302462516e-16,TRUE,TRUE,TRUE,TRUE
+"borrowing","full",0,0,0,0,-4.9960036108132e-16,-1.33226762955019e-15,TRUE,TRUE,TRUE,TRUE
+"borrowing","size_1_2",0,-9.99200722162641e-16,0,-1.0547118733939e-15,2.22044604925031e-16,-4.9960036108132e-16,TRUE,TRUE,TRUE,TRUE
+"primary_care_utilization","full",0,-1.11022302462516e-16,1.11022302462516e-16,5.55111512312578e-17,5.55111512312578e-16,3.33066907387547e-16,TRUE,TRUE,TRUE,FALSE
+"primary_care_utilization","size_1_2",-1.11022302462516e-16,0,0,0,-1.22124532708767e-15,-6.66133814775094e-16,TRUE,TRUE,TRUE,TRUE

@@ -1,0 +1,2 @@
+"nested","homogeneity_status","homogeneity_lower_error","homogeneity_upper_error","kappa_1_status","kappa_1_lower_error","kappa_1_upper_error","infeasible_grid_points"
+TRUE,"feasible",0,0,"feasible",-5.55111512312578e-17,1.11022302462516e-16,0

@@ -1,0 +1,3 @@
+"comparison","value","first_grid_kappa","grid_step","interpretation"
+"zero",0,0.26,0.01,"first_grid_value_not_continuous_threshold"
+"observational_aipw",-0.079253437064613,0.15,0.01,"first_grid_value_not_continuous_threshold"
