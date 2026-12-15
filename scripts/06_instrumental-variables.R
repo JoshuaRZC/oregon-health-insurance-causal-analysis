@@ -112,20 +112,32 @@ write.csv(program_results, "results/tables/06_snap-tanf-itt.csv", row.names = FA
 
 iv_results <- do.call(rbind, results)
 plot_iv <- subset(iv_results, target == "full")
-plot_iv <- rbind(data.frame(outcome = plot_iv$outcome, method = "Standardized Wald", estimate = plot_iv$wald),
-                 data.frame(outcome = plot_iv$outcome, method = "QJE-style 2SLS", estimate = plot_iv$qje_style_2sls))
+plot_iv <- rbind(data.frame(outcome = plot_iv$outcome, method = "Standardized Wald", estimate = plot_iv$wald, se = plot_iv$wald_se),
+                 data.frame(outcome = plot_iv$outcome, method = "QJE-style 2SLS", estimate = plot_iv$qje_style_2sls, se = plot_iv$qje_style_2sls_se))
 plot_iv$outcome <- factor(plot_iv$outcome, levels = names(outcomes), labels = c("Medical debt", "Borrowing or late bills", "Primary care utilization"))
 p1 <- ggplot2::ggplot(plot_iv, ggplot2::aes(x = estimate * 100, y = outcome, color = method, shape = method)) +
-  ggplot2::geom_vline(xintercept = 0, color = "grey60") + ggplot2::geom_point(size = 3, position = ggplot2::position_dodge(width = .5)) +
-  ggplot2::labs(title = "Lottery-based IV estimates", subtitle = "Same outcome-specific samples; methods may weight strata differently", x = "IV estimate (percentage points)", y = NULL, color = NULL, shape = NULL) +
+  ggplot2::geom_vline(xintercept = 0, color = "grey60") +
+  ggplot2::geom_errorbar(ggplot2::aes(xmin = (estimate - qnorm(.975) * se) * 100, xmax = (estimate + qnorm(.975) * se) * 100), width = .15, position = ggplot2::position_dodge(width = .5)) +
+  ggplot2::geom_point(size = 3, position = ggplot2::position_dodge(width = .5)) +
+  ggplot2::labs(title = "Lottery-based IV estimates", subtitle = "95% normal intervals; household-clustered analytical SEs", x = "IV estimate (percentage points)", y = NULL, color = NULL, shape = NULL) +
   ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
 save_figure("06_iv-benchmark-comparison", p1, 8, 5)
 stratum_table <- do.call(rbind, strata)
-plot_rates <- subset(stratum_table, outcome == "medical_debt" & target == "full")
-plot_rates <- rbind(data.frame(size = plot_rates$stratum, lottery = "Not selected", rate = plot_rates$D_z0),
-                    data.frame(size = plot_rates$stratum, lottery = "Selected", rate = plot_rates$D_z1))
-p2 <- ggplot2::ggplot(plot_rates, ggplot2::aes(x = factor(size), y = rate * 100, color = lottery, group = lottery)) +
-  ggplot2::geom_line(linewidth = .7) + ggplot2::geom_point(size = 3) +
+plot_strata <- subset(stratum_table, outcome == "medical_debt" & target == "full")
+plot_rates <- rbind(data.frame(size = plot_strata$stratum, lottery = "Not selected", rate = plot_strata$D_z0),
+                    data.frame(size = plot_strata$stratum, lottery = "Selected", rate = plot_strata$D_z1))
+p2 <- ggplot2::ggplot() +
+  ggplot2::geom_segment(data = plot_strata,
+    ggplot2::aes(x = stratum, xend = stratum, y = D_z0 * 100, yend = D_z1 * 100,
+                 linetype = factor(stratum == 3)), color = "grey55", linewidth = .7, show.legend = FALSE) +
+  ggplot2::scale_linetype_manual(values = c("FALSE" = "solid", "TRUE" = "dashed")) +
+  ggplot2::geom_point(data = plot_rates, ggplot2::aes(x = size, y = rate * 100, color = lottery), size = 3) +
+  ggplot2::geom_text(data = plot_rates, ggplot2::aes(x = size, y = rate * 100, label = sprintf("%.1f%%", rate * 100)),
+                     nudge_x = -.08, hjust = 1, size = 3.3) +
+  ggplot2::geom_text(data = plot_strata,
+    ggplot2::aes(x = stratum + .08, y = (D_z0 + D_z1) * 50,
+                 label = sprintf("%+.1f pp", (D_z1 - D_z0) * 100)), hjust = 0, size = 3.3) +
+  ggplot2::scale_x_continuous(breaks = 1:3, limits = c(.6, 3.5)) +
   ggplot2::labs(title = "Medicaid enrollment by lottery assignment", subtitle = "Survey-weighted rates; size-3 controls: 6 people, 3 households", x = "Household members on lottery list", y = "Ever enrolled in Medicaid (%)", color = NULL) +
   ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = "bottom")
 save_figure("06_enrollment-by-lottery", p2, 8, 5)
