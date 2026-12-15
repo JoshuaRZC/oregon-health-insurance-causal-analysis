@@ -88,10 +88,22 @@ plot <- subset(profiles, target == 'full' & feature %in% c('snap_participation',
 targets <- unique(plot[, c('feature','target_mean')]); targets$type <- 'target'; targets$mean <- targets$target_mean
 plot <- rbind(plot[,c('feature','type','mean')], targets[,c('feature','type','mean')])
 plot$feature <- factor(plot$feature, levels = c('snap_participation','tanf_participation'), labels = c('Prior SNAP','Prior TANF'))
-fig <- ggplot2::ggplot(plot, ggplot2::aes(x = mean * 100, y = feature, color = type, shape = type)) +
- ggplot2::geom_point(size = 3, position = ggplot2::position_dodge(width = .5)) +
- ggplot2::labs(title = 'Pre-lottery program participation', subtitle = 'Medical-debt sample; mixture-identified group means', x = 'Estimated participation (%)', y = NULL, color = NULL, shape = NULL) +
- ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = 'bottom')
+plot$type <- factor(plot$type, levels = c('never','complier','always','target'),
+                    labels = c('Never-takers','Compliers','Always-takers','Target population'))
+plot$label <- ifelse(plot$feature == 'Prior SNAP', sprintf('%.1f%%', plot$mean * 100),
+                     sprintf('%.2f%%', plot$mean * 100))
+fig <- ggplot2::ggplot(plot, ggplot2::aes(x = mean * 100, y = type)) +
+ ggplot2::geom_vline(data = subset(plot, type == 'Target population'),
+                     ggplot2::aes(xintercept = mean * 100), color = 'grey60', linetype = 'dashed') +
+ ggplot2::geom_point(ggplot2::aes(color = type, shape = type), size = 3) +
+ ggplot2::geom_text(ggplot2::aes(label = label), hjust = -.45, size = 3.2, color = 'grey20') +
+ ggplot2::facet_wrap(~feature, scales = 'free_x', nrow = 1) +
+ ggplot2::scale_color_manual(values = c('Target population' = '#777777', 'Always-takers' = '#B79D96',
+                                        'Compliers' = '#0072B2', 'Never-takers' = '#8BA6A5')) +
+ ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = c(.08, .25))) +
+ ggplot2::labs(title = 'Pre-lottery program participation', subtitle = 'Medical-debt sample; target and principal-stratum estimates',
+               x = 'Estimated participation (%)', y = NULL, caption = 'Panels use different x-axis scales. Point estimates only.') +
+ ggplot2::theme_minimal(base_size = 10) + ggplot2::theme(legend.position = 'none')
 save_figure('07_baseline-profiles', fig, 8, 5)
 print(subset(proportions, outcome == 'medical_debt' & scope == 'standardized'))
 print(subset(means, outcome == 'medical_debt' & scope == 'standardized'))
