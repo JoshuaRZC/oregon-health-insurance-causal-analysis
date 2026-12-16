@@ -1,13 +1,13 @@
 \section{Understanding the Complier Population}\label{sec:compliers}
 
 \subsection{Principal Strata and Mixture Identification}
-To understand whom the lottery estimate represents, we distinguish individuals by their enrollment response to assignment. Under monotonicity, principal strata consist of always-takers $G=a$ with $(D(0),D(1))=(1,1)$, compliers $G=c$ with $(0,1)$, and never-takers $G=n$ with $(0,0)$ \citep{frangakis2002,ding2024}. Let $\pi_g=Q(G=g)$. Assignment exchangeability, positivity, consistency and monotonicity identify the proportions, without outcome exclusion:
+To characterize the population represented by the LATE, we classify individuals by their enrollment responses to lottery assignment. Under monotonicity, the principal strata are always-takers $G=a$ with $(D(0),D(1))=(1,1)$, compliers $G=c$ with $(0,1)$, and never-takers $G=n$ with $(0,0)$ \citep{frangakis2002,ding2024}. Let $\pi_g=Q(G=g)$. Assignment exchangeability, positivity, consistency, and monotonicity identify their proportions without outcome exclusion:
 \begin{equation}\label{eq:principal-proportions}
 \pi_a=M_0(D),\qquad \pi_c=M_1(D)-M_0(D),\qquad \pi_n=1-M_1(D).
 \end{equation}
-The pure compliance cells identify always- and never-taker proportions; the first stage identifies the complier proportion.
+The standardized enrollment rate among unselected individuals identifies the always-taker proportion, while the standardized nonenrollment rate among selected individuals identifies the never-taker proportion. The first stage identifies the complier proportion.
 
-For $\mu_{dg}=\mathbb E_Q\{Y(d)\mid G=g\}$, outcome exclusion additionally identifies the following means when the relevant stratum mass is positive:
+Let $\mu_{dg}=\mathbb E_Q\{Y(d)\mid G=g\}$. Under the IV assumptions in \cref{sec:iv}, the following means are identified for strata with positive proportions:
 \begin{equation}\label{eq:principal-outcome-means}
 \begin{aligned}
 \mu_{1a}&=\frac{M_0(DY)}{\pi_a},&
@@ -16,13 +16,13 @@ For $\mu_{dg}=\mathbb E_Q\{Y(d)\mid G=g\}$, outcome exclusion additionally ident
 \mu_{0c}&=\frac{M_0\{(1-D)Y\}-M_1\{(1-D)Y\}}{\pi_c}.
 \end{aligned}
 \end{equation}
-Under exclusion, differencing treated outcome masses cancels always-takers and isolates treated compliers; differencing untreated masses analogously cancels never-takers. Without the relevant exclusion restrictions, the pure compliance cells identify assignment-specific means, but the mixture differences need not isolate complier outcome means. The resulting $\mu_{1c}-\mu_{0c}$ equals the Wald LATE in \cref{eq:late-identification}.
+Exclusion allows differences in treated outcome masses to eliminate always-takers and isolate treated compliers. Differences in untreated masses similarly eliminate never-takers. Without exclusion, these differences need not isolate complier potential-outcome means. The contrast $\mu_{1c}-\mu_{0c}$ equals the Wald LATE in \cref{eq:late-identification}.
 
-Compliers constitute an estimated 29.57\% of the medical-debt target, with risks of 66.62\% without treatment and 48.75\% under treatment (\cref{tab:principal}). The always-taker untreated mean $\mu_{0a}$ and never-taker treated mean $\mu_{1n}$ remain unidentified; the strata with incompletely identified treatment effects account for the remaining 70.43\%. Exclusion restricts assignment's direct effect, not effects within these strata, which are not generally observed.
+Compliers constitute an estimated 29.57\% of the medical-debt target. Their estimated medical-debt risk decreases from 66.62\% without Medicaid to 48.75\% with Medicaid, corresponding to a 17.87-point reduction (\cref{tab:principal}). Always-takers and never-takers account for the remaining 70.43\% of the target, with their counterfactual means $\mu_{0a}$ and $\mu_{1n}$ remaining unidentified.
 \input{tables/05_principal}
 
 \subsection{Baseline Characteristics of Compliers}
-For a fixed pre-assignment characteristic $h(X)$, let $\eta_g(h)=\mathbb E_Q\{h(X)\mid G=g\}$. This permits comparison of compliers with the analytical target. In addition to assignment positivity, enrollment consistency $D=D(Z)$, and monotonicity, baseline profiling requires $Z\indep\{h(X),D(0),D(1)\}\mid S$ in $Q$. It does not require outcome exclusion:
+To characterize baseline differences across principal strata, define $\eta_g(h)=\mathbb E_Q\{h(X)\mid G=g\}$ for a fixed pre-assignment characteristic $h(X)$. Profiling requires assignment positivity, enrollment consistency $D=D(Z)$, monotonicity, and $Z\indep\{h(X),D(0),D(1)\}\mid S$ in $Q$, but not outcome exclusion. These assumptions yield
 \begin{equation}\label{eq:complier-profiles}
 \begin{aligned}
 \eta_a(h)&=\frac{M_0\{Dh(X)\}}{\pi_a},&
@@ -31,20 +31,20 @@ For a fixed pre-assignment characteristic $h(X)$, let $\eta_g(h)=\mathbb E_Q\{h(
 \eta_c^{\mathrm{alt}}(h)&=\frac{M_0\{(1-D)h(X)\}-M_1\{(1-D)h(X)\}}{\pi_c}.
 \end{aligned}
 \end{equation}
-Both complier expressions identify the same population mean under these conditions. Their sample analogues need not coincide: the difference equals $[\widehat M_1\{h(X)\}-\widehat M_0\{h(X)\}]/\hat\pi_c$, so standardized empirical baseline imbalance is amplified by the inverse estimated complier proportion. Benefit measures cannot be guaranteed to precede notification for every record (\cref{sec:study-design}).
+Both complier expressions identify the same population mean. Their sample analogues differ by $[\widehat M_1\{h(X)\}-\widehat M_0\{h(X)\}]/\hat\pi_c$, so the inverse estimated complier proportion amplifies empirical baseline imbalance between standardized lottery arms. Historical benefit measures may not strictly precede notification for every record (\cref{sec:study-design}).
 
-Historical SNAP participation is 54.87\% in the target, 69.76\% among compliers (67.32\% by the alternative expression), and 43.22\% among never-takers. The primary complier-minus-target and complier-minus-never contrasts are 14.89 points (95\% paired CI [12.50, 17.31]) and 26.54 [23.60, 29.47]. The primary-minus-alternative difference is 2.43 [$-2.95$, 7.64] points; its interval includes zero without establishing equivalence. The corresponding TANF participation differences are smaller: 0.03 percentage points ([$-0.66$, 0.74]) for compliers minus the target and 0.47 points ([$-0.25$, 1.22]) for compliers minus never-takers. Both nominal intervals include zero. Under the profiling assumptions, the SNAP contrasts indicate substantial differences in measured historical program participation between the enrollment-responsive population and the analytical target. Whether these distributional differences translate into different treatment-effect contrasts depends on how effect variation relates to the observed characteristics, a question examined through complier standardization in Section 8.
+Historical SNAP participation is substantially higher among compliers (69.76\%) than in the analytical target (54.87\%) or among never-takers (43.22\%). The corresponding differences are 14.89 points (95\% paired CI [12.50, 17.31]) and 26.54 points [23.60, 29.47]. The alternative complier estimate is 67.32\%, with a primary-minus-alternative difference of 2.43 points [$-2.95$, 7.64]. TANF participation shows much smaller estimated differences of 0.03 points [$-0.66$, 0.74] relative to the target and 0.47 points [$-0.25$, 1.22] relative to never-takers. Under the profiling assumptions, higher historical SNAP participation is a distinctive socioeconomic characteristic of the complier population. Section~8 examines whether the observed differences in covariate composition translate into differences in fitted treatment contrasts.
 
 \subsection{Testable Implications of the Instrumental Variable Model}
-The outcome-mixture model adds exclusion to the profiling assumptions and imposes restrictions on enrollment and outcomes. Let $\Delta(V)=M_1(V)-M_0(V)$. For binary $D$ and $Y$, the maintained assignment, positivity, consistency, monotonicity and exclusion restrictions imply \citep{ding2024}
+The IV assumptions in \cref{sec:iv} impose observable restrictions on the joint distribution of enrollment and outcomes. Let $\Delta(V)=M_1(V)-M_0(V)$. For binary $D$ and $Y$, these assumptions imply \citep{ding2024}
 \begin{equation}\label{eq:iv-inequalities}
 \begin{aligned}
 \Delta(DY)&=\pi_c\mu_{1c}\geq0, & \Delta\{D(1-Y)\}&=\pi_c(1-\mu_{1c})\geq0,\\
 \Delta\{(D-1)Y\}&=\pi_c\mu_{0c}\geq0, & \Delta(D+Y-DY)&=\pi_c(1-\mu_{0c})\geq0.
 \end{aligned}
 \end{equation}
-All twelve full-target standardized slacks across the three outcomes are positive. Let $\delta_j$ denote the population slack of the $j$th marginal inequality. Using bootstrap standard errors and a one-sided normal approximation at the boundary $\delta_j=0$, tests of $H_{0j}:\delta_j\geq0$ against $H_{1j}:\delta_j<0$ reject none of the twelve restrictions at the 5\% level after Holm adjustment. Non-rejection does not establish the IV assumptions.
+All twelve standardized marginal slacks across the three outcomes are positive. Let $\delta_j$ denote the population slack of inequality $j$. We test $H_{0j}:\delta_j\geq0$ against $H_{1j}:\delta_j<0$ using bootstrap standard errors and a one-sided normal approximation at $\delta_j=0$. None of the twelve restrictions is rejected at the 5\% level after Holm adjustment. The marginal results are compatible with the tested restrictions but do not establish the IV assumptions.
 
-The conditional IV model requires these inequalities within each positive-mass household-size stratum; marginal standardization can conceal incompatibility. In the size-three primary-care stratum, the empirical slack for $(D-1)Y$ is $-0.184$ on the probability-mass scale. This is an empirical violation in a sparse cell (\cref{sec:study-design}), not a formal population-level rejection. Across 999 bootstrap draws, the empirical distributions satisfy all checked household-size-specific inequalities in 43.7\%, 45.6\%, and 8.8\% of draws for medical debt, borrowing, and primary care, respectively. All 999 draws satisfy the checked inequalities for each size-1/2 restricted target. These descriptive frequencies are neither probabilities that assumptions hold nor test $p$-values.
+Conditional IV compatibility requires these inequalities within every positive-mass household list size stratum. Marginal standardization may conceal local incompatibility, as illustrated by the primary-care slack of $-0.184$ for $(D-1)Y$ in the sparse size-three stratum (\cref{sec:study-design}). This empirical violation is not a formal population-level rejection. Across 999 bootstrap draws, all checked conditional inequalities hold in 43.7\%, 45.6\%, and 8.8\% of draws for medical debt, borrowing, and primary care, respectively. For targets restricted to household list sizes one and two, all 999 draws satisfy the checked inequalities for each outcome. These frequencies describe empirical compatibility rather than probabilities of assumption validity or test $p$-values.
 
-The lottery identifies both treatment risks for compliers, but leaves one counterfactual risk unidentified in each noncomplier stratum. We next use the binary outcome support to characterize the resulting range of population ATEs without extrapolating the complier effect to those strata.
+We next use the identified stratum proportions and potential-outcome means to derive bounds on the population ATE. This allows us to study population effects without extrapolating the complier effect to noncompliers.
