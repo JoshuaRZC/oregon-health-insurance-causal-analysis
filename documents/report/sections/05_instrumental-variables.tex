@@ -1,6 +1,42 @@
-% Uncomment headings as the section text is drafted.
-% \section{Instrumental Variable Evidence}\label{sec:iv}
-% \subsection{Randomized Encouragement and Published Benchmark Replication}
-% \subsection{Identification of Local Average Treatment Effects}
-% \subsection{First-stage and Causal Effect Estimates}
-% \subsection{Comparing Observational and IV Evidence}
+\section{Instrumental Variable Evidence}\label{sec:iv}
+
+\subsection{Randomized Encouragement and Published Benchmark Replication}
+The lottery provides variation in enrollment that does not require conditional ignorability of enrollment. Its interpretation still requires IV assumptions and conditions linking the original assignment mechanism to the selected, weighted survey target. As a benchmark, we reproduce the first-year analysis of \citet{finkelstein2012} using the original survey weights, household-list-size and survey-wave indicators and their interactions, and household-clustered standard errors. The published-style ITT and two-stage least squares (2SLS) estimates use the outcome-observed sample, whereas the published first stage uses all 23,741 positive-weight respondents.
+
+The replicated control medical-debt mean is 59.7\%, the ITT is $-5.23$ percentage points, the all-respondent first stage is 29.02 points, and 2SLS is $-17.98$ points (\cref{tab:iv}). These agree with the published values to their reported precision. The debt-observed sample contains 23,451 respondents; its first stage is 29.10 points. The later common complete-case sample contains 23,450 respondents. Replication checks the data and implementation but does not independently validate the IV assumptions.
+
+\subsection{Identification of Local Average Treatment Effects}
+For the outcome-specific target $Q$, suppose lottery assignment is exchangeable within household size, $Z\indep\{D(0),D(1),Y^Z(0),Y^Z(1)\}\mid S$, and both assignments have positive probability in each target stratum. Sparse observed support is a separate empirical concern from population positivity. Selection into the survey and item response may depend on assignment; the original lottery and survey weights alone do not establish exchangeability in this selected target. Under these conditions and assignment consistency, the standardized contrasts in \cref{eq:standardized-arms} identify $\Delta_D=\mathbb E_Q\{D(1)-D(0)\}$ and $\Delta_Y=\mathbb E_Q\{Y^Z(1)-Y^Z(0)\}$.
+
+Further assume relevance, $\Delta_D>0$; exclusion, $Y(z,d)=Y(d)$, so assignment affects this outcome only through the specified enrollment intervention; and monotonicity, $D(1)\geq D(0)$, which rules out defiers. A positive aggregate first stage does not establish individual monotonicity. With the consistency and no-interference conditions in \cref{sec:study-design}, these assumptions yield \citep{imbens1994,ding2024}
+\begin{equation}\label{eq:late-identification}
+\begin{aligned}
+\Delta_D&=Q\{D(1)>D(0)\},\\
+\Delta_Y&=\mathbb E_Q[\{D(1)-D(0)\}\{Y(1)-Y(0)\}]
+=\Delta_D\tau_c,\qquad
+\tau_c=\frac{\Delta_Y}{\Delta_D}.
+\end{aligned}
+\end{equation}
+Thus assignment exchangeability identifies the assignment contrasts, monotonicity identifies the complier mass, and exclusion gives the numerator its treatment-effect interpretation. The ratio is a LATE, not in general the population ATE.
+
+We estimate each lottery-arm mean within household-size strata using the original survey weights and average these means using pooled survey-weighted household-size proportions in the same outcome-specific sample. The resulting reduced form and first stage use identical samples and standardization; their ratio is the standardized Wald estimate. Published-style 2SLS uses a different regression weighting convention and need not target the same weighted average of stratum-specific effects, although the estimates are close here.
+
+\subsection{First-stage and Causal Effect Estimates}
+The standardized first stage is approximately 29.5 percentage points for each outcome (\cref{tab:iv}); its 95\% bootstrap intervals span approximately 28.2 to 30.8 points. Under the IV assumptions, the corresponding LATE estimates are $-17.87$ points for medical debt, $-15.20$ for borrowing or late bills, and $+20.83$ for primary care utilization. These estimates refer to the compliers in the respective outcome-specific targets, which need not be identical populations. Household-clustered analytical and bootstrap standard errors for the three Wald estimates are, respectively, 2.54 and 2.53, 2.42 and 2.41, and 2.42 and 2.37 points. This agreement concerns estimated uncertainty, not the validity of the identifying assumptions.
+
+The size-three control cell is sparse (\cref{sec:study-design}). Restricting the target to sizes one and two gives a medical-debt Wald estimate of $-17.99$ points, close to the full-target result. This is a comparison for a different target, not proof of the conditional IV assumptions for the original population.
+
+\input{tables/04_iv}
+
+\subsection{Comparing Observational and IV Evidence}
+For each outcome, define the discrepancy between the $X_2$ logistic AIPW estimate and the full-target Wald estimate as
+\begin{equation}\label{eq:paired-discrepancy}
+\hat{\mathcal G}=\hat\tau_{\mathrm{AIPW}}-\hat\tau_{\mathrm{IV}}.
+\end{equation}
+Both estimates are recomputed on the same household bootstrap draws, preserving their covariance. The medical-debt discrepancy is $+9.95$ percentage points (95\% paired percentile CI [5.22, 14.33]); the borrowing discrepancy is $+3.41$ [$-1.05$, 7.99], and the primary-care discrepancy is $-2.59$ [$-6.89$, 1.81] (\cref{fig:ate-late-gap}). Only the medical-debt interval excludes zero; this does not test whether gaps differ across outcomes.
+
+Even if both strategies identify their respective causal estimands, treatment-effect heterogeneity can make the population ATE differ from the complier LATE. Violations of observational or IV assumptions may also contribute, so the observed discrepancy is not an identified measure of confounding bias. Understanding it first requires understanding the population represented by the lottery estimate.
+\begin{figure}[tbp]
+\centering\includegraphics[width=0.9\linewidth]{10_ate-late-gap-inference.pdf}
+\caption{Outcome-specific differences between $X_2$ logistic AIPW and full-target standardized IV estimates. Intervals are nominal 95\% paired household-bootstrap percentile intervals; the vertical line marks zero. ATE and LATE are distinct estimands.}\label{fig:ate-late-gap}
+\end{figure}

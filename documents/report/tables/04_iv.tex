@@ -1,0 +1,28 @@
+\begin{table}[tbp]
+\centering
+\caption{Published Benchmark and Standardized Instrumental Variable Estimates}
+\label{tab:iv}
+\small
+\begin{tabular}{lrrr}
+\toprule
+\multicolumn{4}{l}{\textit{A. Published first-year benchmark}} \\
+Measure & Published & Replicated & SE \\
+\midrule
+Control medical-debt risk (\%) & 59.7 & 59.66 & -- \\
+Lottery ITT (pp) & $-5.2$ & $-5.23$ & 0.76 \\
+First stage, all respondents (pp) & 29.0 & 29.02 & 0.66 \\
+Medical-debt 2SLS (pp) & $-18.0$ & $-17.98$ & 2.65 \\
+\midrule
+\multicolumn{4}{l}{\textit{B. Standardized estimates in common samples}} \\
+Outcome & First stage & Reduced form & Wald [95\% CI] \\
+\midrule
+Medical debt & 29.57 & $-5.29$ & $-17.87$ [$-22.51$, $-12.95$] \\
+Borrowing or late bills & 29.46 & $-4.48$ & $-15.20$ [$-19.92$, $-10.51$] \\
+Primary care utilization & 29.55 & 6.15 & 20.83 [15.98, 25.29] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.9\linewidth}
+\footnotesize\raggedright Panel A uses the original outcome-observed medical-debt sample ($n=23{,}451$), except the first stage ($n=23{,}741$); SEs are household-clustered. Published values are rounded as reported. Panel B uses outcome-specific complete-case samples and reports percentage-point contrasts; Wald intervals are nominal 95\% household-bootstrap percentile intervals (999 of 999 valid draws). The standardized Wald and published-style 2SLS use different weighting conventions.
+\end{minipage}
+\end{table}

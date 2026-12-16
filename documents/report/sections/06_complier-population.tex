@@ -1,5 +1,48 @@
-% Uncomment headings as the section text is drafted.
-% \section{Understanding the Complier Population}\label{sec:compliers}
-% \subsection{Principal Strata and Mixture Identification}
-% \subsection{Baseline Characteristics of Compliers}
-% \subsection{Testable Implications of the Instrumental Variable Model}
+\section{Understanding the Complier Population}\label{sec:compliers}
+
+\subsection{Principal Strata and Mixture Identification}
+Under monotonicity, principal strata consist of always-takers $G=a$ with $(D(0),D(1))=(1,1)$, compliers $G=c$ with $(0,1)$, and never-takers $G=n$ with $(0,0)$ \citep{frangakis2002,ding2024}. Let $\pi_g=Q(G=g)$. Assignment exchangeability, positivity, consistency and monotonicity identify the proportions, without outcome exclusion:
+\begin{equation}\label{eq:principal-proportions}
+\pi_a=M_0(D),\qquad \pi_c=M_1(D)-M_0(D),\qquad \pi_n=1-M_1(D).
+\end{equation}
+The control-arm treated and selected-arm untreated masses identify always-takers and never-takers, respectively; their difference in enrollment identifies the complier mass.
+
+For $\mu_{dg}=\mathbb E_Q\{Y(d)\mid G=g\}$, outcome exclusion additionally identifies the following means when the relevant stratum mass is positive:
+\begin{equation}\label{eq:principal-outcome-means}
+\begin{aligned}
+\mu_{1a}&=\frac{M_0(DY)}{\pi_a},&
+\mu_{0n}&=\frac{M_1\{(1-D)Y\}}{\pi_n},\\
+\mu_{1c}&=\frac{M_1(DY)-M_0(DY)}{\pi_c},&
+\mu_{0c}&=\frac{M_0\{(1-D)Y\}-M_1\{(1-D)Y\}}{\pi_c}.
+\end{aligned}
+\end{equation}
+For example, exclusion cancels the always-taker contribution from the treated outcome-mass difference, leaving the treated complier mass. Without exclusion these expressions instead involve assignment-specific outcomes. The resulting $\mu_{1c}-\mu_{0c}$ equals the Wald LATE in \cref{eq:late-identification}.
+
+In the medical-debt target, estimated proportions are 13.46\% always-takers, 29.57\% compliers, and 56.97\% never-takers (\cref{tab:principal}). Estimated complier risks are 48.75\% under treatment and 66.62\% without treatment. The always-taker untreated mean $\mu_{0a}$ and never-taker treated mean $\mu_{1n}$ remain unidentified: exclusion restricts assignment's direct effect, not treatment effects within these strata. Individuals' principal strata are not generally observed.
+\input{tables/05_principal}
+
+\subsection{Baseline Characteristics of Compliers}
+For a fixed pre-assignment characteristic $h(X)$, let $\eta_g(h)=\mathbb E_Q\{h(X)\mid G=g\}$. The assignment and monotonicity assumptions identify baseline profiles without outcome exclusion:
+\begin{equation}\label{eq:complier-profiles}
+\begin{aligned}
+\eta_a(h)&=\frac{M_0\{Dh(X)\}}{\pi_a},&
+\eta_n(h)&=\frac{M_1\{(1-D)h(X)\}}{\pi_n},\\
+\eta_c(h)&=\frac{M_1\{Dh(X)\}-M_0\{Dh(X)\}}{\pi_c},&
+\eta_c^{\mathrm{alt}}(h)&=\frac{M_0\{(1-D)h(X)\}-M_1\{(1-D)h(X)\}}{\pi_c}.
+\end{aligned}
+\end{equation}
+Both complier expressions identify the same population mean under the assumptions, but their empirical difference equals $[\widehat M_1\{h(X)\}-\widehat M_0\{h(X)\}]/\hat\pi_c$ and need not vanish in a finite sample. The administrative benefit window's notification-date boundary also qualifies the pre-assignment interpretation described in \cref{sec:study-design}.
+
+Historical SNAP participation in the medical-debt target is 54.87\%, compared with 69.76\% among compliers using the primary expression and 67.32\% using the alternative; the always- and never-taker estimates are 74.22\% and 43.22\%. The primary complier-minus-target contrast is 14.89 percentage points (95\% paired CI [12.50, 17.31]), and complier-minus-never is 26.54 [23.60, 29.47]. The corresponding TANF contrasts are 0.03 [$-0.66$, 0.74] and 0.47 [$-0.25$, 1.22] points. These measured differences suggest distinct prior economic circumstances, not that SNAP explains the ATE--LATE gap or establishes treatment-effect heterogeneity. Their interpretation depends on the same mixture restrictions, some of whose observable implications can be examined.
+
+\subsection{Testable Implications of the Instrumental Variable Model}
+Let $\Delta(V)=M_1(V)-M_0(V)$. For binary $D$ and $Y$, the maintained assignment, consistency, monotonicity and exclusion restrictions imply \citep{ding2024}
+\begin{equation}\label{eq:iv-inequalities}
+\Delta(DY)\geq0,\quad \Delta\{D(1-Y)\}\geq0,\quad
+\Delta\{(D-1)Y\}\geq0,\quad \Delta(D+Y-DY)\geq0.
+\end{equation}
+Each isolates a nonnegative complier outcome mass, for example $\Delta(DY)=\pi_c\mu_{1c}$. All twelve full-target standardized slacks across the three outcomes are positive. One-sided boundary-normal tests of $H_0:\delta_j\geq0$ against $\delta_j<0$, with Holm adjustment across the twelve tests, reject none. Non-rejection does not establish exchangeability, monotonicity or exclusion.
+
+Marginal standardization can conceal conditional incompatibility. In the size-three primary-care stratum, the empirical slack for $(D-1)Y$ is $-0.184$; the control arm contains only three households. This is not a formal rejection of the population model, nor does sparse support prove that the violation is sampling noise. The full conditional model is empirically feasible in 437, 456 and 88 of 999 bootstrap draws for medical debt, borrowing and primary care, respectively, versus 999 of 999 for each size-1/2 restricted target. These frequencies are descriptive, not probabilities that IV assumptions hold or hypothesis-test $p$-values; the restricted target does not repair identification for the original target.
+
+Compliers differ from the overall medical-debt target in measured socioeconomic characteristics, and their precisely estimated LATE leaves the two counterfactual means above unidentified. Population ATE analysis therefore requires assessing what remains possible without extrapolating the complier effect to every stratum.
