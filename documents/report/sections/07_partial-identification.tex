@@ -1,7 +1,7 @@
 \section{Partial Identification of Population Effects}\label{sec:bounds}
 
 \subsection{Worst-case Bounds without Ignorability}
-Even under the IV model, the missing counterfactual means in \cref{tab:principal} prevent point identification of the population ATE. To quantify what the lottery adds, we first use treatment consistency and binary outcome support without IV restrictions or enrollment ignorability. Since $\mathbb E_Q\{Y(1)\}=\mathbb E_Q(DY)+\mathbb E_Q\{(1-D)Y(1)\}$ and $\mathbb E_Q\{Y(0)\}=\mathbb E_Q\{(1-D)Y\}+\mathbb E_Q\{DY(0)\}$, the unknown terms lie between zero and their respective treatment-group proportions. Thus \citep{ding2024}
+The counterfactual means in \cref{tab:principal} remain unidentified under the IV model. As a baseline, we first use consistency and binary support without IV restrictions or enrollment ignorability. Since $\mathbb E_Q\{Y(1)\}=\mathbb E_Q(DY)+\mathbb E_Q\{(1-D)Y(1)\}$ and $\mathbb E_Q\{Y(0)\}=\mathbb E_Q\{(1-D)Y\}+\mathbb E_Q\{DY(0)\}$, the unknown terms lie between zero and their respective treatment-group proportions. Thus \citep{ding2024}
 \begin{equation}\label{eq:manski-bounds}
 \begin{aligned}
 L_M&=\mathbb E_Q(DY)-\mathbb E_Q\{(1-D)Y\}-\mathbb E_Q(D)\leq\tau,\\
@@ -22,18 +22,18 @@ U_{\mathrm{IV}}&=\pi_a\mu_{1a}+\pi_c\tau_c+\pi_n(1-\mu_{0n})
 \end{equation}
 Thus $L_{\mathrm{IV}}\leq\tau\leq U_{\mathrm{IV}}$; the joint-moment expressions use the standardized lottery-arm distribution. The lottery identifies the complier contribution, while each noncomplier stratum retains one unidentified counterfactual mean with a unit-width range under binary support. In this binary framework, $U_{\mathrm{IV}}-L_{\mathrm{IV}}=\pi_a+\pi_n=1-\pi_c$: the reduction from the unit-width worst-case interval equals the complier proportion. For medical debt, the width falls by 29.57 points to 70.43 points.
 
-The estimated full-target IV intervals are [$-42.48$, 27.95] points for medical debt, [$-34.83$, 35.71] for borrowing, and [$-28.54$, 41.91] for primary care. Although the complier effects have relatively narrow confidence intervals, these IV restrictions do not determine the sign of the population ATE for any outcome. The medical-debt size-1/2 interval [$-42.51$, 27.93] is similar, but concerns a different target. These are marginal standardized bounds. In the original sample, household-size-specific empirical distributions are compatible with the checked IV restrictions for medical debt and borrowing, but not for primary care in the size-three stratum. By linearity, the standardized endpoints equal the weighted sums of stratumwise formulas; for primary care this algebraic equality does not define a nonempty empirical identified set under the full conditional model. The conditional bootstrap diagnostics in \cref{sec:compliers} also show instability for the other outcomes.
+The estimated full-target IV intervals are [$-42.48$, 27.95] points for medical debt, [$-34.83$, 35.71] for borrowing, and [$-28.54$, 41.91] for primary care. Although the complier effects have relatively narrow confidence intervals, these IV restrictions do not determine the sign of the population ATE for any outcome. The size-1/2 medical-debt interval [$-42.51$, 27.93] concerns a different target. These are marginal standardized bounds. In the original sample, household-size-specific empirical distributions are compatible with the checked IV restrictions for medical debt and borrowing, but not for primary care in the size-three stratum. Linearity equates standardized endpoints to weighted stratumwise formulas, but for primary care does not give a nonempty empirical conditional identified set. Bootstrap conditional compatibility is also unstable for the other outcomes (\cref{sec:compliers}).
 
 \subsection{Identification and Sampling Uncertainty}
 An estimated identification interval $[\hat L,\hat U]$ substitutes empirical observed-data quantities into the population bound formulas; sampling uncertainty concerns its endpoints. For each outcome and bound, we use household-bootstrap endpoint standard errors in the Bonferroni normal outer region
 \begin{equation}\label{eq:outer-region}
 [\hat L-z_{0.975}\widehat{\mathrm{SE}}(\hat L),\;\hat U+z_{0.975}\widehat{\mathrm{SE}}(\hat U)].
 \end{equation}
-Under suitable regularity conditions, the two outward one-sided limits give at least 95\% asymptotic joint coverage of the population identification interval by Bonferroni, without requiring independent endpoints. This is not an exact finite-sample guarantee or simultaneous coverage across outcomes or sensitivity scenarios. The regions concern marginal endpoints, not conditional-model feasibility, and are not truncated to the parameter space.
+Under regularity conditions, Bonferroni gives at least 95\% asymptotic joint coverage of the population identification interval without independent endpoints. Coverage is not exact or simultaneous across outcomes or scenarios. The untruncated regions concern marginal endpoints, not conditional feasibility.
 
 For medical debt the estimated IV interval [$-42.48$, 27.95] has width 70.43 points, while its outer region [$-43.81$, 29.31] is 73.12 points wide (\cref{fig:bounds}). The 2.69-point outward expansion is small relative to the identification width: incomplete identification is the main limitation to learning the population ATE in this application. More data could improve endpoint precision but, without additional identifying information, would not identify the missing counterfactual risks.
-\begin{figure}[tbp]
-\centering\includegraphics[width=0.88\linewidth]{10_bounds-inference.pdf}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.82\linewidth]{10_bounds-inference.pdf}
 \caption{Estimated population ATE identification intervals (solid) and nominal 95\% Bonferroni normal outer confidence regions (dashed) for outcome-specific full targets. Endpoint standard errors use household bootstrap draws; IV intervals use standardized marginal quantities.}\label{fig:bounds}
 \end{figure}
 
@@ -50,7 +50,7 @@ U(\kappa)&=\pi_c\tau_c+\pi_au_a(\kappa)+\pi_nu_n(\kappa).
 The interval exists when the relevant intersections are nonempty; zero-mass strata contribute zero. As $\kappa$ increases the restriction weakens and feasible intervals expand until it no longer binds. For medical debt, $\kappa=0$ yields the LATE point, whereas $\kappa=0.20$ yields [$-31.96$, $-3.79$] points (\cref{fig:heterogeneity}).
 
 Numerical bisection finds that the estimated interval first includes the AIPW point when the permitted common deviation reaches 14.13 percentage points ($\kappa=0.1413$), and zero at 25.38 points ($\kappa=0.2538$). These are plug-in compatibility thresholds, not estimates or confidence limits for actual heterogeneity; the displayed region is not a confidence band. Such restrictions also change the possible explanations of the observational--IV discrepancy.
-\begin{figure}[tbp]
-\centering\includegraphics[width=0.88\linewidth]{08_heterogeneity-sensitivity.pdf}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.82\linewidth]{08_heterogeneity-sensitivity.pdf}
 \caption{Medical-debt plug-in ATE bounds under restrictions on principal-stratum average effects. Dotted vertical lines mark continuous compatibility thresholds for the $X_2$ AIPW point and zero; dashed gray lines mark unrestricted marginal IV bounds. Shading is an identification region, not a confidence band.}\label{fig:heterogeneity}
 \end{figure}

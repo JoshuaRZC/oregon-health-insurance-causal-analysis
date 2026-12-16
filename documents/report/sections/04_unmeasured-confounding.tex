@@ -1,7 +1,7 @@
 \section{Sensitivity to Unmeasured Confounding}\label{sec:sensitivity}
 
 \subsection{Risk-ratio Sensitivity and E-values}
-Under the identification framework of Section~3, let $\mu_d=\mathbb E_Q\{Y(d)\}$ and $RR=\mu_1/\mu_0$. The adjusted marginal ratio uses survey-weighted AIPW means, not logistic odds ratios; bootstrap ratios use paired means. For $r=\max(RR,1/RR)$, the E-value is $r+\sqrt{r(r-1)} \citep{vanderweele2017}$. In the risk-ratio bounding framework it is the common association-strength threshold for an unmeasured confounder's conditional associations with enrollment and outcome to explain away the adjusted effect. The associations need not be equal; either reaching the threshold alone is insufficient. The confidence-limit E-value uses the interval endpoint closest to one, or equals one if the interval includes one.
+Under the identification framework of Section~3, let $\mu_d=\mathbb E_Q\{Y(d)\}$ and $RR=\mu_1/\mu_0$. The adjusted marginal ratio uses survey-weighted AIPW means, not logistic odds ratios; bootstrap ratios use paired means. For $r=\max(RR,1/RR)$, the E-value is $r+\sqrt{r(r-1)}$ \citep{vanderweele2017}. In the risk-ratio bounding framework it is the common association-strength threshold for an unmeasured confounder's conditional associations with enrollment and outcome to explain away the adjusted effect. The associations need not be equal; either reaching the threshold alone is insufficient. The confidence-limit E-value uses the interval endpoint closest to one, or equals one if the interval includes one.
 
 For medical debt, $RR=0.866$ with a 95\% interval [0.837, 0.895], point E-value 1.58, and confidence-limit E-value 1.48 (\cref{tab:evalues}). These are the respective common-strength thresholds for moving the point estimate or its confidence limit to the null under the bounding framework. Confidence-limit values are 2.09 for borrowing and 1.93 for primary care; this scale does not rank actual causal validity.
 \input{tables/03_evalues}
@@ -16,20 +16,18 @@ A complementary analysis specifies, where the conditional means are defined, $\e
 \end{equation}
 with $\tau(\epsilon_0,\epsilon_1)=\mu_1(\epsilon_1)-\mu_0(\epsilon_0)$. Consistency identifies the observed-group conditional means, and the sensitivity ratios supply their unobserved-group counterparts. The plug-in estimator substitutes the fitted models and empirical weighted mean.
 
-\begin{samepage}
 The corresponding doubly robust (DR) sensitivity means can be written $\hat\mu_1^{\mathrm{DR}}=A_1+B_1/\epsilon_1$ and $\hat\mu_0^{\mathrm{DR}}=A_0+B_0\epsilon_0$, where
 \begin{align*}
  A_1&=\widehat{\mathbb E}_q(DY), & B_1&=\widehat{\mathbb E}_q\!\left[(1-D)\hat m_1+\frac{D(1-\hat e)}{\hat e}(Y-\hat m_1)\right],\\
  A_0&=\widehat{\mathbb E}_q\{(1-D)Y\}, & B_0&=\widehat{\mathbb E}_q\!\left[D\hat m_0+\frac{(1-D)\hat e}{1-\hat e}(Y-\hat m_0)\right].
 \end{align*}
-\end{samepage}
 Their difference estimates the sensitivity-adjusted effect. At $(1,1)$, plug-in equals outcome regression and DR equals AIPW in \cref{eq:aipw}, as estimator-level identities. The DR property requires the specified sensitivity restrictions and appropriate regularity conditions; it does not protect against incorrect $\epsilon_d$ assumptions.
 
 \subsection{Tipping Points and Empirical Feasibility}
 For binary outcomes and constant sensitivity ratios, the fitted counterfactual probabilities $\hat m_1(X_i)/\epsilon_1$ and $\epsilon_0\hat m_0(X_i)$ must lie in $[0,1]$. For positive constants, this requires $\epsilon_1\geq\max_i\hat m_1(X_i)$ and $\epsilon_0\leq1/\max_i\hat m_0(X_i)$. These fitted-model restrictions define empirical feasibility, not a confidence region for the unknown parameters. A feasible sensitivity model can nevertheless produce a finite-sample DR marginal mean outside $[0,1]$; formal inference eligibility is a separate condition.
 
-\begin{figure}[tbp]
-\centering\includegraphics[width=\linewidth]{05_tipping-curve-zoom.pdf}
+\begin{figure}[!htbp]
+\centering\includegraphics[width=0.94\linewidth]{05_tipping-curve-zoom.pdf}
 \caption{Medical-debt $X_2$ null-effect curves for plug-in and DR estimators with logistic and exact-CBPS propensities. Axes show $\epsilon_1$ (horizontal) and $\epsilon_0$ (vertical); the cross marks $(1,1)$ and points mark the evaluated tipping points. Gray denotes fitted counterfactual-probability violations. No confidence bands are shown.}\label{fig:sensitivity-tipping}
 \end{figure}
 

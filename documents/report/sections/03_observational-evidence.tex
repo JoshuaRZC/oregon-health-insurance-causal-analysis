@@ -1,7 +1,7 @@
 \section{Observational Evidence}\label{sec:observational}
 
 \subsection{Identification under Conditional Ignorability}
-We first compare actual Medicaid enrollment groups without using lottery selection as an instrument. This complementary analysis targets $\tau$ in each survey-weighted analytical population. Define the propensity score $e(x)=Q(D=1\mid X=x)$. Under treatment consistency, conditional ignorability $\{Y(0),Y(1)\}\indep D\mid X$, and positivity $0<e(X)<1$ for $Q$-almost every $X$ \citep{ding2024,rosenbaum1983},
+We first compare actual Medicaid enrollment groups without using lottery selection as an instrument. We target $\tau$ in each survey-weighted population. Define the propensity score $e(x)=Q(D=1\mid X=x)$. Under treatment consistency, conditional ignorability $\{Y(0),Y(1)\}\indep D\mid X$, and positivity $0<e(X)<1$ for $Q$-almost every $X$ \citep{ding2024,rosenbaum1983},
 \begin{equation}\label{eq:observational-identification}
  \begin{aligned}
  \mathbb E_Q\{Y(d)\}&=\mathbb E_Q[\mathbb E_Q\{Y(d)\mid X\}]\\
@@ -9,7 +9,7 @@ We first compare actual Medicaid enrollment groups without using lottery selecti
  =\mathbb E_Q\{m_d(X)\}.
  \end{aligned}
 \end{equation}
-The second equality uses ignorability and consistency; positivity identifies the conditional regressions over the target covariate support. Thus $\tau=\psi_{\mathrm{OR}}$ under these assumptions. The nested specifications add registration and historical socioeconomic information; $X_2$ is primary.
+The second equality uses ignorability and consistency; positivity ensures that the relevant conditional regressions are identified over the target covariate support. Thus $\tau=\psi_{\mathrm{OR}}$ under these assumptions. The nested specifications add registration and historical socioeconomic information; $X_2$ is primary.
 
 \subsection{Outcome Regression, Propensity Score Weighting, and Doubly Robust Estimation}
 Separate survey-weighted logistic outcome regressions by enrollment group yield fitted means $\hat m_d(X)$ and the standardized contrast $\hat\tau_{\mathrm{OR}}=\widehat{\mathbb E}_q\{\hat m_1(X)-\hat m_0(X)\}$. Alternatively, inverse-propensity weighting uses $e(X)$ to reweight the observed outcomes. For $\hat e_i=\hat e(X_i)$, the Horvitz--Thompson (HT) contrast and the separately normalized H\'ajek means are
@@ -24,7 +24,7 @@ We compare survey-weighted logistic propensity scores with covariate balancing p
 \begin{equation*}
  \sum_i q_i\frac{D_i-e_\beta(X_i)}{e_\beta(X_i)\{1-e_\beta(X_i)\}}f(X_i)=0,
 \end{equation*}
-where $f(X)$ includes the intercept, factor expansions, and transformed amounts. These equations target the specified basis, not out-of-basis functions. Overidentified CBPS combines weighted logistic score and balance moments in a two-step generalized method of moments fit.
+where $f(X)$ includes the intercept, factor expansions, and transformed amounts. These equations target the specified basis. Overidentified CBPS combines weighted logistic score and balance moments in a two-step generalized method of moments fit.
 
 Augmented inverse probability weighting (AIPW) combines both models:
 \begin{equation}\label{eq:aipw}
@@ -43,7 +43,7 @@ In the medical-debt sample, unadjusted survey-weighted standardized mean differe
 In this sample, improved balance after adding historical socioeconomic information is accompanied by greater variation in logistic composite weights. The treated-group effective sample size, $(\sum_iw_i)^2/\sum_iw_i^2$, using composite survey and logistic inverse-propensity weights falls from 5,072 under $X_1$ to 4,184 under $X_2$; the survey-weight-only value is 5,296. Under $X_2$, seven observations lie outside the empirical logistic common-support interval [0.042, 0.722]. Restricting the estimated propensity to $[\alpha,1-\alpha]$ excludes none at $\alpha=0.01$ and 31 of 23,450 at $\alpha=0.05$; logistic AIPW changes from $-7.93$ to $-7.85$ percentage points. This restriction differs from the empirical support intersection and changes the target; the small shift does not establish population positivity.
 
 \subsection{Empirical Estimates and the Role of Socioeconomic Adjustment}
-The survey-weighted unadjusted medical-debt difference is $-4.60$ percentage points. Logistic AIPW estimates are $-5.27$ under $X_0$ and $-5.33$ under $X_1$; adding historical socioeconomic information gives $-7.93$ percentage points (95\% percentile confidence interval [ $-9.71$, $-6.19$ ]) under $X_2$ (\cref{tab:observational}). The improved SNAP balance and change in estimate demonstrate the empirical relevance of this adjustment block without identifying the bias in either specification. $X_2$ outcome-regression, weighting, and AIPW estimates are similar. The secondary $X_2$ logistic AIPW contrasts are $-11.79$ percentage points for borrowing or late bills and $18.24$ for primary care utilization. Holm-adjusted normal tests reject the null of zero adjusted contrast for both secondary outcomes at 0.05; the table's percentile intervals remain pointwise.
+The survey-weighted unadjusted medical-debt difference is $-4.60$ percentage points. Logistic AIPW estimates are $-5.27$ under $X_0$ and $-5.33$ under $X_1$; adding historical socioeconomic information gives $-7.93$ percentage points (95\% percentile confidence interval [ $-9.71$, $-6.19$ ]) under $X_2$ (\cref{tab:observational}). The improved SNAP balance and estimate change show the relevance of this adjustment without identifying bias. $X_2$ outcome-regression, weighting, and AIPW estimates are similar. The secondary $X_2$ logistic AIPW contrasts are $-11.79$ percentage points for borrowing or late bills and $18.24$ for primary care utilization. Holm-adjusted normal tests reject the null of zero adjusted contrast for both secondary outcomes at 0.05; the table's percentile intervals remain pointwise.
 
-Overidentified CBPS has more than 5\% failed draws under $X_1$ for each outcome, so its formal intervals are withheld. Its medical-debt $X_2$ interval uses 991 successful draws, whose selection can affect the bootstrap distribution. The estimates change with historical socioeconomic adjustment but are relatively stable across $X_2$ estimators; this agreement does not address unmeasured confounding.
+Overidentified CBPS has more than 5\% failed draws under $X_1$ for each outcome, so its formal intervals are withheld. Its medical-debt $X_2$ interval uses 991 successful draws, whose selection can affect the bootstrap distribution. Agreement across $X_2$ estimators does not address unmeasured confounding.
 \input{tables/02_observational}
