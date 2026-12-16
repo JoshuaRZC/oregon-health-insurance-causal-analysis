@@ -5,6 +5,7 @@
 \small
 \begin{tabular}{lrrrr}
 \toprule
+\multicolumn{3}{c}{} & \multicolumn{2}{c}{E-value} \\
 Outcome & RR & 95\% CI & Point & CI limit \\
 \midrule
 Medical debt & 0.866 & [0.837, 0.895] & 1.58 & 1.48 \\
@@ -14,6 +15,6 @@ Primary care utilization & 1.334 & [1.301, 1.366] & 2.00 & 1.93 \\
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.9\linewidth}
-\footnotesize\raggedright Survey-weighted X2 Logistic AIPW marginal risk ratios; pointwise percentile intervals use 999 paired household bootstrap draws. The final two columns give the point-estimate and confidence-limit E-values. Estimates condition on the corresponding outcome-specific analytical sample.
+\footnotesize\raggedright $X_2$ logistic AIPW marginal risk ratios for outcome-specific survey-weighted analytical targets; nominal percentile intervals use 999 paired household bootstrap draws. The confidence-limit E-value uses the interval endpoint closest to one, or equals one when the interval contains one.
 \end{minipage}
 \end{table}

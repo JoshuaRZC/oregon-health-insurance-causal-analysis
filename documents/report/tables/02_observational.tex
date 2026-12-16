@@ -5,30 +5,30 @@
 \small
 \begin{tabular}{lrrr}
 \toprule
-Outcome / estimator & Estimate & 95\% CI & Valid draws \\
+Outcome / estimator & Estimate (pp) & 95\% CI & Valid draws \\
 \midrule
-\multicolumn{4}{l}{\textit{Panel A. Medical debt: Logistic AIPW}} \\
-X0 & -5.27 & [-6.85, -3.65] & 999/999 \\
-X1 & -5.33 & [-6.90, -3.75] & 999/999 \\
-X2 & -7.93 & [-9.71, -6.19] & 999/999 \\
+\multicolumn{4}{l}{\textit{Panel A. Medical debt: logistic AIPW}} \\
+ $X_0$ & -5.27 & [-6.85, -3.65] & 999/999 \\
+ $X_1$ & -5.33 & [-6.90, -3.75] & 999/999 \\
+ $X_2$ (primary) & -7.93 & [-9.71, -6.19] & 999/999 \\
 \midrule
-\multicolumn{4}{l}{\textit{Panel B. Medical debt: X2}} \\
+\multicolumn{4}{l}{\textit{Panel B. Medical debt: $X_2$}} \\
 Naive difference & -4.60 & [-6.19, -2.99] & 999/999 \\
 Additive OLS & -8.66 & [-10.26, -7.12] & 999/999 \\
 Outcome regression & -7.99 & [-9.78, -6.26] & 999/999 \\
 Logistic IPW, HT & -7.72 & [-9.49, -5.92] & 999/999 \\
-Logistic IPW, Hájek & -7.92 & [-9.72, -6.15] & 999/999 \\
-Exact CBPS, Hájek & -7.91 & [-9.69, -6.16] & 999/999 \\
-Overidentified CBPS, Hájek & -7.83 & [-9.62, -6.07] & 991/999 \\
+Logistic IPW, H\'ajek & -7.92 & [-9.72, -6.15] & 999/999 \\
+Exact CBPS, H\'ajek & -7.91 & [-9.69, -6.16] & 999/999 \\
+Overidentified CBPS, H\'ajek & -7.83 & [-9.62, -6.07] & 991/999 \\
 Exact CBPS AIPW & -7.93 & [-9.72, -6.20] & 999/999 \\
 \midrule
-\multicolumn{4}{l}{\textit{Panel C. Secondary outcomes: X2 Logistic AIPW}} \\
+\multicolumn{4}{l}{\textit{Panel C. Secondary outcomes: $X_2$ logistic AIPW}} \\
 Borrowing or late bills & -11.79 & [-13.36, -10.15] & 999/999 \\
 Primary care utilization & 18.24 & [16.63, 19.83] & 999/999 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \begin{minipage}{0.9\linewidth}
-\footnotesize\raggedright Estimates and pointwise percentile intervals are risk differences in percentage points, based on survey-weighted, outcome-specific common samples and 999 household bootstrap attempts. Panel B omits X2 Logistic AIPW, shown in Panel A. Overidentified CBPS uses 991 successful draws; its interval conditions on successful fits. Naive and additive OLS are benchmarks.
+\footnotesize\raggedright Estimates are original-sample risk differences in percentage points; intervals are nominal 95\% household bootstrap percentiles. Valid draws are shown out of 999 attempts. $X_2$ logistic AIPW appears in Panel A. Overidentified CBPS intervals use successful fits. Naive and additive regression are association and regression benchmarks, not necessarily causal ATEs.
 \end{minipage}
 \end{table}
