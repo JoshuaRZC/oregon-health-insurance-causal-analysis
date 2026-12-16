@@ -1,7 +1,7 @@
 \section{Reconciling Observational and IV Evidence}\label{sec:reconciliation}
 
 \subsection{Decomposing the ATE--LATE Discrepancy}
-The paired discrepancy in \cref{eq:paired-discrepancy} compares an adjusted observational contrast with a lottery-based complier effect under the maintained IV assumptions. At the population level, let $\tau_{\mathrm{obs}}=\psi_{\mathrm{OR}}$ denote the observed regression functional defined in \cref{sec:study-design}; under suitable nuisance-model conditions AIPW estimates this functional. Maintaining the IV assumptions,
+The paired discrepancy in \cref{eq:paired-discrepancy} compares an adjusted observational estimate with a lottery-based estimate of the complier effect under the maintained IV assumptions. At the population level, let $\tau_{\mathrm{obs}}=\psi_{\mathrm{OR}}$ denote the observed regression functional defined in \cref{sec:study-design}; under suitable nuisance-model conditions AIPW estimates this functional. Maintaining the IV assumptions,
 \begin{equation}\label{eq:gap-decomposition}
 \begin{aligned}
 \tau_{\mathrm{obs}}-\tau_c
@@ -28,7 +28,7 @@ The population OR estimate is $-7.99$ points, versus $-8.92$ and $-8.53$ for the
 \begin{equation}\label{eq:composition-decomposition}
 \hat\tau_{\mathrm{OR}}-\hat\tau_{\mathrm{IV}}=(\hat\tau_{\mathrm{OR}}-\hat\tau_{\mathrm{OR},c})+(\hat\tau_{\mathrm{OR},c}-\hat\tau_{\mathrm{IV}}).
 \end{equation}
-Despite the SNAP composition difference, primary standardization shifts the fitted contrast by less than one point (\cref{tab:reconciliation}); the alternative shift is smaller and its nominal interval includes zero. The primary remaining discrepancy is 8.96 points (95\% paired CI [4.31, 13.44]). These comparisons do not identify actual causal heterogeneity or isolate unmeasured confounding.
+Despite the SNAP composition difference, primary standardization shifts the fitted contrast by 0.92 percentage points (\cref{tab:reconciliation}); the alternative shift is smaller and its nominal interval includes zero. The remaining discrepancy is 8.96 points (95\% paired CI [4.31, 13.44]); this comparison does not identify causal heterogeneity or confounding.
 
 \subsection{Sensitivity to Exclusion Restriction Violations}
 Section~4 examined sensitivity of the observational contrast; we now consider exclusion for the lottery-based interpretation. The estimated lottery ITT on subsequent SNAP participation in the medical-debt common sample is 2.27 points (household-clustered SE 0.55), using published-style regression adjustment. This post-lottery association may operate through enrollment or other pathways; it neither demonstrates a direct effect on medical debt nor calibrates the sensitivity parameter below.
@@ -42,7 +42,7 @@ Relax exclusion while retaining monotonicity, consistency, positivity, and assig
 \tau_c^*(\gamma)&=(\Delta_Y-\gamma)/\Delta_D.
 \end{aligned}
 \end{equation}
-Assignment exchangeability and consistency identify the standardized assignment contrast; monotonicity identifies $\pi_c=\Delta_D$. Specifying $\gamma$ supplies the additional sensitivity restriction. Full exclusion implies $\gamma=0$, but aggregate cancellation can also produce zero without full exclusion. With a positive first stage, negative $\gamma$ shifts the adjusted contrast upward. For example, fixing $\gamma=-0.04$ gives $-4.35$ points (95\% bootstrap CI [$-8.78$, 0.57]), attenuating the Wald estimate; the interval includes zero. This interval is conditional on the assumed value and excludes uncertainty about the actual $\gamma$.
+Assignment exchangeability and consistency identify the standardized assignment contrast; monotonicity identifies $\pi_c=\Delta_D$. Specifying $\gamma$ supplies the additional sensitivity restriction. Full exclusion implies $\gamma=0$, but aggregate cancellation can also produce zero without full exclusion. With a positive first stage, negative $\gamma$ shifts the adjusted contrast upward. For example, fixing $\gamma=-0.04$ gives $-4.35$ points (95\% bootstrap CI [$-8.78$, 0.57]), attenuating the Wald estimate; the interval includes zero. This interval quantifies sampling uncertainty conditional on the assumed $\gamma$; it does not account for uncertainty about the actual assignment contrast.
 
 For comparison value $t$, numerical equality occurs at $\gamma(t)=\Delta_Y-\Delta_Dt$: $-2.94$ points for AIPW (\cref{tab:reconciliation}). The intervals describe sampling uncertainty in thresholds, not the actual assignment contrast; numerical equality does not equate estimands. The binary risk-difference range $[-1,1]$ is necessary for a scenario, but is not a sufficient feasibility characterization of the full joint potential-outcome distribution.
 \input{tables/06_reconciliation}

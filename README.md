@@ -1,4 +1,8 @@
-# Causal Analysis of Medicaid's Effects in the Oregon Health Insurance Experiment
+# Causal Analysis of Medicaid Effects in the Oregon Health Insurance Experiment
+
+*From Observational Adjustment to Instrumental Variables*
+
+[Full research report](documents/report/main.pdf)
 
 [![Tests](https://github.com/JoshuaRZC/oregon-health-insurance-causal-analysis/actions/workflows/tests.yml/badge.svg)](https://github.com/JoshuaRZC/oregon-health-insurance-causal-analysis/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -10,7 +14,7 @@
 
 This project investigates the causal effects of Medicaid coverage on financial insecurity and healthcare utilization using publicly available data from the Oregon Health Insurance Experiment (OHIE).
 
-The study integrates multiple causal inference frameworks to examine how different identification assumptions and estimation strategies influence empirical conclusions, with particular attention to unmeasured confounding, treatment noncompliance, and partial identification.
+The study compares observational and lottery-based evidence, connects local and population identification, and examines what can and cannot explain differences between the estimates.
 
 ## Research Objectives
 
@@ -108,11 +112,20 @@ make inference B=999 WORKERS=6 SEED=20261214 BOOTSTRAP_OUT=results/cache/m9-new 
 To regenerate tables and figures from the completed run without refitting models:
 
 ```sh
-make inference-summary B=999 SEED=20261214
+make inference-summary B=999 SEED=20261214 BOOTSTRAP_OUT=results/cache/m9-new
 ```
 
-- Checkpoints and computation provenance are stored together in the Git-ignored `results/cache/m9-bootstrap/` directory. The summary command verifies them against the original manifest.
+- Checkpoints and computation provenance are stored in the Git-ignored directory specified by `BOOTSTRAP_OUT`, which defaults to `results/cache/m9-bootstrap/`. The summary command verifies them against the original manifest.
 - Keep the code, inputs, packages, and thread settings unchanged during a run and when resuming. Use only one process per checkpoint directory.
 - Review valid replicate counts and diagnostic statuses before interpreting intervals.
 
 `renv.lock` records the R package versions. Some packages may require additional build tools if a precompiled binary is unavailable.
+
+## Manuscript
+
+The [complete report](documents/report/main.pdf) and LaTeX source are in `documents/report/`. Compile in place with a LaTeX installation containing the packages listed in `preamble.tex`:
+
+```sh
+cd documents/report
+latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+```
