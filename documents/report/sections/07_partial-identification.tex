@@ -34,7 +34,7 @@ Under asymptotic normality and consistent bootstrap variance estimation, the reg
 For medical debt, the estimated IV interval [$-42.48$, 27.95] is 70.43 points wide. Its outer region [$-43.81$, 29.31] is 73.12 points wide (\cref{fig:bounds}). Accounting for sampling uncertainty therefore adds only 2.69 points to the estimated identification width. Under the marginal IV model, incomplete identification of noncomplier effects is the main reason the interval remains wide. Greater statistical precision alone cannot resolve this uncertainty.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=0.85\linewidth]{10_bounds-inference.pdf}
+\centering\includegraphics[width=0.9\linewidth]{10_bounds-inference.pdf}
 \caption{Estimated Manski and marginal IV bounds for population ATEs in the full outcome-specific targets. Solid lines show identification intervals, and dashed lines show asymptotic 95\% Bonferroni normal outer confidence regions. Endpoint standard errors use household bootstrap draws. IV bounds use standardized marginal quantities.}\label{fig:bounds}
 \end{figure}
 
@@ -53,6 +53,6 @@ The interval exists when the intersections for positive-mass strata are nonempty
 Numerical bisection shows that the estimated interval first includes the AIPW estimate at $\kappa=0.1413$. Including zero requires $\kappa=0.2538$. These thresholds correspond to permitted effect differences of 14.13 and 25.38 percentage points, respectively. These plug-in compatibility thresholds are neither estimates nor confidence limits for actual heterogeneity. We next use these bounds to examine possible explanations for the difference between observational and IV estimates.
 
 \begin{figure}[!htbp]
-\centering\includegraphics[width=0.95\linewidth]{08_heterogeneity-sensitivity.pdf}
+\centering\includegraphics[width=0.9\linewidth]{08_heterogeneity-sensitivity.pdf}
 \caption{Medical-debt plug-in ATE bounds under restrictions on principal-stratum average effects. Dotted vertical lines mark the compatibility thresholds for the $X_2$ AIPW estimate and zero. Dashed gray lines show unrestricted marginal IV bounds. Shading represents the estimated identification interval at each $\kappa$, not a confidence band.}\label{fig:heterogeneity}
 \end{figure}
