@@ -1,0 +1,25 @@
+\begin{table}[tbp]
+\centering
+\caption{Medical-Debt Reconciliation Contrasts and Sensitivity Thresholds}
+\label{tab:reconciliation}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Estimate [95\% CI] \\
+\midrule
+\multicolumn{2}{l}{\textit{A. Fitted-model composition comparison}} \\
+Primary composition component & 0.92 [0.22, 1.71] \\
+Alternative composition component & 0.54 [$-0.27$, 1.44] \\
+Primary remaining OR--IV discrepancy & 8.96 [4.31, 13.44] \\
+\midrule
+\multicolumn{2}{l}{\textit{B. Exclusion sensitivity: equality thresholds}} \\
+Zero effect & $-5.29$ [$-6.61$, $-3.83$] \\
+AIPW point & $-2.94$ [$-4.21$, $-1.55$] \\
+Primary complier-standardized OR & $-2.65$ [$-3.93$, $-1.29$] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.9\linewidth}
+\footnotesize\raggedright Estimates are percentage points; intervals are nominal paired household-bootstrap percentile intervals (999 of 999 valid draws). Composition components are comparisons within fitted outcome models, not identified causal heterogeneity. Thresholds are assumed aggregate assignment contrasts yielding numerical equality; their intervals quantify sampling uncertainty, not uncertainty about the actual violation.
+\end{minipage}
+\end{table}
