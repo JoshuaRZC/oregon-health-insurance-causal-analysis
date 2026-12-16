@@ -1,7 +1,7 @@
 \section{Partial Identification of Population Effects}\label{sec:bounds}
 
 \subsection{Worst-case Bounds without Ignorability}
-The counterfactual means in \cref{tab:principal} remain unidentified under the IV model. As a baseline, we first use consistency and binary support without IV restrictions or enrollment ignorability. Since $\mathbb E_Q\{Y(1)\}=\mathbb E_Q(DY)+\mathbb E_Q\{(1-D)Y(1)\}$ and $\mathbb E_Q\{Y(0)\}=\mathbb E_Q\{(1-D)Y\}+\mathbb E_Q\{DY(0)\}$, the unknown terms lie between zero and their respective treatment-group proportions. Thus \citep{ding2024}
+The counterfactual means in \cref{tab:principal} remain unidentified under the IV model. As a baseline, we first use consistency and binary support without IV restrictions or enrollment ignorability. Since $\mathbb E_Q\{Y(1)\}=\mathbb E_Q(DY)+\mathbb E_Q\{(1-D)Y(1)\}$ and $\mathbb E_Q\{Y(0)\}=\mathbb E_Q\{(1-D)Y\}+\mathbb E_Q\{DY(0)\}$, binary support bounds the first missing-counterfactual contribution between zero and $Q(D=0)$, and the second between zero and $Q(D=1)$. Thus \citep{ding2024}
 \begin{equation}\label{eq:manski-bounds}
 \begin{aligned}
 L_M&=\mathbb E_Q(DY)-\mathbb E_Q\{(1-D)Y\}-\mathbb E_Q(D),\\
@@ -29,16 +29,16 @@ An estimated identification interval $[\hat L,\hat U]$ substitutes empirical obs
 \begin{equation}\label{eq:outer-region}
 [\hat L-z_{0.975}\widehat{\mathrm{SE}}(\hat L),\;\hat U+z_{0.975}\widehat{\mathrm{SE}}(\hat U)].
 \end{equation}
-Under regularity conditions, Bonferroni gives at least 95\% asymptotic joint coverage of the population identification interval without independent endpoints. Coverage is not exact or simultaneous across outcomes or scenarios. The untruncated regions concern marginal endpoints, not conditional feasibility.
+Under endpoint regularity and bootstrap variance-consistency conditions, Bonferroni gives at least 95\% asymptotic joint coverage of the population identification interval without independent endpoints. Coverage is not exact or simultaneous across outcomes or scenarios. The untruncated regions concern marginal endpoints, not conditional feasibility.
 
-For medical debt the estimated IV interval [$-42.48$, 27.95] has width 70.43 points, while its outer region [$-43.81$, 29.31] is 73.12 points wide (\cref{fig:bounds}). The 2.69-point outward expansion is small relative to the identification width: incomplete identification is the main limitation to learning the population ATE in this application. More data could improve endpoint precision but, without additional identifying information, would not identify the missing counterfactual risks.
+For medical debt the estimated IV interval [$-42.48$, 27.95] has width 70.43 points, while its outer region [$-43.81$, 29.31] is 73.12 points wide (\cref{fig:bounds}). The additional 2.69-point expansion is small relative to the 70.43-point estimated identification width. Within this IV-based analysis, uncertainty about the unidentified noncomplier effects is therefore far more consequential for the range of population effects than sampling uncertainty in the estimated bound endpoints. More data could improve endpoint precision but, without additional identifying information, would not identify the missing counterfactual risks.
 \begin{figure}[!htbp]
 \centering\includegraphics[width=0.82\linewidth]{10_bounds-inference.pdf}
-\caption{Estimated population ATE identification intervals (solid) and nominal 95\% Bonferroni normal outer confidence regions (dashed) for outcome-specific full targets. Endpoint standard errors use household bootstrap draws; IV intervals use standardized marginal quantities.}\label{fig:bounds}
+\caption{Estimated Manski and marginal IV population ATE identification intervals (solid) and asymptotic 95\% Bonferroni normal outer confidence regions (dashed) for outcome-specific full targets. Endpoint standard errors use household bootstrap draws; IV intervals use standardized marginal quantities.}\label{fig:bounds}
 \end{figure}
 
 \subsection{Sensitivity to Treatment-effect Heterogeneity}
-We examine how restricting differences between noncomplier and complier average effects changes the interval. Suppose $|\tau_a-\tau_c|\leq\kappa$ and $|\tau_n-\tau_c|\leq\kappa$, for fixed $\kappa\geq0$. These concern stratum-average effects, not individual-level constant effects. Intersecting the restrictions with binary support gives
+The remaining identification width arises from the unrestricted noncomplier effects. We therefore examine how much the population interval can be narrowed by bounding the differences between those effects and the identified complier effect. Suppose $|\tau_a-\tau_c|\leq\kappa$ and $|\tau_n-\tau_c|\leq\kappa$, for fixed $\kappa\geq0$. These concern stratum-average effects, not individual-level constant effects. Intersecting the restrictions with binary support gives
 \begin{equation}\label{eq:heterogeneity-bounds}
 \begin{aligned}
 \ell_a(\kappa)&=\max(\mu_{1a}-1,\tau_c-\kappa),& u_a(\kappa)&=\min(\mu_{1a},\tau_c+\kappa),\\
@@ -47,10 +47,10 @@ L(\kappa)&=\pi_c\tau_c+\pi_a\ell_a(\kappa)+\pi_n\ell_n(\kappa),&
 U(\kappa)&=\pi_c\tau_c+\pi_au_a(\kappa)+\pi_nu_n(\kappa).
 \end{aligned}
 \end{equation}
-The interval exists when the relevant intersections are nonempty; zero-mass strata contribute zero. As $\kappa$ increases the restriction weakens and feasible intervals expand until it no longer binds. For medical debt, $\kappa=0$ yields the LATE point, whereas $\kappa=0.20$ yields [$-31.96$, $-3.79$] points (\cref{fig:heterogeneity}).
+The interval exists when the relevant intersections are nonempty; zero-mass strata contribute zero. As $\kappa$ increases the restriction weakens and feasible intervals expand until it no longer binds. For medical debt, $\kappa=0$ is compatible with the estimated marginal restrictions and yields the LATE point, whereas $\kappa=0.20$ yields [$-31.96$, $-3.79$] points (\cref{fig:heterogeneity}).
 
 Numerical bisection finds that the estimated interval first includes the AIPW point when the permitted common deviation reaches 14.13 percentage points ($\kappa=0.1413$), and zero at 25.38 points ($\kappa=0.2538$). These are plug-in compatibility thresholds, not estimates or confidence limits for actual heterogeneity; the displayed region is not a confidence band. Such restrictions also change the possible explanations of the observational--IV discrepancy.
 \begin{figure}[!htbp]
 \centering\includegraphics[width=0.82\linewidth]{08_heterogeneity-sensitivity.pdf}
-\caption{Medical-debt plug-in ATE bounds under restrictions on principal-stratum average effects. Dotted vertical lines mark continuous compatibility thresholds for the $X_2$ AIPW point and zero; dashed gray lines mark unrestricted marginal IV bounds. Shading is an identification region, not a confidence band.}\label{fig:heterogeneity}
+\caption{Medical-debt plug-in ATE bounds under restrictions on principal-stratum average effects. Dotted vertical lines mark continuous compatibility thresholds for the $X_2$ AIPW point and zero; dashed gray lines mark unrestricted marginal IV bounds. Shading represents the estimated identification interval at each specified $\kappa$, not a confidence band.}\label{fig:heterogeneity}
 \end{figure}
