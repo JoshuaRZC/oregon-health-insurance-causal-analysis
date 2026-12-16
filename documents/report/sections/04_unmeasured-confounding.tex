@@ -1,5 +1,34 @@
-% Uncomment headings as the section text is drafted.
-% \section{Sensitivity to Unmeasured Confounding}\label{sec:sensitivity}
-% \subsection{Risk-ratio Sensitivity and E-values}
-% \subsection{Potential-outcome Sensitivity Analysis}
-% \subsection{Tipping Points and Empirical Feasibility}
+\section{Sensitivity to Unmeasured Confounding}\label{sec:sensitivity}
+
+\subsection{Risk-ratio Sensitivity and E-values}
+To assess departures from ignorability, we first consider the adjusted marginal risk ratio $RR=\mu_1/\mu_0$, not a logistic odds ratio. Each bootstrap ratio uses paired potential-outcome mean estimates. For $r=\max(RR,1/RR)$, the E-value is $r+\sqrt{r(r-1)}$ \citep{vanderweele2017}. It is an equal-strength benchmark on the risk-ratio scale for the conditional associations of an unmeasured confounder with enrollment and outcome needed to explain away an effect; the two associations need not actually be equal, and either association alone reaching this value is not sufficient. It does not estimate the strength or probability of real confounding. The confidence-limit E-value uses the interval endpoint closest to one, or equals one if the interval includes one.
+
+For medical debt, $RR=0.866$ with a 95\% interval [0.837, 0.895], point E-value 1.58, and confidence-limit E-value 1.48 (\cref{tab:evalues}). The corresponding confidence-limit E-values are 2.09 for borrowing and 1.93 for primary care; within this metric, the medical-debt result is more sensitive to the specified confounding benchmark. Point and confidence-limit E-values address the point estimate and its interval, respectively.
+\input{tables/03_evalues}
+
+\subsection{Potential-outcome Sensitivity Analysis}
+A complementary analysis specifies, where the conditional means are defined, $\epsilon_d(X)=\mathbb E_Q\{Y(d)\mid D=1,X\}/\mathbb E_Q\{Y(d)\mid D=0,X\}$ for $d=0,1$. Both ratios compare enrolled with unenrolled groups. We fix them at positive constants $\epsilon_0,\epsilon_1$; $(1,1)$ imposes conditional mean exchangeability, not equality of entire distributions. By consistency and conditional mean decomposition \citep[Section 18.3]{ding2024},
+\begin{equation}\label{eq:sensitivity-means}
+\begin{aligned}
+ \mu_1(\epsilon_1)&=\mathbb E_Q\!\left[m_1(X)\left\{e(X)+\frac{1-e(X)}{\epsilon_1}\right\}\right],\\
+ \mu_0(\epsilon_0)&=\mathbb E_Q\!\left[m_0(X)\{1-e(X)+e(X)\epsilon_0\}\right],
+\end{aligned}
+\end{equation}
+with $\tau(\epsilon_0,\epsilon_1)=\mu_1(\epsilon_1)-\mu_0(\epsilon_0)$. The plug-in estimator substitutes the fitted models and empirical weighted mean.
+
+The corresponding doubly robust (DR) sensitivity means can be written $\hat\mu_1^{\mathrm{DR}}=a+b/\epsilon_1$ and $\hat\mu_0^{\mathrm{DR}}=c+d\epsilon_0$, where
+\begin{align*}
+ a&=\widehat{\mathbb E}_q(DY), & b&=\widehat{\mathbb E}_q\!\left[(1-D)\hat m_1+\frac{D(1-\hat e)}{\hat e}(Y-\hat m_1)\right],\\
+ c&=\widehat{\mathbb E}_q\{(1-D)Y\}, & d&=\widehat{\mathbb E}_q\!\left[D\hat m_0+\frac{(1-D)\hat e}{1-\hat e}(Y-\hat m_0)\right].
+\end{align*}
+Their difference estimates the sensitivity-adjusted effect. At $(1,1)$, plug-in returns outcome regression and DR returns AIPW. The DR property requires the specified sensitivity restrictions and appropriate regularity conditions; it does not protect against incorrect $\epsilon_d$ assumptions.
+
+\subsection{Tipping Points and Empirical Feasibility}
+For binary outcomes, the fitted counterfactual probabilities $\hat m_1(X_i)/\epsilon_1$ and $\epsilon_0\hat m_0(X_i)$ must lie in $[0,1]$. For positive constants, this requires $\epsilon_1\geq\max_i\hat m_1(X_i)$ and $\epsilon_0\leq1/\max_i\hat m_0(X_i)$. These fitted-model restrictions define empirical feasibility, not a confidence region for the unknown parameters. A feasible sensitivity model can nevertheless produce a finite-sample DR marginal mean outside $[0,1]$; formal inference eligibility is a separate condition.
+
+\begin{figure}[tbp]
+\centering\includegraphics[width=\linewidth]{05_tipping-curve-zoom.pdf}
+\caption{Medical-debt $X_2$ sensitivity: feasible plug-in and DR null-effect curves under logistic and exact-CBPS propensity scores. The reference point is $(1,1)$; marked tipping points minimize the maximum absolute log-parameter distance. Gray regions violate fitted binary counterfactual probability constraints. Points and curves are estimates without confidence bands.}\label{fig:sensitivity-tipping}
+\end{figure}
+
+The nearest feasible DR logistic null point on the evaluated grid is $(\epsilon_0,\epsilon_1)=(0.867,0.867)$ (\cref{fig:sensitivity-tipping}), minimizing $\max\{|\log\epsilon_0|,|\log\epsilon_1|\}$. It is a benchmark, not the most probable confounding scenario. Both ratios below one posit lower potential medical-debt risks among enrollees under either treatment state. At $(0.8,1.25)$ the DR estimate is $-11.68$ percentage points; at $(0.8,0.8)$ it reverses to $4.66$ points. The latter is feasible in the original sample but only 710 of 999 draws, so no formal interval is reported; this instability does not establish population infeasibility. Observed socioeconomic-block omissions do not calibrate these ratios. Despite improved balance and similar adjusted estimates, meaningful departures from conditional mean exchangeability could alter the conclusion, motivating a complementary lottery-based analysis.
